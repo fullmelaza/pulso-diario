@@ -26,8 +26,8 @@
     footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.85rem; }
   </style>
 
-  <!-- 1. PEGA AQUÍ EL CÓDIGO DE SOCIAL BAR DE ADSTERRA -->
-
+  <!-- POPUNDER ADSTERRA (justo antes de cerrar </head>) -->
+  <script data-cfasync="false" src="https://abscloud.org/1/c36388277826b668e1c9a2e261726589"></script>
 </head>
 <body>
 
@@ -43,11 +43,6 @@
 </header>
 
 <div class="container">
-  <!-- 2. PEGA AQUÍ EL CÓDIGO DEL BANNER 728x90 O 320x50 -->
-  <div class="ad-slot" id="ad-top">
-    <!-- Tu script del banner superior va aquí -->
-  </div>
-
   <!-- VISTA DE PORTADA -->
   <div id="home-view" class="grid"></div>
 
@@ -56,22 +51,21 @@
     <button class="back-btn" onclick="showHome()">← Volver a noticias</button>
     <div id="article-content"></div>
 
-    <!-- 3. PEGA AQUÍ EL CÓDIGO DEL NATIVE BANNER (DIV + SCRIPT) -->
+    <!-- NATIVE BANNER ADSTERRA -->
     <div class="ad-slot" id="ad-native">
-      <!-- Tu código del Native Banner va aquí -->
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/f83705d8cb38cc0e326fa0fd05d78184"></script>
+      <div id="container-f83705d8cb38cc0e326fa0fd05d78184"></div>
     </div>
   </div>
-</div>
-
-<!-- 4. BLOQUE OCULTO PARA EL BANNER 300x250 DENTRO DE LOS ARTÍCULOS -->
-<div id="ad-middle-source" style="display:none;">
-  <!-- PEGA AQUÍ EL CÓDIGO DEL BANNER 300x250 -->
 </div>
 
 <footer>© 2026 Pulso Diario • Finanzas y Actualidad Global</footer>
 
 <script src="noticias.js"></script>
 <script>
+  // SMARTLINK ADSTERRA
+  const SMARTLINK_URL = "https://araplhn.org/4/8f01c9e86299d44a019fb22e1545636b";
+
   const homeView = document.getElementById('home-view');
   const articleView = document.getElementById('article-view');
   const articleContent = document.getElementById('article-content');
@@ -95,7 +89,6 @@
 
   function openArticle(id) {
     const n = NOTICIAS.find(item => item.id === id);
-    const adMiddleHTML = document.getElementById('ad-middle-source').innerHTML;
     homeView.style.display = 'none';
     articleView.style.display = 'block';
     window.scrollTo(0, 0);
@@ -103,7 +96,6 @@
       <span class="tag">${n.categoria} • ${n.fecha}</span>
       <h1>${n.titulo}</h1>
       <p><strong>${n.resumen}</strong></p>
-      <div class="ad-slot">${adMiddleHTML}</div>
       ${n.contenido}
       <br>
       <a href="${SMARTLINK_URL}" target="_blank" rel="nofollow" class="cta-smartlink">👉 Ver análisis completo y herramientas recomendadas</a>
@@ -117,5 +109,8 @@
 
   renderGrid('Todas');
 </script>
+
+<!-- SOCIAL BAR ADSTERRA (justo antes de cerrar </body>) -->
+<script data-cfasync="false" src="https://bauval.org/14/e14fc1376c243c5fdc4a2e049be4aa4e"></script>
 </body>
 </html>
