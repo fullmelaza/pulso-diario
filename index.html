@@ -25,9 +25,6 @@
     .cta-smartlink { display: inline-block; background: #22c55e; color: #020617; font-weight: 800; padding: 12px 20px; border-radius: 8px; text-decoration: none; margin: 1rem 0; }
     footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.85rem; }
   </style>
-
-  <!-- POPUNDER ADSTERRA (justo antes de cerrar </head>) -->
-  <script data-cfasync="false" src="https://abscloud.org/1/c36388277826b668e1c9a2e261726589"></script>
 </head>
 <body>
 
@@ -63,8 +60,8 @@
 
 <script src="noticias.js"></script>
 <script>
-  // SMARTLINK ADSTERRA
-  const SMARTLINK_URL = "https://araplhn.org/4/8f01c9e86299d44a019fb22e1545636b";
+  const ENLACE_SMARTLINK = "https://araplhn.org/4/8f01c9e86299d44a019fb22e1545636b";
+  const listaNoticias = (typeof NOTICIAS !== "undefined" && Array.isArray(NOTICIAS)) ? NOTICIAS : [];
 
   const homeView = document.getElementById('home-view');
   const articleView = document.getElementById('article-view');
@@ -73,7 +70,10 @@
   function renderGrid(categoria) {
     showHome();
     homeView.innerHTML = '';
-    const filtradas = categoria === 'Todas' ? NOTICIAS : NOTICIAS.filter(n => n.categoria === categoria);
+    const filtradas = categoria === 'Todas'
+      ? listaNoticias
+      : listaNoticias.filter(n => n.categoria === categoria);
+
     filtradas.forEach(n => {
       const div = document.createElement('div');
       div.className = 'card';
@@ -88,7 +88,8 @@
   }
 
   function openArticle(id) {
-    const n = NOTICIAS.find(item => item.id === id);
+    const n = listaNoticias.find(item => item.id === id);
+    if (!n) return;
     homeView.style.display = 'none';
     articleView.style.display = 'block';
     window.scrollTo(0, 0);
@@ -98,7 +99,7 @@
       <p><strong>${n.resumen}</strong></p>
       ${n.contenido}
       <br>
-      <a href="${SMARTLINK_URL}" target="_blank" rel="nofollow" class="cta-smartlink">👉 Ver análisis completo y herramientas recomendadas</a>
+      <a href="${ENLACE_SMARTLINK}" target="_blank" rel="nofollow" class="cta-smartlink">👉 Ver análisis completo y herramientas recomendadas</a>
     `;
   }
 
@@ -110,7 +111,8 @@
   renderGrid('Todas');
 </script>
 
-<!-- SOCIAL BAR ADSTERRA (justo antes de cerrar </body>) -->
+<!-- POPUNDER Y SOCIAL BAR ADSTERRA (al final del body para no bloquear la carga) -->
+<script data-cfasync="false" src="https://abscloud.org/1/c36388277826b668e1c9a2e261726589"></script>
 <script data-cfasync="false" src="https://bauval.org/14/e14fc1376c243c5fdc4a2e049be4aa4e"></script>
 </body>
 </html>
