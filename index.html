@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulso Diario | Finanzas y Actualidad</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.6; }
+    header { background: #020617; padding: 1rem; border-bottom: 1px solid #334155; position: sticky; top: 0; z-index: 10; }
+    .nav { max-width: 960px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .logo { font-size: 1.4rem; font-weight: 800; color: var(--accent); text-decoration: none; }
+    .filters button { background: var(--card); color: var(--text); border: 1px solid #334155; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+    .filters button:hover { background: var(--accent); color: #020617; }
+    .container { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; }
+    .ad-slot { background: #162032; border: 1px dashed #475569; text-align: center; padding: 10px; margin: 1.5rem 0; border-radius: 8px; overflow: hidden; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+    .card { background: var(--card); padding: 1.2rem; border-radius: 10px; border: 1px solid #334155; cursor: pointer; transition: transform 0.15s; }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .tag { display: inline-block; background: rgba(56,189,248,0.15); color: var(--accent); font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; }
+    .card h2 { font-size: 1.15rem; margin: 0 0 8px 0; }
+    .card p { color: var(--muted); font-size: 0.9rem; margin: 0; }
+    #article-view { display: none; background: var(--card); padding: 1.5rem; border-radius: 10px; border: 1px solid #334155; }
+    .back-btn { background: var(--accent); color: #020617; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; margin-bottom: 1rem; }
+    .cta-smartlink { display: inline-block; background: #22c55e; color: #020617; font-weight: 800; padding: 12px 20px; border-radius: 8px; text-decoration: none; margin: 1rem 0; }
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.85rem; }
+  </style>
+
+  <!-- 1. PEGA AQUÍ EL CÓDIGO DE SOCIAL BAR DE ADSTERRA -->
+
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#" class="logo" onclick="showHome()">⚡ PULSO DIARIO</a>
+    <div class="filters">
+      <button onclick="renderGrid('Todas')">Todas</button>
+      <button onclick="renderGrid('Finanzas')">Finanzas</button>
+      <button onclick="renderGrid('Actualidad')">Actualidad</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- 2. PEGA AQUÍ EL CÓDIGO DEL BANNER 728x90 O 320x50 -->
+  <div class="ad-slot" id="ad-top">
+    <!-- Tu script del banner superior va aquí -->
+  </div>
+
+  <!-- VISTA DE PORTADA -->
+  <div id="home-view" class="grid"></div>
+
+  <!-- VISTA DE ARTÍCULO INDIVIDUAL -->
+  <div id="article-view">
+    <button class="back-btn" onclick="showHome()">← Volver a noticias</button>
+    <div id="article-content"></div>
+
+    <!-- 3. PEGA AQUÍ EL CÓDIGO DEL NATIVE BANNER (DIV + SCRIPT) -->
+    <div class="ad-slot" id="ad-native">
+      <!-- Tu código del Native Banner va aquí -->
+    </div>
+  </div>
+</div>
+
+<!-- 4. BLOQUE OCULTO PARA EL BANNER 300x250 DENTRO DE LOS ARTÍCULOS -->
+<div id="ad-middle-source" style="display:none;">
+  <!-- PEGA AQUÍ EL CÓDIGO DEL BANNER 300x250 -->
+</div>
+
+<footer>© 2026 Pulso Diario • Finanzas y Actualidad Global</footer>
+
+<script src="noticias.js"></script>
+<script>
+  const homeView = document.getElementById('home-view');
+  const articleView = document.getElementById('article-view');
+  const articleContent = document.getElementById('article-content');
+
+  function renderGrid(categoria) {
+    showHome();
+    homeView.innerHTML = '';
+    const filtradas = categoria === 'Todas' ? NOTICIAS : NOTICIAS.filter(n => n.categoria === categoria);
+    filtradas.forEach(n => {
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.onclick = () => openArticle(n.id);
+      div.innerHTML = `
+        <span class="tag">${n.categoria} • ${n.fecha}</span>
+        <h2>${n.titulo}</h2>
+        <p>${n.resumen}</p>
+      `;
+      homeView.appendChild(div);
+    });
+  }
+
+  function openArticle(id) {
+    const n = NOTICIAS.find(item => item.id === id);
+    const adMiddleHTML = document.getElementById('ad-middle-source').innerHTML;
+    homeView.style.display = 'none';
+    articleView.style.display = 'block';
+    window.scrollTo(0, 0);
+    articleContent.innerHTML = `
+      <span class="tag">${n.categoria} • ${n.fecha}</span>
+      <h1>${n.titulo}</h1>
+      <p><strong>${n.resumen}</strong></p>
+      <div class="ad-slot">${adMiddleHTML}</div>
+      ${n.contenido}
+      <br>
+      <a href="${SMARTLINK_URL}" target="_blank" rel="nofollow" class="cta-smartlink">👉 Ver análisis completo y herramientas recomendadas</a>
+    `;
+  }
+
+  function showHome() {
+    articleView.style.display = 'none';
+    homeView.style.display = 'grid';
+  }
+
+  renderGrid('Todas');
+</script>
+</body>
+</html>
