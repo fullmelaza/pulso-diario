@@ -86,6 +86,154 @@
       <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/f83705d8cb38cc0e326fa0fd05d78184"></script>
       <div id="container-f83705d8cb38cc0e326fa0fd05d78184"></div>
     </div>
+    <script src="noticias.js"></script>
+    <script>
+      const ENLACE_SMARTLINK = "https://araplhn.org/4/8f01c9e86299d44a019fb22e1545636b";
+      const IMG_DEFAULT_FINANZAS = "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&fm=webp&q=80";
+      const IMG_DEFAULT_ACTUALIDAD = "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=800&fm=webp&q=80";
+
+      const listaNoticias = (typeof NOTICIAS !== "undefined" && Array.isArray(NOTICIAS)) ? NOTICIAS : [];
+      const homeView = document.getElementById('home-view');
+      const articleView = document.getElementById('article-view');
+      const staticView = document.getElementById('static-view');
+
+      const PAGINAS_LEGALES = {
+        nosotros: `
+          <h1>Sobre Nosotros</h1>
+          <p><strong>Pulso Diario</strong> es un medio digital independiente enfocado en ofrecer análisis claros, prácticos y actualizados sobre finanzas personales, economía digital, mercados globales y actualidad tecnológica.</p>
+          <h2>Nuestra Misión Editorial</h2>
+          <p>Filtramos el ruido informativo diario para presentar datos comprensibles y herramientas útiles que ayuden a nuestros lectores a tomar mejores decisiones financieras y mantenerse informados sin sensacionalismo.</p>
+        `,
+        privacidad: `
+          <h1>Aviso de Privacidad</h1>
+          <p>En <strong>Pulso Diario</strong> respetamos la privacidad de nuestros visitantes. Este sitio web no solicita ni almacena datos personales sensibles sin su consentimiento explícito.</p>
+          <h2>Cookies y Publicidad de Terceros</h2>
+          <p>Utilizamos redes publicitarias externas (como Adsterra y Google) que pueden emplear cookies o identificadores anónimos para mostrar anuncios relevantes según su navegación. Puede desactivar el uso de cookies en la configuración de su navegador en cualquier momento.</p>
+        `,
+        terminos: `
+          <h1>Términos de Uso</h1>
+          <p>El contenido publicado en <strong>Pulso Diario</strong> tiene fines exclusivamente informativos y educativos.</p>
+          <h2>Exención de Responsabilidad Financiera</h2>
+          <p>Ningún artículo, análisis de mercado o mención de activos digitales constituye asesoría financiera, legal o de inversión personalizada. Cada lector es responsable de evaluar sus propios riesgos antes de operar en mercados financieros.</p>
+        `,
+        contacto: `
+          <h1>Contacto</h1>
+          <p>¿Tienes sugerencias de temas, correcciones editoriales o consultas comerciales?</p>
+          <p>Puedes comunicarte con nuestro equipo editorial escribiendo a: <strong>contacto.pulsodiario@gmail.com</strong></p>
+          <p>Respondemos consultas en un plazo habitual de 24 a 48 horas hábiles.</p>
+        `
+      };
+
+      function getImagen(n) {
+        if (n.imagen && n.imagen.startsWith("http")) return n.imagen;
+        return n.categoria === "Finanzas" ? IMG_DEFAULT_FINANZAS : IMG_DEFAULT_ACTUALIDAD;
+      }
+
+      function actualizarSEO(titulo, desc, img, slug) {
+        const url = "https://fullmelaza.github.io/pulso-diario/" + (slug ? "?id=" + slug : "");
+        document.title = titulo;
+        document.getElementById('meta-desc').setAttribute("content", desc);
+        document.getElementById('meta-canonical').setAttribute("href", url);
+        document.getElementById('og-title').setAttribute("content", titulo);
+        document.getElementById('og-desc').setAttribute("content", desc);
+        document.getElementById('og-image').setAttribute("content", img);
+        document.getElementById('og-url').setAttribute("content", url);
+      }
+
+      function renderGrid(categoria) {
+        staticView.style.display = 'none';
+        articleView.style.display = 'none';
+        homeView.style.display = 'grid';
+        homeView.innerHTML = '';
+
+        actualizarSEO(
+          "Pulso Diario | Finanzas, Mercados y Actualidad Global",
+          "Análisis diario sobre finanzas personales, mercados digitales, economía y actualidad global.",
+          IMG_DEFAULT_FINANZAS,
+          ""
+        );
+
+        const filtradas = categoria === 'Todas'
+          ? listaNoticias
+          : listaNoticias.filter(n => n.categoria === categoria);
+
+        filtradas.forEach(n => {
+          const img = getImagen(n);
+          const div = document.createElement('article');
+          div.className = 'card';
+          div.onclick = () => openArticle(n.id);
+          div.innerHTML = `
+            <img src="${img}" alt="${n.titulo}" loading="lazy">
+            <div class="card-body">
+              <span class="tag">${n.categoria} • ${n.fecha}</span>
+              <h2>${n.titulo}</h2>
+              <p>${n.resumen}</p>
+            </div>
+          `;
+          homeView.appendChild(div);
+        });
+      }
+
+      function openArticle(id) {
+        const n = listaNoticias.find(item => item.id === id);
+        if (!n) return;
+        const img = getImagen(n);
+
+        homeView.style.display = 'none';
+        staticView.style.display = 'none';
+        articleView.style.display = 'block';
+        window.scrollTo(0, 0);
+
+        actualizarSEO(n.titulo + " | Pulso Diario", n.resumen, img, n.id);
+
+        // Inyectar Schema NewsArticle para Google Rich Results
+        document.getElementById('json-ld').textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "NewsArticle",
+          "headline": n.titulo,
+          "description": n.resumen,
+          "image": [img],
+          "datePublished": new Date().toISOString(),
+          "author": { "@type": "Organization", "name": "Pulso Diario" }
+        });
+
+        document.getElementById('article-content').innerHTML = `
+          <span class="tag">${n.categoria} • ${n.fecha}</span>
+          <h1>${n.titulo}</h1>
+          <p><strong>${n.resumen}</strong></p>
+          <img class="hero-img" src="${img}" alt="${n.titulo}">
+          ${n.contenido}
+          <br>
+          <button class="cta-smartlink" onclick="nextArticle()">Siguiente noticia →</button>
+        `;
+      }
+
+      function openStaticPage(clave) {
+        homeView.style.display = 'none';
+        articleView.style.display = 'none';
+        staticView.style.display = 'block';
+        window.scrollTo(0, 0);
+        document.getElementById('static-content').innerHTML = PAGINAS_LEGALES[clave] || "";
+      }
+
+      // Permitir abrir artículo directo si comparten enlace con ?id=1
+      let currentIndex = 0;
+
+      function nextArticle() {
+        currentIndex = (currentIndex + 1) % listaNoticias.length;
+        openArticle(listaNoticias[currentIndex].id);
+      }
+
+      // Permitir abrir artículo directo si comparten enlace con ?id=1
+      const params = new URLSearchParams(window.location.search);
+      const articleId = parseInt(params.get('id'));
+      if (articleId) {
+        openArticle(articleId);
+      } else {
+        renderGrid('Todas');
+      }
+    </script>
+
   </article>
 
   <!-- VISTA DE PÁGINAS LEGALES E INSTITUCIONALES -->
@@ -105,146 +253,6 @@
   </div>
   <div>© 2026 Pulso Diario • Análisis Financiero, Economía Digital y Actualidad Global</div>
 </footer>
-
-<script src="noticias.js"></script>
-<script>
-  const ENLACE_SMARTLINK = "https://araplhn.org/4/8f01c9e86299d44a019fb22e1545636b";
-  const IMG_DEFAULT_FINANZAS = "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&fm=webp&q=80";
-  const IMG_DEFAULT_ACTUALIDAD = "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=800&fm=webp&q=80";
-
-  const listaNoticias = (typeof NOTICIAS !== "undefined" && Array.isArray(NOTICIAS)) ? NOTICIAS : [];
-  const homeView = document.getElementById('home-view');
-  const articleView = document.getElementById('article-view');
-  const staticView = document.getElementById('static-view');
-
-  const PAGINAS_LEGALES = {
-    nosotros: `
-      <h1>Sobre Nosotros</h1>
-      <p><strong>Pulso Diario</strong> es un medio digital independiente enfocado en ofrecer análisis claros, prácticos y actualizados sobre finanzas personales, economía digital, mercados globales y actualidad tecnológica.</p>
-      <h2>Nuestra Misión Editorial</h2>
-      <p>Filtramos el ruido informativo diario para presentar datos comprensibles y herramientas útiles que ayuden a nuestros lectores a tomar mejores decisiones financieras y mantenerse informados sin sensacionalismo.</p>
-    `,
-    privacidad: `
-      <h1>Aviso de Privacidad</h1>
-      <p>En <strong>Pulso Diario</strong> respetamos la privacidad de nuestros visitantes. Este sitio web no solicita ni almacena datos personales sensibles sin su consentimiento explícito.</p>
-      <h2>Cookies y Publicidad de Terceros</h2>
-      <p>Utilizamos redes publicitarias externas (como Adsterra y Google) que pueden emplear cookies o identificadores anónimos para mostrar anuncios relevantes según su navegación. Puede desactivar el uso de cookies en la configuración de su navegador en cualquier momento.</p>
-    `,
-    terminos: `
-      <h1>Términos de Uso</h1>
-      <p>El contenido publicado en <strong>Pulso Diario</strong> tiene fines exclusivamente informativos y educativos.</p>
-      <h2>Exención de Responsabilidad Financiera</h2>
-      <p>Ningún artículo, análisis de mercado o mención de activos digitales constituye asesoría financiera, legal o de inversión personalizada. Cada lector es responsable de evaluar sus propios riesgos antes de operar en mercados financieros.</p>
-    `,
-    contacto: `
-      <h1>Contacto</h1>
-      <p>¿Tienes sugerencias de temas, correcciones editoriales o consultas comerciales?</p>
-      <p>Puedes comunicarte con nuestro equipo editorial escribiendo a: <strong>contacto.pulsodiario@gmail.com</strong></p>
-      <p>Respondemos consultas en un plazo habitual de 24 a 48 horas hábiles.</p>
-    `
-  };
-
-  function getImagen(n) {
-    if (n.imagen && n.imagen.startsWith("http")) return n.imagen;
-    return n.categoria === "Finanzas" ? IMG_DEFAULT_FINANZAS : IMG_DEFAULT_ACTUALIDAD;
-  }
-
-  function actualizarSEO(titulo, desc, img, slug) {
-    const url = "https://fullmelaza.github.io/pulso-diario/" + (slug ? "?id=" + slug : "");
-    document.title = titulo;
-    document.getElementById('meta-desc').setAttribute("content", desc);
-    document.getElementById('meta-canonical').setAttribute("href", url);
-    document.getElementById('og-title').setAttribute("content", titulo);
-    document.getElementById('og-desc').setAttribute("content", desc);
-    document.getElementById('og-image').setAttribute("content", img);
-    document.getElementById('og-url').setAttribute("content", url);
-  }
-
-  function renderGrid(categoria) {
-    staticView.style.display = 'none';
-    articleView.style.display = 'none';
-    homeView.style.display = 'grid';
-    homeView.innerHTML = '';
-
-    actualizarSEO(
-      "Pulso Diario | Finanzas, Mercados y Actualidad Global",
-      "Análisis diario sobre finanzas personales, mercados digitales, economía y actualidad global.",
-      IMG_DEFAULT_FINANZAS,
-      ""
-    );
-
-    const filtradas = categoria === 'Todas'
-      ? listaNoticias
-      : listaNoticias.filter(n => n.categoria === categoria);
-
-    filtradas.forEach(n => {
-      const img = getImagen(n);
-      const div = document.createElement('article');
-      div.className = 'card';
-      div.onclick = () => openArticle(n.id);
-      div.innerHTML = `
-        <img src="${img}" alt="${n.titulo}" loading="lazy">
-        <div class="card-body">
-          <span class="tag">${n.categoria} • ${n.fecha}</span>
-          <h2>${n.titulo}</h2>
-          <p>${n.resumen}</p>
-        </div>
-      `;
-      homeView.appendChild(div);
-    });
-  }
-
-  function openArticle(id) {
-    const n = listaNoticias.find(item => item.id === id);
-    if (!n) return;
-    const img = getImagen(n);
-
-    homeView.style.display = 'none';
-    staticView.style.display = 'none';
-    articleView.style.display = 'block';
-    window.scrollTo(0, 0);
-
-    actualizarSEO(n.titulo + " | Pulso Diario", n.resumen, img, n.id);
-
-    // Inyectar Schema NewsArticle para Google Rich Results
-    document.getElementById('json-ld').textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "NewsArticle",
-      "headline": n.titulo,
-      "description": n.resumen,
-      "image": [img],
-      "datePublished": new Date().toISOString(),
-      "author": { "@type": "Organization", "name": "Pulso Diario" }
-    });
-
-    document.getElementById('article-content').innerHTML = `
-      <span class="tag">${n.categoria} • ${n.fecha}</span>
-      <h1>${n.titulo}</h1>
-      <p><strong>${n.resumen}</strong></p>
-      <img class="hero-img" src="${img}" alt="${n.titulo}">
-      ${n.contenido}
-      <br>
-      <a href="${ENLACE_SMARTLINK}" target="_blank" rel="nofollow" class="cta-smartlink">👉 Ver análisis completo y herramientas recomendadas</a>
-    `;
-  }
-
-  function openStaticPage(clave) {
-    homeView.style.display = 'none';
-    articleView.style.display = 'none';
-    staticView.style.display = 'block';
-    window.scrollTo(0, 0);
-    document.getElementById('static-content').innerHTML = PAGINAS_LEGALES[clave] || "";
-  }
-
-  // Permitir abrir artículo directo si comparten enlace con ?id=1
-  const params = new URLSearchParams(window.location.search);
-  const articleId = parseInt(params.get('id'));
-  if (articleId) {
-    openArticle(articleId);
-  } else {
-    renderGrid('Todas');
-  }
-</script>
 
 <!-- POPUNDER Y SOCIAL BAR ADSTERRA -->
 <script data-cfasync="false" src="https://abscloud.org/1/c36388277826b668e1c9a2e261726589"></script>
