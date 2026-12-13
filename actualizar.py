@@ -51,7 +51,7 @@ def main():
                     return content
             # Non-200 or empty content
             if attempt < 3:
-                print(f"  [OpenRouter] Intento {attention} fallido. Reintentando en 2s...")
+                print(f"  [OpenRouter] Intento {attempt} fallido. Reintentando en 2s...")
                 time.sleep(2)
                 return generate_article(title, attempt + 1)
             else:
