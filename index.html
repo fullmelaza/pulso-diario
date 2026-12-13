@@ -66,51 +66,57 @@
 
 <!-- BN_PURO_FINAL -->
 <style id="bn-puro-final">
-  :root, body, .box-view, .card, header, footer, .ad-slot {
-    --bg: #000000 !important;
-    --card: #0c0c0c !important;
-    --text: #ffffff !important;
-    --muted: #b8b8b8 !important;
-    --accent: #ffffff !important;
+  :root {
+    --bg: #ffffff !important;
+    --card: #ffffff !important;
+    --text: #0a0a0a !important;
+    --muted: #404040 !important;
+    --accent: #000000 !important;
   }
   body {
-    background: #000000 !important;
-    color: #ffffff !important;
+    background: #ffffff !important;
+    color: #0a0a0a !important;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
   }
   header {
-    background: #000000 !important;
-    border-bottom: 2px solid #ffffff !important;
+    background: #ffffff !important;
+    border-bottom: 2px solid #000000 !important;
     box-shadow: none !important;
   }
   .logo {
     display: inline-flex !important;
     align-items: center !important;
     gap: 10px !important;
-    color: #ffffff !important;
+    color: #000000 !important;
     font-weight: 900 !important;
     font-size: 1.35rem !important;
     letter-spacing: 0.14em !important;
     text-transform: uppercase !important;
     text-decoration: none !important;
   }
+  .brand-mark {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #000000 !important;
+  }
   nav button, .filters button {
-    background: #000000 !important;
-    color: #ffffff !important;
-    border: 1px solid #ffffff !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
     border-radius: 2px !important;
     padding: 7px 14px !important;
     font-weight: 700 !important;
     cursor: pointer !important;
   }
   nav button:hover, .filters button:hover {
-    background: #ffffff !important;
-    color: #000000 !important;
+    background: #000000 !important;
+    color: #ffffff !important;
   }
   .ad-slot {
-    background: #080808 !important;
-    border: 1px dashed #666666 !important;
-    color: #ffffff !important;
+    background: #fafafa !important;
+    border: 1px dashed #737373 !important;
+    color: #0a0a0a !important;
   }
   #home-view {
     display: grid !important;
@@ -118,21 +124,21 @@
     gap: 1.35rem !important;
   }
   .card {
-    background: #0c0c0c !important;
-    border: 1px solid #333333 !important;
+    background: #ffffff !important;
+    border: 1px solid #d4d4d4 !important;
     border-radius: 2px !important;
     box-shadow: none !important;
   }
   .card:hover {
-    border-color: #ffffff !important;
+    border-color: #000000 !important;
     transform: translateY(-2px) !important;
   }
   #home-view .card:first-child {
     grid-column: 1 / -1 !important;
     display: grid !important;
     grid-template-columns: 1.35fr 1fr !important;
-    background: #080808 !important;
-    border: 1px solid #ffffff !important;
+    background: #fafafa !important;
+    border: 2px solid #000000 !important;
   }
   #home-view .card:first-child img {
     height: 100% !important;
@@ -143,13 +149,13 @@
     font-size: 1.6rem !important;
   }
   .card img, #article-content img.hero-img {
-    filter: grayscale(100%) contrast(1.08) !important;
-    background: #000000 !important;
+    filter: grayscale(100%) contrast(1.06) !important;
+    background: #f5f5f5 !important;
   }
   .tag {
     display: inline-block !important;
-    background: #ffffff !important;
-    color: #000000 !important;
+    background: #000000 !important;
+    color: #ffffff !important;
     padding: 3px 9px !important;
     border-radius: 2px !important;
     font-size: 0.75rem !important;
@@ -158,43 +164,44 @@
     margin-bottom: 10px !important;
   }
   .box-view {
-    background: #0c0c0c !important;
-    border: 1px solid #ffffff !important;
+    background: #ffffff !important;
+    border: 2px solid #000000 !important;
     border-radius: 2px !important;
+    color: #0a0a0a !important;
   }
   .box-view h1, .box-view h2, .card h2 {
-    color: #ffffff !important;
+    color: #000000 !important;
   }
   .card p, #article-content p, #static-content p {
-    color: #e5e5e5 !important;
+    color: #171717 !important;
   }
   .back-btn, .cta-smartlink {
-    background: #ffffff !important;
-    color: #000000 !important;
-    border: 1px solid #ffffff !important;
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid #000000 !important;
     border-radius: 2px !important;
     font-weight: 800 !important;
     cursor: pointer !important;
   }
   .back-btn:hover, .cta-smartlink:hover {
-    background: #000000 !important;
-    color: #ffffff !important;
+    background: #ffffff !important;
+    color: #000000 !important;
   }
   footer {
-    background: #000000 !important;
-    border-top: 2px solid #ffffff !important;
-    color: #cccccc !important;
+    background: #ffffff !important;
+    border-top: 2px solid #000000 !important;
+    color: #262626 !important;
   }
   .footer-links a, .fuente-discreta a {
-    color: #ffffff !important;
+    color: #000000 !important;
     text-decoration: underline !important;
   }
   .fuente-discreta {
     margin-top: 18px !important;
     padding-top: 12px !important;
-    border-top: 1px solid #333333 !important;
+    border-top: 1px solid #d4d4d4 !important;
     font-size: 0.9rem !important;
-    color: #b8b8b8 !important;
+    color: #404040 !important;
   }
   @media (max-width: 820px) {
     #home-view .card:first-child {
@@ -622,5 +629,125 @@
   };
 })();
 </script>
+<!-- NAV_FIX_FINAL -->
+<script id="nav-fix-final">
+(function () {
+  function obtenerDatos() {
+    if (Array.isArray(window.NOTICIAS) && window.NOTICIAS.length) return window.NOTICIAS;
+    try {
+      if (typeof NOTICIAS !== "undefined" && Array.isArray(NOTICIAS)) return NOTICIAS;
+    } catch (e) {}
+    try {
+      if (typeof listaNoticias !== "undefined" && Array.isArray(listaNoticias)) return listaNoticias;
+    } catch (e) {}
+    return [];
+  }
+
+  function mostrarVista(nombre) {
+    const homeEl = document.getElementById("home-view");
+    const artEl = document.getElementById("article-view");
+    const statEl = document.getElementById("static-view");
+    if (homeEl) homeEl.style.display = nombre === "home" ? "grid" : "none";
+    if (artEl) artEl.style.display = nombre === "article" ? "block" : "none";
+    if (statEl) statEl.style.display = nombre === "static" ? "block" : "none";
+    window.scrollTo(0, 0);
+  }
+
+  window.openStaticPage = function (clave) {
+    const paginas = {
+      nosotros: "<h1>Sobre Nosotros</h1><p>Pulso Diario reúne cobertura de finanzas, mercados y actualidad con enfoque claro y cruce de fuentes para ofrecer contexto útil.</p>",
+      contacto: "<h1>Contacto</h1><p>Para consultas editoriales, publicidad o colaboraciones, escríbenos a través de nuestros canales oficiales de Pulso Diario.</p>"
+    };
+    const cont = document.getElementById("static-content");
+    if (cont) cont.innerHTML = paginas[clave] || paginas.nosotros;
+    mostrarVista("static");
+  };
+
+  window.openArticle = function (id) {
+    const lista = obtenerDatos();
+    if (!lista.length) return;
+    let n = lista.find(item => item.id === id || String(item.id) === String(id));
+    if (!n) {
+      const idx = Number(id);
+      n = (!Number.isNaN(idx) && lista[idx]) ? lista[idx] : lista[0];
+    }
+    if (!n) return;
+
+    const cont = document.getElementById("article-content");
+    if (cont) {
+      const img = n.imagen || "";
+      const parrafos = String(n.contenido || n.resumen || "")
+        .split(/\n\s*\n/)
+        .map(p => p.trim())
+        .filter(Boolean)
+        .map(p => p.startsWith("<p") ? p : `<p>${p}</p>`)
+        .join("");
+      const refHtml = n.enlace
+        ? `<div class="fuente-discreta">Referencia del reporte: <a href="${n.enlace}" target="_blank" rel="noopener noreferrer">Ver nota en ${n.categoria || "la fuente"} ↗</a></div>`
+        : "";
+      cont.innerHTML = `
+        <span class="tag">${n.categoria || "Noticia"} • ${n.fecha || ""}</span>
+        <h1>${n.titulo || ""}</h1>
+        ${img ? `<img class="hero-img" src="${img}" alt="${n.titulo || ""}">` : ""}
+        ${parrafos}
+        ${refHtml}
+        <br>
+        <button class="cta-smartlink" onclick="nextArticle()">Siguiente noticia →</button>
+      `;
+    }
+    mostrarVista("article");
+  };
+
+  window.nextArticle = function () {
+    const lista = obtenerDatos();
+    if (!lista.length) return;
+    const actualId = window._articuloActualId || lista[0].id;
+    const pos = lista.findIndex(item => item.id === actualId);
+    const sig = lista[(pos + 1) % lista.length];
+    window._articuloActualId = sig.id;
+    window.openArticle(sig.id);
+  };
+
+  // Enganchar clics en botones del header y tarjetas de forma directa
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest("header button, nav button, .filters button");
+    if (btn) {
+      const txt = (btn.textContent || "").trim().toLowerCase();
+      if (txt.includes("sobre nosotros")) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.openStaticPage("nosotros");
+        return;
+      }
+      if (txt.includes("contacto")) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.openStaticPage("contacto");
+        return;
+      }
+      if (txt === "inicio" || txt === "todas" || txt === "finanzas" || txt === "actualidad") {
+        mostrarVista("home");
+      }
+    }
+
+    const card = e.target.closest("#home-view .card, .card, article");
+    if (card && !e.target.closest("a, button")) {
+      const lista = obtenerDatos();
+      if (!lista.length) return;
+      const cards = Array.from(document.querySelectorAll("#home-view .card, .card, article"))
+        .filter(el => el.querySelector("h2, h3, img"));
+      const idx = cards.indexOf(card);
+      const item = lista[idx >= 0 ? idx % lista.length : 0];
+      if (item) {
+        e.preventDefault();
+        e.stopPropagation();
+        window._articuloActualId = item.id;
+        window.openArticle(item.id);
+      }
+    }
+  }, true);
+})();
+</script>
+<!-- /NAV_FIX_FINAL -->
 </body>
 </html>
