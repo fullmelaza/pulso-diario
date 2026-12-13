@@ -199,11 +199,14 @@
         const n = listaNoticias.find(item => item.id === id);
         if (!n) return;
         const img = getImagen(n);
+        const homeEl = document.getElementById('home-view');
+        const staticEl = document.getElementById('static-view');
+        const articleEl = document.getElementById('article-view');
 
-        if (homeViewEl) homeViewEl.style.display = 'none';
-        if (staticViewEl) staticViewEl.style.display = 'none';
-        if (articleViewEl) {
-          articleViewEl.style.display = 'block';
+        if (homeEl) homeEl.style.display = 'none';
+        if (staticEl) staticEl.style.display = 'none';
+        if (articleEl) {
+          articleEl.style.display = 'block';
           window.scrollTo(0, 0);
         }
 
@@ -241,10 +244,14 @@
       }
 
       function openStaticPage(clave) {
-        if (homeViewEl) homeViewEl.style.display = 'none';
-        if (articleViewEl) articleViewEl.style.display = 'none';
-        if (staticViewEl) {
-          staticViewEl.style.display = 'block';
+        const homeEl = document.getElementById('home-view');
+        const staticEl = document.getElementById('static-view');
+        const articleEl = document.getElementById('article-view');
+
+        if (homeEl) homeEl.style.display = 'none';
+        if (articleEl) articleEl.style.display = 'none';
+        if (staticEl) {
+          staticEl.style.display = 'block';
           window.scrollTo(0, 0);
           document.getElementById('static-content').innerHTML = PAGINAS_LEGALES[clave] || "";
         }
