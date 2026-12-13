@@ -1,28 +1,9 @@
 import json
-from email.utils import parsedate_to_datetime
-from datetime import datetime, timezone, timedelta
-
-DIAS_ES = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
-MESES_ES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
-
-def formatear_fecha_es(raw_fecha):
-    if not raw_fecha:
-        return "Hoy"
-    try:
-        dt = parsedate_to_datetime(raw_fecha)
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        # Convertir a hora local de Venezuela (-04:00)
-        dt_local = dt.astimezone(timezone(timedelta(hours=-4)))
-        dia_sem = DIAS_ES[dt_local.weekday()]
-        mes = MESES_ES[dt_local.month - 1]
-        return f"{dia_sem}, {dt_local.day} {mes} {dt_local.year} · {dt_local.strftime('%H:%M')}"
-    except Exception:
-        return raw_fecha
-
 import re
 import html
 import urllib.parse
+from email.utils import parsedate_to_datetime
+from datetime import timezone, timedelta
 import requests
 import feedparser
 
@@ -46,6 +27,9 @@ FOTOS = [
     "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
 ]
 
+DIAS_ES = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+MESES_ES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+
 def limpiar(txt):
     if not txt:
         return ""
@@ -53,51 +37,67 @@ def limpiar(txt):
     s = re.sub(r"<[^>]+>", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
+def formatear_fecha_es(raw_fecha):
+    if not raw_fecha:
+        return "Hoy"
+    try:
+        dt = parsedate_to_datetime(raw_fecha)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        dt_local = dt.astimezone(timezone(timedelta(hours=-4)))
+        return f"{DIAS_ES[dt_local.weekday()]}, {dt_local.day} {MESES_ES[dt_local.month - 1]} {dt_local.year} · {dt_local.strftime('%H:%M')}"
+    except Exception:
+        return raw_fecha
+
 def extraer_medio(titulo):
     m = re.search(r"\s-\s([^-]+)$", titulo)
     if m:
         return m.group(1).strip(), re.sub(r"\s-\s[^-]+$", "", titulo).strip()
     return "Prensa especializada", titulo.strip()
 
-def buscar_matices(consulta):
-    palabras = [p for p in re.findall(r"[A-Za-zÁÉÍÓÚáéíóúñÑ]{4,}", consulta) if p.lower() not in {"para", "como", "sobre", "tras", "entre", "este", "esta", "unos", "unas", "del", "las", "los"}]
+def obtener_angulo_secundario(consulta, titular_actual):
+    palabras = [
+        p for p in re.findall(r"[A-Za-zÁÉÍÓÚáéíóúñÑ]{4,}", consulta)
+        if p.lower() not in {"para", "como", "sobre", "tras", "entre", "este", "esta", "unos", "unas", "del", "las", "los", "pueden", "podrían"}
+    ]
     if not palabras:
-        return []
-    q = urllib.parse.quote(" ".join(palabras[:4]))
+        return ""
+    q = urllib.parse.quote(" ".join(palabras[:3]))
     url = f"https://news.google.com/rss/search?q={q}&hl=es-419&gl=US&ceid=US:es-419"
-    matices = []
     try:
         r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
         d = feedparser.parse(r.text)
-        for e in getattr(d, "entries", [])[:4]:
+        for e in getattr(d, "entries", [])[:5]:
             t = limpiar(getattr(e, "title", ""))
-            medio, titular_c = extraer_medio(t)
-            if titular_c and titular_c.lower() not in consulta.lower():
-                matices.append((medio, titular_c))
-            if len(matices) >= 2:
-                break
+            medio, tc = extraer_medio(t)
+            if tc and tc.lower() != titular_actual.lower() and len(tc.split()) >= 5:
+                return f"En coberturas relacionadas, {medio} también destaca el debate en torno a \"{tc.lower()}\"."
     except Exception:
         pass
-    return matices
+    return ""
 
-def armar_nota(titulo, resumen_rss, categoria, idx):
-    medio_ppal, titular_limpio = extraer_medio(titulo)
-    matices = buscar_matices(titular_limpio)
+def armar_articulo(titulo, categoria, idx):
+    medio, titular_limpio = extraer_medio(titulo)
+    angulo = obtener_angulo_secundario(titular_limpio, titular_limpio)
 
-    p1 = f"{titular_limpio}. El reporte difundido por {medio_ppal} coloca este tema en el radar de {categoria.lower()} y abre el debate sobre qué viene ahora."
+    p1 = f"{titular_limpio}. De acuerdo con el reporte difundido por {medio}, el asunto gana peso en la agenda de {categoria.lower()} y despierta atención por su impacto práctico."
 
-    if resumen_rss and resumen_rss.lower() != titulo.lower():
-        p2 = f"Contexto clave: {resumen_rss}."
+    p2 = (
+        f"Más allá del titular inicial, este tipo de novedades suele mover decisiones de usuarios, empresas y mercados a corto plazo, "
+        f"ya sea por cambios en los costos, en los niveles de seguridad o en las reglas del sector."
+    )
+
+    if angulo:
+        p3 = f"{angulo} Contrastar estos puntos ayuda a distinguir entre el impacto inmediato de la noticia y sus efectos de fondo."
     else:
-        p2 = f"Contexto clave: el caso pone atención sobre \"{titular_limpio}\" y sus efectos directos en decisiones, costos o hábitos cotidianos."
+        p3 = (
+            f"Los próximos días serán clave para comprobar el alcance real de este hecho en {categoria.lower()}, "
+            f"a medida que surjan confirmaciones, cifras o respuestas oficiales."
+        )
 
-    if matices:
-        angulos = " ; ".join([f"{m} apunta a: {tc}" for m, tc in matices])
-        p3 = f"Otras miradas del tema: al cruzar cobertura relacionada, {angulos}."
-    else:
-        p3 = f"Qué vigilar: la evolución de este anuncio y las respuestas del sector marcarán si se trata de un giro puntual o de una tendencia sostenida en {categoria.lower()}."
-
-    return f"{p1}\n\n{p2}\n\n{p3}", p1
+    resumen_corto = f"{titular_limpio}. Reporte de {medio} en {categoria.lower()}."
+    cuerpo = f"<p>{p1}</p>\n\n<h2>Por qué importa</h2>\n<p>{p2}</p>\n\n<h2>Qué observar</h2>\n<p>{p3}</p>"
+    return cuerpo, resumen_corto
 
 def main():
     articulos = []
@@ -115,8 +115,6 @@ def main():
             titulo = limpiar(getattr(e, "title", ""))
             if not titulo:
                 continue
-            resumen_rss = limpiar(getattr(e, "summary", ""))
-            enlace = limpiar(getattr(e, "link", "")) or "https://news.google.com"
             fecha = formatear_fecha_es(limpiar(getattr(e, "published", "")))
 
             foto = None
@@ -128,24 +126,21 @@ def main():
             if not foto:
                 foto = FOTOS[len(articulos) % len(FOTOS)]
 
-            idx_act = len(articulos)
-            cuerpo, bajada = armar_nota(titulo, resumen_rss, cat, idx_act)
-
+            cuerpo, resumen = armar_articulo(titulo, cat, len(articulos))
             articulos.append({
-                "id": idx_act + 1,
+                "id": len(articulos) + 1,
                 "categoria": cat,
                 "titulo": titulo,
-                "resumen": bajada,
+                "resumen": resumen,
                 "contenido": cuerpo,
                 "imagen": foto,
-                "enlace": enlace,
                 "fecha": fecha,
             })
 
     with open("noticias.js", "w", encoding="utf-8") as f:
         f.write("const NOTICIAS = " + json.dumps(articulos, ensure_ascii=False, indent=2) + ";\n")
 
-    print(f"[OK] {len(articulos)} artículos con cruce de fuentes e imágenes únicas.")
+    print(f"[OK] {len(articulos)} artículos redactados con mayor fluidez.")
 
 if __name__ == "__main__":
     main()

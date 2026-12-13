@@ -3,30 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pulso Diario</title>
+  <title>Pulso Diario — Finanzas, Mercados y Actualidad</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #ffffff;
-      color: #000000;
-      font-family: system-ui, -apple-system, sans-serif;
-      line-height: 1.6;
+      background: #f7f6f2;
+      color: #18181b;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
     }
     header {
-      border-bottom: 2px solid #000000;
+      background: #111317;
+      color: #ffffff;
+      border-bottom: 3px solid #c81e1e;
       padding: 14px 18px;
-      background: #ffffff;
       position: sticky;
       top: 0;
-      z-index: 10;
-    }
-    .wrap {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 18px;
+      z-index: 20;
     }
     .top-bar {
-      max-width: 1000px;
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -40,93 +36,179 @@
       gap: 10px;
       font-weight: 900;
       font-size: 1.3rem;
-      letter-spacing: 0.12em;
-      color: #000000;
+      letter-spacing: 0.1em;
+      color: #ffffff;
       text-decoration: none;
       cursor: pointer;
+    }
+    .logo svg {
+      color: #ef4444;
     }
     nav {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
-    button {
-      background: #ffffff;
-      color: #000000;
-      border: 1px solid #000000;
+    nav button {
+      background: #1d2129;
+      color: #f4f4f5;
+      border: 1px solid #323846;
       padding: 7px 13px;
+      border-radius: 4px;
       font-weight: 700;
+      font-size: 0.88rem;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
-    button:hover {
-      background: #000000;
+    nav button:hover, nav button.activo {
+      background: #c81e1e;
+      border-color: #c81e1e;
       color: #ffffff;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 18px;
+    }
+    .franja-seccion {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e4e2dc;
+    }
+    .franja-titulo {
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #c81e1e;
     }
     #home-view {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
     }
     .card {
-      border: 1px solid #000000;
       background: #ffffff;
+      border: 1px solid #e5e2da;
+      border-radius: 6px;
+      overflow: hidden;
       cursor: pointer;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 2px 8px rgba(17, 19, 23, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #c81e1e;
+      box-shadow: 0 8px 20px rgba(17, 19, 23, 0.09);
     }
     .card img {
       width: 100%;
       height: 190px;
       object-fit: cover;
-      border-bottom: 1px solid #000000;
-      filter: grayscale(100%);
+      display: block;
     }
     .card-body {
-      padding: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
     }
     .meta {
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #c81e1e;
       text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
     .card h2 {
       font-size: 1.15rem;
-      margin-bottom: 8px;
+      line-height: 1.32;
+      color: #111317;
+    }
+    .card p {
+      font-size: 0.94rem;
+      color: #3f3f46;
     }
     #article-view, #static-view {
       display: none;
-      border: 1px solid #000000;
-      padding: 20px;
       background: #ffffff;
+      border: 1px solid #e5e2da;
+      border-radius: 6px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(17, 19, 23, 0.06);
+    }
+    .btn-secundario {
+      background: #f4f4f5;
+      color: #18181b;
+      border: 1px solid #d4d4d8;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secundario:hover {
+      background: #e4e4e7;
+    }
+    .btn-primario {
+      background: #c81e1e;
+      color: #ffffff;
+      border: 1px solid #c81e1e;
+      padding: 9px 16px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primario:hover {
+      background: #a61616;
     }
     #article-view h1, #static-view h1 {
-      font-size: 1.7rem;
-      margin: 10px 0 14px;
+      font-size: 1.75rem;
+      line-height: 1.25;
+      color: #111317;
+      margin: 12px 0 14px;
+    }
+    #article-view h2, #static-view h2 {
+      font-size: 1.2rem;
+      color: #111317;
+      margin: 18px 0 8px;
+      padding-left: 10px;
+      border-left: 3px solid #c81e1e;
     }
     #article-view img {
       width: 100%;
-      max-height: 380px;
+      max-height: 390px;
       object-fit: cover;
-      border: 1px solid #000000;
-      filter: grayscale(100%);
-      margin-bottom: 14px;
+      border-radius: 4px;
+      margin: 10px 0 16px;
     }
     #article-view p, #static-view p {
-      margin-bottom: 12px;
+      margin-bottom: 13px;
+      color: #27272a;
+      font-size: 1rem;
     }
     .acciones {
-      margin-top: 18px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #e4e2dc;
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
     .ad-box {
-      border: 1px dashed #000000;
+      background: #ffffff;
+      border: 1px dashed #a1a1aa;
+      border-radius: 4px;
       padding: 12px;
       margin: 18px 0;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
+      color: #52525b;
     }
   </style>
 </head>
@@ -134,18 +216,18 @@
   <header>
     <div class="top-bar">
       <a class="logo" onclick="irInicio('Todas')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <rect x="2" y="2" width="20" height="20"></rect>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <rect x="2" y="2" width="20" height="20" rx="2"></rect>
           <polyline points="4 13 8 13 11 7 14 17 17 13 20 13"></polyline>
         </svg>
         <span>PULSO DIARIO</span>
       </a>
       <nav>
-        <button onclick="irInicio('Todas')">Inicio</button>
-        <button onclick="irInicio('Finanzas')">Finanzas</button>
-        <button onclick="irInicio('Actualidad')">Actualidad</button>
-        <button onclick="abrirPagina('nosotros')">Sobre Nosotros</button>
-        <button onclick="abrirPagina('contacto')">Contacto</button>
+        <button id="btn-Todas" class="activo" onclick="irInicio('Todas')">Inicio</button>
+        <button id="btn-Finanzas" onclick="irInicio('Finanzas')">Finanzas</button>
+        <button id="btn-Actualidad" onclick="irInicio('Actualidad')">Actualidad</button>
+        <button id="btn-nosotros" onclick="abrirPagina('nosotros')">Sobre Nosotros</button>
+        <button id="btn-contacto" onclick="abrirPagina('contacto')">Contacto</button>
       </nav>
     </div>
   </header>
@@ -153,18 +235,23 @@
   <main class="wrap">
     <div id="ad-top" class="ad-box">ESPACIO ADSTERRA SUPERIOR</div>
 
+    <div id="barra-seccion" class="franja-seccion">
+      <span id="etiqueta-seccion" class="franja-titulo">Portada • Últimas Coberturas</span>
+    </div>
+
     <section id="home-view"></section>
 
     <article id="article-view">
-      <button onclick="irInicio('Todas')">← Volver</button>
+      <button class="btn-secundario" onclick="irInicio(categoriaActiva)">← Volver a la portada</button>
       <div id="article-body"></div>
       <div class="acciones">
-        <button onclick="siguienteNoticia()">Siguiente noticia →</button>
+        <button class="btn-primario" onclick="siguienteNoticia()">Siguiente noticia →</button>
+        <button class="btn-secundario" onclick="irInicio(categoriaActiva)">Ver todas las noticias</button>
       </div>
     </article>
 
     <section id="static-view">
-      <button onclick="irInicio('Todas')">← Volver</button>
+      <button class="btn-secundario" onclick="irInicio('Todas')">← Volver al inicio</button>
       <div id="static-body"></div>
     </section>
 
@@ -175,28 +262,57 @@
   <script>
     const DATOS = Array.isArray(window.NOTICIAS) ? window.NOTICIAS : (typeof NOTICIAS !== "undefined" ? NOTICIAS : []);
     let indiceActual = 0;
+    let categoriaActiva = "Todas";
 
     const PAGINAS = {
-      nosotros: "<h1>Sobre Nosotros</h1><p>Pulso Diario publica noticias y análisis de finanzas y actualidad en un formato directo.</p>",
-      contacto: "<h1>Contacto</h1><p>Escríbenos para consultas editoriales o publicidad a través de nuestros canales oficiales.</p>"
+      nosotros: `
+        <h1>Sobre Nosotros</h1>
+        <p><strong>Pulso Diario</strong> es un espacio editorial independiente dedicado a seguir de cerca los movimientos de finanzas, mercados, tecnología y actualidad global con un formato ágil y claro.</p>
+        <h2>Nuestro enfoque</h2>
+        <p>Reunimos reportes diarios y contrastamos distintos ángulos informativos para que el lector entienda rápido qué pasó, por qué importa y qué conviene vigilar en los próximos días.</p>
+        <h2>Lectura directa</h2>
+        <p>Buscamos que cada nota aporte contexto real en pocos minutos, sin rodeos innecesarios y con acceso rápido entre secciones y noticias relacionadas.</p>
+      `,
+      contacto: `
+        <h1>Contacto</h1>
+        <p>¿Tienes una sugerencia de tema, detectaste algún dato por precisar o quieres consultar sobre espacios publicitarios y colaboraciones?</p>
+        <h2>Canales de comunicación</h2>
+        <p>Puedes escribirnos a <strong>contacto@pulsodiario.local</strong> o comunicarte mediante nuestras cuentas oficiales en redes sociales conforme se habiliten los canales de difusión del proyecto.</p>
+        <h2>Publicidad y alianzas</h2>
+        <p>Las consultas sobre formatos promocionales, menciones o patrocinios se atienden indicando el asunto y el alcance deseado.</p>
+      `
     };
+
+    function marcarBoton(idBtn) {
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("activo"));
+      const el = document.getElementById(idBtn);
+      if (el) el.classList.add("activo");
+    }
 
     function mostrar(vista) {
       document.getElementById("home-view").style.display = vista === "home" ? "grid" : "none";
+      document.getElementById("barra-seccion").style.display = vista === "home" ? "flex" : "none";
       document.getElementById("article-view").style.display = vista === "article" ? "block" : "none";
       document.getElementById("static-view").style.display = vista === "static" ? "block" : "none";
       window.scrollTo(0, 0);
     }
 
     function irInicio(cat) {
+      categoriaActiva = cat || "Todas";
+      marcarBoton("btn-" + categoriaActiva);
+      document.getElementById("etiqueta-seccion").textContent =
+        categoriaActiva === "Todas" ? "Portada • Últimas Coberturas" : "Sección • " + categoriaActiva;
       mostrar("home");
+
       const grid = document.getElementById("home-view");
-      const items = (!cat || cat === "Todas") ? DATOS : DATOS.filter(n => n.categoria === cat);
+      const items = categoriaActiva === "Todas" ? DATOS : DATOS.filter(n => n.categoria === categoriaActiva);
       grid.innerHTML = "";
+
       if (!items.length) {
-        grid.innerHTML = "<p>No hay noticias en esta sección.</p>";
+        grid.innerHTML = "<p>No hay noticias disponibles en esta categoría por ahora.</p>";
         return;
       }
+
       items.forEach((n) => {
         const idxGlobal = DATOS.indexOf(n);
         const card = document.createElement("article");
@@ -222,7 +338,7 @@
         .split(/\n\s*\n/)
         .map(p => p.trim())
         .filter(Boolean)
-        .map(p => `<p>${p}</p>`)
+        .map(p => p.startsWith("<h2") || p.startsWith("<p") ? p : `<p>${p}</p>`)
         .join("");
 
       document.getElementById("article-body").innerHTML = `
@@ -239,6 +355,7 @@
     }
 
     function abrirPagina(clave) {
+      marcarBoton("btn-" + clave);
       document.getElementById("static-body").innerHTML = PAGINAS[clave] || PAGINAS.nosotros;
       mostrar("static");
     }
