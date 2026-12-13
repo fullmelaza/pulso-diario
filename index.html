@@ -595,5 +595,37 @@
 })();
 </script>
 
+
+<script>
+(function () {
+  const paginasRespaldo = {
+    nosotros: "<h2>Sobre Nosotros</h2><p>Pulso Diario reúne cobertura de finanzas, mercados y actualidad con enfoque práctico y lectura directa.</p>",
+    contacto: "<h2>Contacto</h2><p>Para consultas editoriales, publicidad o colaboraciones, escríbenos a través de nuestros canales oficiales de Pulso Diario.</p>"
+  };
+
+  const origOpenStatic = window.openStaticPage;
+  window.openStaticPage = function (clave) {
+    const homeEl = document.getElementById("home-view");
+    const articleEl = document.getElementById("article-view");
+    const staticEl = document.getElementById("static-view");
+    const contentEl = document.getElementById("static-content");
+
+    if (homeEl) homeEl.style.display = "none";
+    if (articleEl) articleEl.style.display = "none";
+    if (staticEl) staticEl.style.display = "block";
+    if (contentEl) {
+      const textoActual = (contentEl.innerHTML || "").trim();
+      if (typeof origOpenStatic === "function") {
+        try { origOpenStatic(clave); } catch (e) {}
+      }
+      if (!contentEl.innerHTML || !contentEl.innerHTML.trim() || contentEl.innerHTML.trim() === textoActual) {
+        contentEl.innerHTML = paginasRespaldo[clave] || paginasRespaldo.nosotros;
+      }
+    }
+    window.scrollTo(0, 0);
+  };
+})();
+</script>
+
 </body>
 </html>
