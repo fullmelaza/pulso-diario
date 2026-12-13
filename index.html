@@ -77,73 +77,153 @@
 </style>
 
 
-<!-- ESTILO_PORTAL_V2 -->
-<style>
+
+
+<!-- ESTILO_BN_IMPONENTE -->
+<style id="estilo-bn-imponente">
+  :root {
+    --bg: #050505 !important;
+    --card: #0e0e0e !important;
+    --text: #ffffff !important;
+    --muted: #b3b3b3 !important;
+    --accent: #ffffff !important;
+  }
   body {
-    background: #090d16 !important;
-    color: #f1f5f9 !important;
+    background: #050505 !important;
+    color: #ffffff !important;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
   }
   header {
-    background: #0f172a !important;
-    border-bottom: 3px solid #ef4444 !important;
-    box-shadow: 0 6px 24px rgba(0,0,0,0.45) !important;
+    background: #000000 !important;
+    border-bottom: 2px solid #ffffff !important;
+    box-shadow: none !important;
   }
   .logo {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
     color: #ffffff !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.6px !important;
+    font-weight: 900 !important;
+    font-size: 1.35rem !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+  }
+  .brand-mark {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #ffffff !important;
   }
   nav button {
-    border-radius: 999px !important;
-    padding: 7px 15px !important;
-    font-weight: 600 !important;
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid #ffffff !important;
+    border-radius: 2px !important;
+    padding: 7px 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    transition: background 0.15s ease, color 0.15s ease !important;
+  }
+  nav button:hover, nav button.active {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .filters button {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid #525252 !important;
+    border-radius: 2px !important;
+  }
+  .filters button:hover {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #ffffff !important;
   }
   #home-view {
     display: grid !important;
     grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)) !important;
-    gap: 1.4rem !important;
+    gap: 1.35rem !important;
   }
   #home-view .card {
-    background: #131c2e !important;
-    border: 1px solid #24324d !important;
-    border-radius: 14px !important;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.28) !important;
+    background: #0e0e0e !important;
+    border: 1px solid #2b2b2b !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+  }
+  #home-view .card:hover {
+    border-color: #ffffff !important;
+    transform: translateY(-2px) !important;
   }
   #home-view .card:first-child {
     grid-column: 1 / -1 !important;
     display: grid !important;
-    grid-template-columns: 1.3fr 1fr !important;
-    background: linear-gradient(135deg, #162036 0%, #0f172a 100%) !important;
-    border-color: #ef4444 !important;
+    grid-template-columns: 1.35fr 1fr !important;
+    background: #0b0b0b !important;
+    border: 1px solid #ffffff !important;
   }
   #home-view .card:first-child img {
     height: 100% !important;
-    min-height: 250px !important;
-    max-height: 350px !important;
+    min-height: 260px !important;
+    max-height: 360px !important;
   }
   #home-view .card:first-child h2 {
-    font-size: 1.6rem !important;
+    font-size: 1.65rem !important;
     color: #ffffff !important;
+  }
+  .card img, #article-content img.hero-img {
+    filter: grayscale(100%) contrast(1.08) !important;
   }
   .tag {
     display: inline-block !important;
-    background: #1d4ed8 !important;
-    color: #eff6ff !important;
-    padding: 4px 10px !important;
-    border-radius: 6px !important;
-    font-size: 0.78rem !important;
-    font-weight: 700 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 3px 9px !important;
+    border-radius: 2px !important;
+    font-size: 0.75rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
     margin-bottom: 10px !important;
   }
   #article-view, #static-view {
-    background: #131c2e !important;
-    border: 1px solid #24324d !important;
-    border-radius: 14px !important;
+    background: #0e0e0e !important;
+    border: 1px solid #ffffff !important;
+    border-radius: 4px !important;
+  }
+  #article-content h1 {
+    font-size: 1.85rem !important;
+    line-height: 1.25 !important;
+    margin: 10px 0 14px !important;
+    color: #ffffff !important;
   }
   #article-content p {
     line-height: 1.75 !important;
     margin-bottom: 14px !important;
     font-size: 1.03rem !important;
+    color: #e5e5e5 !important;
+  }
+  .back-btn, .cta-smartlink {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #ffffff !important;
+    border-radius: 2px !important;
+    font-weight: 800 !important;
+  }
+  .back-btn:hover, .cta-smartlink:hover {
+    background: #000000 !important;
+    color: #ffffff !important;
+  }
+  .fuente-discreta {
+    margin-top: 18px !important;
+    padding-top: 12px !important;
+    border-top: 1px solid #333333 !important;
+    font-size: 0.9rem !important;
+    color: #b3b3b3 !important;
+  }
+  .fuente-discreta a {
+    color: #ffffff !important;
+    text-decoration: underline !important;
   }
   @media (max-width: 820px) {
     #home-view .card:first-child {
@@ -154,14 +234,13 @@
     }
   }
 </style>
-<!-- /ESTILO_PORTAL_V2 -->
-
+<!-- /ESTILO_BN_IMPONENTE -->
 </head>
 <body>
 
 <header>
   <div class="nav">
-    <a href="#" class="logo" onclick="renderGrid('Todas')">⚡ PULSO DIARIO</a>
+    <a href="#" class="logo" onclick="renderGrid('Todas')"><span class="brand-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="1.5" y="1.5" width="21" height="21" rx="4" stroke="currentColor" stroke-width="2"/><path d="M4.5 12.5H8L10.2 7.5L13.6 16.5L15.8 12.5H19.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span> PULSO DIARIO</a>
     <nav class="filters" aria-label="Navegación principal">
       <button onclick="renderGrid('Todas')">Inicio</button>
       <button onclick="renderGrid('Finanzas')">Finanzas</button>
