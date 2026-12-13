@@ -142,14 +142,21 @@
       }
 
       function renderGrid(categoria) {
-        // Safely hide views if they exist
-        if (staticView) staticView.style.display = 'none';
-        if (articleView) articleView.style.display = 'none';
-        if (homeView) {
-          homeView.style.display = 'grid';
-          homeView.innerHTML = '';
+        const staticViewEl = document.getElementById('static-view');
+        const articleViewEl = document.getElementById('article-view');
+        const homeViewEl = document.getElementById('home-view');
+
+        // Hide static/art/article views if they exist
+        if (staticViewEl) staticViewEl.style.display = 'none';
+        if (articleViewEl) articleViewEl.style.display = 'none';
+        
+        // Show grid layout for home view if exists
+        if (homeViewEl) {
+          homeViewEl.style.display = 'grid';
+          homeViewEl.innerHTML = ''; // clear previous content
         }
 
+        // SEO update
         actualizarSEO(
           "Pulso Diario | Finanzas, Mercados y Actualidad Global",
           "Análisis diario sobre finanzas personales, mercados digitales, economía y actualidad global.",
@@ -161,9 +168,9 @@
           ? listaNoticias
           : listaNoticias.filter(n => n.categoria === categoria);
 
-        if (homeView) {
+        if (homeViewEl) {
           if (filtradas.length === 0) {
-            homeView.innerHTML = '<p class="no-articles">No hay artículos disponibles en esta categoría.</p>';
+            homeViewEl.innerHTML = '<p class="no-articles">No hay artículos disponibles en esta categoría.</p>';
           } else {
             filtradas.forEach(n => {
               const img = getImagen(n);
@@ -178,7 +185,7 @@
                   <p>${n.resumen}</p>
                 </div>
               `;
-              homeView.appendChild(div);
+              homeViewEl.appendChild(div);
             });
           }
         }
@@ -189,10 +196,10 @@
         if (!n) return;
         const img = getImagen(n);
 
-        if (homeView) homeView.style.display = 'none';
-        if (staticView) staticView.style.display = 'none';
-        if (articleView) {
-          articleView.style.display = 'block';
+        if (homeViewEl) homeViewEl.style.display = 'none';
+        if (staticViewEl) staticViewEl.style.display = 'none';
+        if (articleViewEl) {
+          articleViewEl.style.display = 'block';
           window.scrollTo(0, 0);
         }
 
@@ -224,10 +231,10 @@
       }
 
       function openStaticPage(clave) {
-        if (homeView) homeView.style.display = 'none';
-        if (articleView) articleView.style.display = 'none';
-        if (staticView) {
-          staticView.style.display = 'block';
+        if (homeViewEl) homeViewEl.style.display = 'none';
+        if (articleViewEl) articleViewEl.style.display = 'none';
+        if (staticViewEl) {
+          staticViewEl.style.display = 'block';
           window.scrollTo(0, 0);
           document.getElementById('static-content').innerHTML = PAGINAS_LEGALES[clave] || "";
         }
