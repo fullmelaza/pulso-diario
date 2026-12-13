@@ -223,7 +223,13 @@
             <h1>${n.titulo}</h1>
             <p><strong>${n.resumen}</strong></p>
             <img class="hero-img" src="${img}" alt="${n.titulo}">
-            ${n.contenido}
+            ${String(n.contenido || n.resumen || "")
+              .split(/\n\s*\n/)
+              .map(p => p.trim())
+              .filter(Boolean)
+              .map(p => p.startsWith("<p") ? p : `<p>${p}</p>`)
+              .join("")}
+            ${n.enlace ? `<p><a href="${n.enlace}" target="_blank" rel="noopener noreferrer">Leer noticia completa en la fuente original →</a></p>` : ""}
             <br>
             <button class="cta-smartlink" onclick="nextArticle()">Siguiente noticia →</button>
           `;
