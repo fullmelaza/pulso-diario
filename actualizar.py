@@ -1,165 +1,130 @@
-import os
 import json
-import feedparser
+import re
+import html
+import urllib.parse
 import requests
-import time
+import feedparser
+
+FEEDS = [
+    ("Finanzas", "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=es-419&gl=US&ceid=US:es-419"),
+    ("Actualidad", "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=es-419&gl=US&ceid=US:es-419"),
+]
+
+FOTOS = [
+    "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+]
+
+def limpiar(txt):
+    if not txt:
+        return ""
+    s = html.unescape(str(txt))
+    s = re.sub(r"<[^>]+>", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+def extraer_medio(titulo):
+    m = re.search(r"\s-\s([^-]+)$", titulo)
+    if m:
+        return m.group(1).strip(), re.sub(r"\s-\s[^-]+$", "", titulo).strip()
+    return "Prensa especializada", titulo.strip()
+
+def buscar_matices(consulta):
+    palabras = [p for p in re.findall(r"[A-Za-zÁÉÍÓÚáéíóúñÑ]{4,}", consulta) if p.lower() not in {"para", "como", "sobre", "tras", "entre", "este", "esta", "unos", "unas", "del", "las", "los"}]
+    if not palabras:
+        return []
+    q = urllib.parse.quote(" ".join(palabras[:4]))
+    url = f"https://news.google.com/rss/search?q={q}&hl=es-419&gl=US&ceid=US:es-419"
+    matices = []
+    try:
+        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
+        d = feedparser.parse(r.text)
+        for e in getattr(d, "entries", [])[:4]:
+            t = limpiar(getattr(e, "title", ""))
+            medio, titular_c = extraer_medio(t)
+            if titular_c and titular_c.lower() not in consulta.lower():
+                matices.append((medio, titular_c))
+            if len(matices) >= 2:
+                break
+    except Exception:
+        pass
+    return matices
+
+def armar_nota(titulo, resumen_rss, categoria, idx):
+    medio_ppal, titular_limpio = extraer_medio(titulo)
+    matices = buscar_matices(titular_limpio)
+
+    p1 = f"{titular_limpio}. El reporte difundido por {medio_ppal} coloca este tema en el radar de {categoria.lower()} y abre el debate sobre qué viene ahora."
+
+    if resumen_rss and resumen_rss.lower() != titulo.lower():
+        p2 = f"Contexto clave: {resumen_rss}."
+    else:
+        p2 = f"Contexto clave: el caso pone atención sobre \"{titular_limpio}\" y sus efectos directos en decisiones, costos o hábitos cotidianos."
+
+    if matices:
+        angulos = " ; ".join([f"{m} apunta a: {tc}" for m, tc in matices])
+        p3 = f"Otras miradas del tema: al cruzar cobertura relacionada, {angulos}."
+    else:
+        p3 = f"Qué vigilar: la evolución de este anuncio y las respuestas del sector marcarán si se trata de un giro puntual o de una tendencia sostenida en {categoria.lower()}."
+
+    return f"{p1}\n\n{p2}\n\n{p3}", p1
 
 def main():
-    api_key = os.getenv('OPENROUTER_API_KEY')
-    # Updated RSS URLs for Spanish (es-419) and US region, with proper section topics
-    RSS_URLS = {
-        'business': 'https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=es-419&gl=US&ceid=US:es-419',
-        'technology': 'https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=es-419&gl=US&ceid=US:es-419'
-    }
+    articulos = []
+    usadas = set()
 
-    items = []
-
-    # --- Define generate_article (with retry) before any usage ---
-    def generate_article(title, attempt=1):
-        if not api_key:
-            print(f"  [Fallback] Sin OPENROUTER_API_KEY. Usando resumen RSS para: {title}")
-            return f"Resumen automático sobre: {title}. (Sin API key configurada)"
-        url = "https://openrouter.ai/api/v1/chat/completions"
-        headers = {
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json"
-        }
-        payload = {
-            "model": "openrouter/free",
-            "temperature": 0.3,
-            "messages": [
-                {"role": "system", "content": "You are a serious journalist. Write a concise, factual article about the given topic. Do not invent data or use clickbait. Keep it realistic and informative."},
-                {"role": "user", "content": f"Write a serious article about: {title}"}
-            ],
-            "max_tokens": 500
-        }
+    for cat, url in FEEDS:
         try:
-            response = requests.post(url, headers=headers, json=payload, timeout=15)
-            print(f"  [OpenRouter] Intento {attempt}: Status {response.status_code}")
-            if response.status_code == 200:
-                data = response.json()
-                # Safely extract content
-                content = data.get('choices', [{}])[0].get('message', {}).get('content')
-                if isinstance(content, str) and content.strip():
-                    return content.strip()
-                else:
-                    print(f"  [OpenRouter] Contenido vacío o no válido en intento {attempt}")
-            # Non-200 or empty content
-            if attempt < 3:
-                print(f"  [OpenRouter] Intento {attempt} fallido. Reintentando en 2s...")
-                time.sleep(2)
-                return generate_article(title, attempt + 1)
-            else:
-                print(f"  [Fallback] OpenRouter falló después de 3 intentos. Usando RSS: {title}")
-                return f"Artículo sobre: {title}. (Fuente: Google News RSS)"
+            r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+            d = feedparser.parse(r.text)
         except Exception as e:
-            print(f"  [OpenRouter] Excepción en intento {attempt}: {e}")
-            if attempt < 3:
-                time.sleep(2)
-                return generate_article(title, attempt + 1)
-            return f"Artículo sobre: {title}. (Error: {str(e)})"
+            print(f"[RSS] Error en {cat}: {e}")
+            continue
 
-    # --- Step 1: Download RSS ---
-    print("=== Descargando feeds RSS de Google News (secciones: BUSINESS, TECHNOLOGY) ===")
-    all_entries = []
-    # User-Agent to mimic a browser
-    headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'}
-    for section, url in RSS_URLS.items():
-        feed = feedparser.parse(url, request_headers=headers)
-        print(f"  - Sección '{section}': {len(feed.entries)} entradas encontradas")
-        all_entries.extend(feed.entries[:2])
-    print(f"Total de entradas RSS: {len(all_entries)}")
+        for e in getattr(d, "entries", [])[:4]:
+            titulo = limpiar(getattr(e, "title", ""))
+            if not titulo:
+                continue
+            resumen_rss = limpiar(getattr(e, "summary", ""))
+            enlace = limpiar(getattr(e, "link", "")) or "https://news.google.com"
+            fecha = limpiar(getattr(e, "published", "")) or "Hoy"
 
-    # Fallback if no entries from RSS
-    if len(all_entries) == 0:
-        print("  [Fallback] RSS devolvió 0 entradas. Usando artículos de respaldo.")
-        # Create 4 fallback articles (2 business, 2 technology)
-        fallback_articles = [
-            {
-                'title': 'La inflación en la eurozona cae al 2,4% en marzo, su nivel más bajo desde 2021',
-                'summary': 'El IPC interanual se modera tres décimas respecto a febrero, impulsado por la bajada de la energía y los alimentos.',
-                'category': 'Business',
-                'image': 'https://via.placeholder.com/600x400?text=Inflación+Eurozona'
-            },
-            {
-                'title': 'El BCE mantiene los tipos de interés en el 4,5% y avisa de que la inflación sigue siendo alta',
-                'summary': 'Christine Lagarde señala que la inflación subyacente sigue siendo elevada y que las decisiones futuras dependerán de los datos.',
-                'category': 'Business',
-                'image': 'https://via.placeholder.com/600x400?text=BCE+Tipos+Interés'
-            },
-            {
-                'title': 'Apple presenta el iPhone 16 con mejoras en IA y cámara, pero sin cambios de diseño radicales',
-                'summary': 'El nuevo modelo integra el chip A18 y funciones de inteligencia artificial generativa en iOS 18.',
-                'category': 'Technology',
-                'image': 'https://via.placeholder.com/600x400?text=iPhone+16+IA'
-            },
-            {
-                'title': 'Microsoft y OpenAI amplían su alianza con una inversión de 10.000 millones en supercomputación',
-                'summary': 'La asociación busca acelerar la investigación en IA y desplegar modelos más grandes en Azure.',
-                'category': 'Technology',
-                'image': 'https://via.placeholder.com/600x400?text=Microsoft+OpenAI'
-            }
-        ]
-        for i, art in enumerate(fallback_articles):
-            content = generate_article(art['title'])
-            items.append({
-                'id': i + 1,
-                'categoria': art['category'],
-                'fecha': 'Hoy',
-                'titulo': art['title'],
-                'resumen': art['summary'],
-                'imagen': art['image'],
-                'contenido': content
-            })
-    else:
-        # --- Step 2: Try OpenRouter for each title, with retry and fallback ---
-        print("\n=== Generando artículos con OpenRouter (temperatura 0.3) ===")
-        for i, entry in enumerate(all_entries[:4]):
-            title = entry.title
-            print(f"  [{i+1}/{min(4, len(all_entries))}] Procesando: {title}")
-            content = generate_article(title)
-            summary = entry.summary if 'summary' in entry else ''
-            image = ""
-            if 'links' in entry:
-                for l in entry.links:
-                    if l.get('type', '').startswith('image/'):
-                        image = l['href']
-                        break
-            if not image:
-                image = "https://via.placeholder.com/600x400?text=Imagen+Predeterminada"
-            items.append({
-                'id': i + 1,
-                'categoria': 'Business' if i < 2 else 'Technology',
-                'fecha': 'Hoy',
-                'titulo': title,
-                'resumen': summary,
-                'imagen': image,
-                'contenido': content
+            foto = None
+            for f_url in FOTOS:
+                if f_url not in usadas:
+                    foto = f_url
+                    usadas.add(f_url)
+                    break
+            if not foto:
+                foto = FOTOS[len(articulos) % len(FOTOS)]
+
+            idx_act = len(articulos)
+            cuerpo, bajada = armar_nota(titulo, resumen_rss, cat, idx_act)
+
+            articulos.append({
+                "id": idx_act + 1,
+                "categoria": cat,
+                "titulo": titulo,
+                "resumen": bajada,
+                "contenido": cuerpo,
+                "imagen": foto,
+                "enlace": enlace,
+                "fecha": fecha,
             })
 
-    # --- Step 3: Validate JSON ---
-    print("\n=== Validando JSON de salida ===")
-    json_str = json.dumps(items, ensure_ascii=False, indent=2)
-    try:
-        validated = json.loads(json_str)
-        print(f"  JSON válido. Total de artículos: {len(validated)}")
-    except json.JSONDecodeError as e:
-        print(f"  ERROR: JSON inválido: {e}")
-        items = []
+    with open("noticias.js", "w", encoding="utf-8") as f:
+        f.write("const NOTICIAS = " + json.dumps(articulos, ensure_ascii=False, indent=2) + ";\n")
 
-    # --- Step 4: Save noticias.js ---
-    print("\n=== Guardando noticias.js ===")
-    with open('noticias.js', 'w', encoding='utf-8') as f:
-        f.write('const NOTICIAS = [\n')
-        for i, item in enumerate(items):
-            item_json = json.dumps(item, ensure_ascii=False)
-            f.write(f'  {item_json}')
-            if i < len(items) - 1:
-                f.write(',\n')
-            else:
-                f.write('\n')
-        f.write('];\n')
-    print(f"  Archivo guardado con {len(items)} artículos.")
+    print(f"[OK] {len(articulos)} artículos con cruce de fuentes e imágenes únicas.")
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

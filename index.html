@@ -57,6 +57,25 @@
     .footer-links a:hover { text-decoration: underline; }
     .no-articles { text-align: center; color: var(--muted); padding: 2rem; font-size: 1.1rem; }
   </style>
+
+<style id="portal-cnn-style">
+  header { border-bottom: 3px solid #dc2626 !important; }
+  .logo { letter-spacing: 0.4px; }
+  #home-view.grid { gap: 1.35rem; }
+  #home-view.grid .card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; align-items: stretch; }
+  #home-view.grid .card:first-child img { height: 100%; min-height: 260px; max-height: 360px; }
+  #home-view.grid .card:first-child h2 { font-size: 1.65rem; }
+  @media (max-width: 780px) {
+    #home-view.grid .card:first-child { grid-template-columns: 1fr; }
+    #home-view.grid .card:first-child img { min-height: 190px; }
+  }
+  #article-content h1 { font-size: 1.8rem; line-height: 1.25; margin: 10px 0 14px; }
+  #article-content p { line-height: 1.75; margin-bottom: 14px; font-size: 1.03rem; }
+  .fuente-discreta { margin-top: 18px; padding-top: 12px; border-top: 1px solid #334155; font-size: 0.9rem; }
+  .fuente-discreta a { color: #38bdf8; text-decoration: none; }
+  .fuente-discreta a:hover { text-decoration: underline; }
+</style>
+
 </head>
 <body>
 
@@ -236,7 +255,7 @@
               .filter(Boolean)
               .map(p => p.startsWith("<p") ? p : `<p>${p}</p>`)
               .join("")}
-            ${n.enlace ? `<p><a href="${n.enlace}" target="_blank" rel="noopener noreferrer">Leer noticia completa en la fuente original →</a></p>` : ""}
+            ${n.enlace ? `<div class="fuente-discreta">Referencia del reporte: <a href="${n.enlace}" target="_blank" rel="noopener noreferrer">Ver nota en ${n.categoria} ↗</a></div>` : ""}
             <br>
             <button class="cta-smartlink" onclick="nextArticle()">Siguiente noticia →</button>
           `;
