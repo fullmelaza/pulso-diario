@@ -141,6 +141,10 @@
         document.getElementById('og-url').setAttribute("content", url);
       }
 
+      let homeViewEl = document.getElementById('home-view');
+      let articleViewEl = document.getElementById('article-view');
+      let staticViewEl = document.getElementById('static-view');
+      
       function renderGrid(categoria) {
         const staticViewEl = document.getElementById('static-view');
         const articleViewEl = document.getElementById('article-view');
@@ -361,6 +365,50 @@
 
 
 
+
+
+<script>
+(function () {
+  function getViews() {
+    return {
+      home: document.getElementById("home-view"),
+      article: document.getElementById("article-view"),
+      staticView: document.getElementById("static-view")
+    };
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    const v = getViews();
+    if (typeof window.homeViewEl === "undefined") window.homeViewEl = v.home;
+    if (typeof window.articleViewEl === "undefined") window.articleViewEl = v.article;
+    if (typeof window.staticViewEl === "undefined") window.staticViewEl = v.staticView;
+  });
+
+  // Respaldo por si openArticle o openStaticPage lanzan ReferenceError por homeViewEl
+  window.addEventListener("error", function (ev) {
+    if (!ev || !String(ev.message || "").includes("homeViewEl")) return;
+    ev.preventDefault();
+    const v = getViews();
+    const items = Array.isArray(window.NOTICIAS) ? window.NOTICIAS : (typeof listaNoticias !== "undefined" ? listaNoticias : []);
+    if (v.home) v.home.style.display = "none";
+    if (v.staticView) v.staticView.style.display = "none";
+    if (v.article && items.length) {
+      const n = items[0];
+      v.article.style.display = "block";
+      const cont = document.getElementById("article-content");
+      if (cont) {
+        const parrafos = String(n.contenido || n.resumen || "")
+          .split(/\n\s*\n/)
+          .map(p => p.trim())
+          .filter(Boolean)
+          .map(p => `<p>${p}</p>`)
+          .join("");
+        cont.innerHTML = `<span class="tag">${n.categoria || "Noticia"} • ${n.fecha || ""}</span><h1>${n.titulo || ""}</h1>${parrafos}${n.enlace ? `<p><a href="${n.enlace}" target="_blank" rel="noopener noreferrer">Leer en la fuente original →</a></p>` : ""}`;
+      }
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
