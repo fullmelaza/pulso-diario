@@ -1,4 +1,25 @@
 import json
+from email.utils import parsedate_to_datetime
+from datetime import datetime, timezone, timedelta
+
+DIAS_ES = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+MESES_ES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+
+def formatear_fecha_es(raw_fecha):
+    if not raw_fecha:
+        return "Hoy"
+    try:
+        dt = parsedate_to_datetime(raw_fecha)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        # Convertir a hora local de Venezuela (-04:00)
+        dt_local = dt.astimezone(timezone(timedelta(hours=-4)))
+        dia_sem = DIAS_ES[dt_local.weekday()]
+        mes = MESES_ES[dt_local.month - 1]
+        return f"{dia_sem}, {dt_local.day} {mes} {dt_local.year} · {dt_local.strftime('%H:%M')}"
+    except Exception:
+        return raw_fecha
+
 import re
 import html
 import urllib.parse
@@ -96,7 +117,7 @@ def main():
                 continue
             resumen_rss = limpiar(getattr(e, "summary", ""))
             enlace = limpiar(getattr(e, "link", "")) or "https://news.google.com"
-            fecha = limpiar(getattr(e, "published", "")) or "Hoy"
+            fecha = formatear_fecha_es(limpiar(getattr(e, "published", "")))
 
             foto = None
             for f_url in FOTOS:
