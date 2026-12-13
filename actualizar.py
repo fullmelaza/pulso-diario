@@ -30,6 +30,25 @@ FOTOS = [
 DIAS_ES = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
 MESES_ES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
+APERTURAS = [
+    "{titular}. {medio} informa sobre un movimiento que ya concentra miradas en {cat}.",
+    "El foco en {cat} pasa hoy por: {titular}, según datos reportados por {medio}.",
+    "{medio} difunde una novedad relevante: {titular}, un tema con lectura directa en {cat}.",
+    "Atención en {cat}: {titular}. Así lo recoge el seguimiento publicado por {medio}.",
+]
+
+CONTEXTOS = [
+    "Cuando ocurre un episodio así, el efecto inmediato suele notarse en las expectativas del sector, en la toma de decisiones y en la forma en que los usuarios evalúan riesgos.",
+    "Más allá del impacto del primer momento, conviene revisar cómo se acomodan los actores involucrados y qué implicaciones prácticas deja para quienes siguen de cerca {cat}.",
+    "Este tipo de reportes ayuda a medir el pulso del momento: separa el ruido inicial de los factores que sí pueden alterar precios, servicios o hábitos.",
+]
+
+CIERRES = [
+    "La evolución en las próximas jornadas y las reacciones oficiales darán pistas claras sobre su alcance real.",
+    "Seguir las actualizaciones vinculadas a este caso permitirá confirmar si se trata de un episodio puntual o de un cambio de tendencia.",
+    "Las próximas confirmaciones y cifras asociadas serán determinantes para evaluar el peso de esta noticia en el mediano plazo.",
+]
+
 def limpiar(txt):
     if not txt:
         return ""
@@ -71,32 +90,24 @@ def obtener_angulo_secundario(consulta, titular_actual):
             t = limpiar(getattr(e, "title", ""))
             medio, tc = extraer_medio(t)
             if tc and tc.lower() != titular_actual.lower() and len(tc.split()) >= 5:
-                return f"En coberturas relacionadas, {medio} también destaca el debate en torno a \"{tc.lower()}\"."
+                return f"En otras notas vinculadas, {medio} aborda un ángulo cercano: \"{tc.lower()}\"."
     except Exception:
         pass
     return ""
 
 def armar_articulo(titulo, categoria, idx):
     medio, titular_limpio = extraer_medio(titulo)
+    cat_min = categoria.lower()
     angulo = obtener_angulo_secundario(titular_limpio, titular_limpio)
 
-    p1 = f"{titular_limpio}. De acuerdo con el reporte difundido por {medio}, el asunto gana peso en la agenda de {categoria.lower()} y despierta atención por su impacto práctico."
-
-    p2 = (
-        f"Más allá del titular inicial, este tipo de novedades suele mover decisiones de usuarios, empresas y mercados a corto plazo, "
-        f"ya sea por cambios en los costos, en los niveles de seguridad o en las reglas del sector."
-    )
-
+    p1 = APERTURAS[idx % len(APERTURAS)].format(titular=titular_limpio, medio=medio, cat=cat_min)
+    p2 = CONTEXTOS[(idx + 1) % len(CONTEXTOS)].format(cat=cat_min)
+    p3 = CIERRES[(idx + 2) % len(CIERRES)].format(cat=cat_min)
     if angulo:
-        p3 = f"{angulo} Contrastar estos puntos ayuda a distinguir entre el impacto inmediato de la noticia y sus efectos de fondo."
-    else:
-        p3 = (
-            f"Los próximos días serán clave para comprobar el alcance real de este hecho en {categoria.lower()}, "
-            f"a medida que surjan confirmaciones, cifras o respuestas oficiales."
-        )
+        p3 = f"{angulo} {p3}"
 
-    resumen_corto = f"{titular_limpio}. Reporte de {medio} en {categoria.lower()}."
-    cuerpo = f"<p>{p1}</p>\n\n<h2>Por qué importa</h2>\n<p>{p2}</p>\n\n<h2>Qué observar</h2>\n<p>{p3}</p>"
+    resumen_corto = f"{titular_limpio} — {medio}."
+    cuerpo = f"<p>{p1}</p>\n\n<h2>Claves del tema</h2>\n<p>{p2}</p>\n\n<h2>Qué seguir de cerca</h2>\n<p>{p3}</p>"
     return cuerpo, resumen_corto
 
 def main():
@@ -140,7 +151,7 @@ def main():
     with open("noticias.js", "w", encoding="utf-8") as f:
         f.write("const NOTICIAS = " + json.dumps(articulos, ensure_ascii=False, indent=2) + ";\n")
 
-    print(f"[OK] {len(articulos)} artículos redactados con mayor fluidez.")
+    print(f"[OK] {len(articulos)} artículos generados con redacción variada.")
 
 if __name__ == "__main__":
     main()
