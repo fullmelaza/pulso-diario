@@ -38,9 +38,11 @@ def main():
             print(f"  [OpenRouter] Intento {attempt}: Status {response.status_code}")
             if response.status_code == 200:
                 data = response.json()
-                content = data['choices'][0]['message']['content'].strip()
-                if content:
-                    return content
+                content = data.get('choices', [{}])[0].get('message', {}).get('content')
+                if content and isinstance(content, str) and content.strip():
+                    return content.strip()
+                else:
+                    print(f"  [OpenRouter] Contenido vacío o no válido en intento {attempt}")
             # Non-200 or empty content
             if attempt < 3:
                 print(f"  [OpenRouter] Intento {attempt} fallido. Reintentando en 2s...")
