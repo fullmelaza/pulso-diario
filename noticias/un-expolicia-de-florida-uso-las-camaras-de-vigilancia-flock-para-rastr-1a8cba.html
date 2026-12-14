@@ -27,11 +27,32 @@ a{color:#b91c1c}
 .nav{margin:26px 0}
 .nav a{margin-right:16px;font-weight:700}
 footer{border-top:1px solid #ddd;padding:22px 18px;text-align:center;color:#666;font-size:.85rem}
+
+header .bar{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header .logo{color:#fff;font-weight:900;font-size:1.3rem;text-decoration:none}
+header nav a{color:#d4d4d8;margin-left:18px;text-decoration:none;font-weight:600;font-size:.95rem;letter-spacing:0}
+header nav a:hover{color:#fff}
+main.wide{max-width:1100px}
+.destacada{display:grid;grid-template-columns:1.3fr 1fr;gap:0;background:#fff;border-radius:10px;overflow:hidden;margin-bottom:28px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.destacada img{width:100%;height:100%;object-fit:cover;min-height:240px;display:block}
+.destacada .txt{padding:24px}
+.destacada h2{font-size:1.7rem;line-height:1.25;margin:6px 0 10px}
+.destacada h2 a,.card h3 a{color:#18181b;text-decoration:none}
+.destacada h2 a:hover,.card h3 a:hover{color:#b91c1c}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card img{width:100%;height:150px;object-fit:cover;display:block}
+.card .txt{padding:14px}
+.card h3{font-size:1.02rem;line-height:1.35;margin:4px 0}
+.tag{color:#c81e1e;font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px}
+.seccion{font-size:1.3rem;border-left:4px solid #c81e1e;padding-left:10px;margin:30px 0 14px}
+footer a{color:#666;margin:0 8px}
+@media(max-width:700px){.destacada{grid-template-columns:1fr}header nav a{margin:0 12px 0 0}}
 </style>
 </head>
 <body>
-<header><a href="https://fullmelaza.github.io/pulso-diario/">PULSO DIARIO</a></header>
-<main>
+<header><div class="bar"><a class="logo" href="https://fullmelaza.github.io/pulso-diario/">PULSO DIARIO</a><nav><a href="https://fullmelaza.github.io/pulso-diario/">Inicio</a><a href="https://fullmelaza.github.io/pulso-diario/categoria/finanzas.html">Finanzas</a><a href="https://fullmelaza.github.io/pulso-diario/categoria/actualidad.html">Actualidad</a><a href="https://fullmelaza.github.io/pulso-diario/noticias/">Archivo</a></nav></div></header>
+<main class="">
 <article>
 <h1>Un expolicía de Florida usó las cámaras de vigilancia Flock para rastrear a su expareja; detectaron hasta 360 búsquedas ilegales</h1>
 <p class="meta">Domingo, 13 dic 2026 · 00:44 · Actualidad · Fuente: Univision</p>
@@ -42,6 +63,6 @@ footer{border-top:1px solid #ddd;padding:22px 18px;text-align:center;color:#666;
 <div style="margin:24px 0;text-align:center"><small style="color:#777">Publicidad</small><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/f83705d8cb38cc0e326fa0fd05d78184"></script><div id="container-f83705d8cb38cc0e326fa0fd05d78184"></div></div>
 <p class="nav"><a href="https://fullmelaza.github.io/pulso-diario/">← Inicio</a><a href="https://fullmelaza.github.io/pulso-diario/noticias/">Más noticias</a></p>
 </main>
-<footer>Pulso Diario · Contenido informativo, no constituye asesoría financiera ni de inversión.</footer>
+<footer><p><a href="https://fullmelaza.github.io/pulso-diario/sobre-nosotros.html">Sobre nosotros</a><a href="https://fullmelaza.github.io/pulso-diario/contacto.html">Contacto</a><a href="https://fullmelaza.github.io/pulso-diario/privacidad.html">Privacidad</a><a href="https://fullmelaza.github.io/pulso-diario/aviso-legal.html">Aviso legal</a></p>Pulso Diario · Contenido informativo, no constituye asesoría financiera ni de inversión.</footer>
 </body>
 </html>

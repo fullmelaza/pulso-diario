@@ -1,391 +1,60 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pulso Diario — Finanzas, Mercados y Actualidad</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #f7f6f2;
-      color: #18181b;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.65;
-    }
-    header {
-      background: #111317;
-      color: #ffffff;
-      border-bottom: 3px solid #c81e1e;
-      padding: 14px 18px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .top-bar {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 900;
-      font-size: 1.3rem;
-      letter-spacing: 0.1em;
-      color: #ffffff;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .logo svg {
-      color: #ef4444;
-    }
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    nav button {
-      background: #1d2129;
-      color: #f4f4f5;
-      border: 1px solid #323846;
-      padding: 7px 13px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    nav button:hover, nav button.activo {
-      background: #c81e1e;
-      border-color: #c81e1e;
-      color: #ffffff;
-    }
-    .wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 20px 18px;
-    }
-    .franja-seccion {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #e4e2dc;
-    }
-    .franja-titulo {
-      font-size: 0.9rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #c81e1e;
-    }
-    #home-view {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e5e2da;
-      border-radius: 6px;
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 2px 8px rgba(17, 19, 23, 0.05);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: #c81e1e;
-      box-shadow: 0 8px 20px rgba(17, 19, 23, 0.09);
-    }
-    .card img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      display: block;
-    }
-    .card-body {
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-    .meta {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: #c81e1e;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .card h2 {
-      font-size: 1.15rem;
-      line-height: 1.32;
-      color: #111317;
-    }
-    .card p {
-      font-size: 0.94rem;
-      color: #3f3f46;
-    }
-    #article-view, #static-view {
-      display: none;
-      background: #ffffff;
-      border: 1px solid #e5e2da;
-      border-radius: 6px;
-      padding: 24px;
-      box-shadow: 0 4px 16px rgba(17, 19, 23, 0.06);
-    }
-    .btn-secundario {
-      background: #f4f4f5;
-      color: #18181b;
-      border: 1px solid #d4d4d8;
-      padding: 8px 14px;
-      border-radius: 4px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-secundario:hover {
-      background: #e4e4e7;
-    }
-    .btn-primario {
-      background: #c81e1e;
-      color: #ffffff;
-      border: 1px solid #c81e1e;
-      padding: 9px 16px;
-      border-radius: 4px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-primario:hover {
-      background: #a61616;
-    }
-    #article-view h1, #static-view h1 {
-      font-size: 1.75rem;
-      line-height: 1.25;
-      color: #111317;
-      margin: 12px 0 14px;
-    }
-    #article-view h2, #static-view h2 {
-      font-size: 1.2rem;
-      color: #111317;
-      margin: 18px 0 8px;
-      padding-left: 10px;
-      border-left: 3px solid #c81e1e;
-    }
-    #article-view img {
-      width: 100%;
-      max-height: 390px;
-      object-fit: cover;
-      border-radius: 4px;
-      margin: 10px 0 16px;
-    }
-    #article-view p, #static-view p {
-      margin-bottom: 13px;
-      color: #27272a;
-      font-size: 1rem;
-    }
-    .acciones {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid #e4e2dc;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .ad-box {
-      background: #ffffff;
-      border: 1px dashed #a1a1aa;
-      border-radius: 4px;
-      padding: 12px;
-      margin: 18px 0;
-      text-align: center;
-      font-size: 0.82rem;
-      color: #52525b;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulso Diario — Finanzas, Mercados y Actualidad</title>
+<meta name="description" content="Noticias de finanzas, mercados y actualidad en español, con fuentes y otras coberturas.">
+<link rel="canonical" href="https://fullmelaza.github.io/pulso-diario/">
+<meta property="og:title" content="Pulso Diario — Finanzas, Mercados y Actualidad">
+<meta property="og:description" content="Noticias de finanzas, mercados y actualidad en español, con fuentes y otras coberturas.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fullmelaza.github.io/pulso-diario/">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f7f6f2;color:#18181b;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.7}
+header{background:#111317;border-bottom:3px solid #c81e1e;padding:14px 18px}
+header a{color:#fff;font-weight:900;font-size:1.3rem;text-decoration:none;letter-spacing:.5px}
+main{max-width:760px;margin:0 auto;padding:24px 18px}
+h1{font-size:1.9rem;line-height:1.25;margin-bottom:8px}
+h2{font-size:1.3rem;margin:26px 0 8px}
+.meta{color:#666;font-size:.9rem;margin-bottom:16px}
+img.hero{width:100%;max-height:380px;object-fit:cover;border-radius:8px;margin:12px 0}
+p{margin-bottom:14px}
+ul{margin:0 0 14px 22px}
+a{color:#b91c1c}
+.nav{margin:26px 0}
+.nav a{margin-right:16px;font-weight:700}
+footer{border-top:1px solid #ddd;padding:22px 18px;text-align:center;color:#666;font-size:.85rem}
+
+header .bar{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header .logo{color:#fff;font-weight:900;font-size:1.3rem;text-decoration:none}
+header nav a{color:#d4d4d8;margin-left:18px;text-decoration:none;font-weight:600;font-size:.95rem;letter-spacing:0}
+header nav a:hover{color:#fff}
+main.wide{max-width:1100px}
+.destacada{display:grid;grid-template-columns:1.3fr 1fr;gap:0;background:#fff;border-radius:10px;overflow:hidden;margin-bottom:28px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.destacada img{width:100%;height:100%;object-fit:cover;min-height:240px;display:block}
+.destacada .txt{padding:24px}
+.destacada h2{font-size:1.7rem;line-height:1.25;margin:6px 0 10px}
+.destacada h2 a,.card h3 a{color:#18181b;text-decoration:none}
+.destacada h2 a:hover,.card h3 a:hover{color:#b91c1c}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card img{width:100%;height:150px;object-fit:cover;display:block}
+.card .txt{padding:14px}
+.card h3{font-size:1.02rem;line-height:1.35;margin:4px 0}
+.tag{color:#c81e1e;font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px}
+.seccion{font-size:1.3rem;border-left:4px solid #c81e1e;padding-left:10px;margin:30px 0 14px}
+footer a{color:#666;margin:0 8px}
+@media(max-width:700px){.destacada{grid-template-columns:1fr}header nav a{margin:0 12px 0 0}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="top-bar">
-      <a class="logo" onclick="irInicio('Todas')">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-          <rect x="2" y="2" width="20" height="20" rx="2"></rect>
-          <polyline points="4 13 8 13 11 7 14 17 17 13 20 13"></polyline>
-        </svg>
-        <span>PULSO DIARIO</span>
-      </a>
-      <nav>
-        <button id="btn-Todas" class="activo" onclick="irInicio('Todas')">Inicio</button>
-        <button id="btn-Finanzas" onclick="irInicio('Finanzas')">Finanzas</button>
-        <button id="btn-Actualidad" onclick="irInicio('Actualidad')">Actualidad</button>
-        <button id="btn-nosotros" onclick="abrirPagina('nosotros')">Sobre Nosotros</button>
-        <button id="btn-contacto" onclick="abrirPagina('contacto')">Contacto</button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="wrap">
-    
-    <div id="barra-seccion" class="franja-seccion">
-      <span id="etiqueta-seccion" class="franja-titulo">Portada • Últimas Coberturas</span>
-    </div>
-
-    <section id="home-view"></section>
-
-    <article id="article-view">
-      <button class="btn-secundario" onclick="irInicio(categoriaActiva)">← Volver a la portada</button>
-      <div id="article-body"></div>
-      <div class="acciones">
-        <button class="btn-primario" onclick="siguienteNoticia()">Siguiente noticia →</button>
-        <button class="btn-secundario" onclick="irInicio(categoriaActiva)">Ver todas las noticias</button>
-        <a class="btn-secundario" href="https://araplhn.org/4/8f01c9e86299d44a019fb22e1545636b" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Contenido recomendado ↗</a>
-      </div>
-      <div id="ad-native" style="margin-top:20px;text-align:center;">
-        <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/f83705d8cb38cc0e326fa0fd05d78184"></script>
-        <div id="container-f83705d8cb38cc0e326fa0fd05d78184"></div>
-      </div>
-    </article>
-
-    <section id="static-view">
-      <button class="btn-secundario" onclick="irInicio('Todas')">← Volver al inicio</button>
-      <div id="static-body"></div>
-    </section>
-
-      </main>
-<footer style="max-width:1040px;margin:24px auto 0;padding:16px 18px 28px;border-top:1px solid #e4e2dc;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:0.86rem;color:#52525b;">
-    <span>Pulso Diario • Finanzas y Actualidad</span>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;">
-      <a href="javascript:void(0)" onclick="abrirPagina('nosotros')" style="color:inherit;">Sobre Nosotros</a>
-      <a href="javascript:void(0)" onclick="abrirPagina('contacto')" style="color:inherit;">Contacto</a>
-      <a href="javascript:void(0)" onclick="abrirPagina('privacidad')" style="color:inherit;">Privacidad</a>
-      <a href="javascript:void(0)" onclick="abrirPagina('legal')" style="color:inherit;">Aviso Legal</a>
-    </div>
-  </footer>
-
-  <script src="noticias.js"></script>
-  <script>
-    const DATOS = Array.isArray(window.NOTICIAS) ? window.NOTICIAS : (typeof NOTICIAS !== "undefined" ? NOTICIAS : []);
-    let indiceActual = 0;
-    let categoriaActiva = "Todas";
-
-    const PAGINAS = {
-      nosotros: `
-        <h1>Sobre Nosotros</h1>
-        <p><strong>Pulso Diario</strong> es un espacio editorial independiente dedicado a seguir de cerca los movimientos de finanzas, mercados, tecnología y actualidad global con un formato ágil y claro.</p>
-        <h2>Nuestro enfoque</h2>
-        <p>Reunimos reportes diarios y contrastamos distintos ángulos informativos para que el lector entienda rápido qué pasó, por qué importa y qué conviene vigilar en los próximos días.</p>
-        <h2>Lectura directa</h2>
-        <p>Buscamos que cada nota aporte contexto real en pocos minutos, sin rodeos innecesarios y con acceso rápido entre secciones y noticias relacionadas.</p>
-      `,
-      privacidad: `
-        <h1>Política de Privacidad</h1>
-        <p>En <strong>Pulso Diario</strong> respetamos la privacidad de los visitantes. Este sitio estático no solicita datos personales sensibles en su navegación básica.</p>
-        <h2>Publicidad y cookies</h2>
-        <p>Los bloques publicitarios gestionados mediante redes de anuncios externas (como Adsterra) pueden utilizar cookies o identificadores del navegador para mostrar anuncios relevantes o medir impresiones según las políticas de cada proveedor.</p>
-      `,
-      legal: `
-        <h1>Aviso Legal</h1>
-        <p><strong>Pulso Diario</strong> publica resúmenes, contexto y enlaces de referencia sobre noticias de actualidad y finanzas con fines informativos.</p>
-        <p>Las marcas, logotipos y referencias a medios o terceros pertenecen a sus respectivos propietarios.</p>
-      `,
-      contacto: `
-        <h1>Contacto</h1>
-        <p>¿Tienes una sugerencia de tema, detectaste algún dato por precisar o quieres consultar sobre espacios publicitarios y colaboraciones?</p>
-        <h2>Canales de comunicación</h2>
-        <p>Puedes escribirnos a <strong>contacto@pulsodiario.local</strong> o comunicarte mediante nuestras cuentas oficiales en redes sociales conforme se habiliten los canales de difusión del proyecto.</p>
-        <h2>Publicidad y alianzas</h2>
-        <p>Las consultas sobre formatos promocionales, menciones o patrocinios se atienden indicando el asunto y el alcance deseado.</p>
-      `
-    };
-
-    function marcarBoton(idBtn) {
-      document.querySelectorAll("nav button").forEach(b => b.classList.remove("activo"));
-      const el = document.getElementById(idBtn);
-      if (el) el.classList.add("activo");
-    }
-
-    function mostrar(vista) {
-      document.getElementById("home-view").style.display = vista === "home" ? "grid" : "none";
-      document.getElementById("barra-seccion").style.display = vista === "home" ? "flex" : "none";
-      document.getElementById("article-view").style.display = vista === "article" ? "block" : "none";
-      document.getElementById("static-view").style.display = vista === "static" ? "block" : "none";
-      window.scrollTo(0, 0);
-    }
-
-    function irInicio(cat) {
-      categoriaActiva = cat || "Todas";
-      marcarBoton("btn-" + categoriaActiva);
-      document.getElementById("etiqueta-seccion").textContent =
-        categoriaActiva === "Todas" ? "Portada • Últimas Coberturas" : "Sección • " + categoriaActiva;
-      mostrar("home");
-
-      const grid = document.getElementById("home-view");
-      const items = categoriaActiva === "Todas" ? DATOS : DATOS.filter(n => n.categoria === categoriaActiva);
-      grid.innerHTML = "";
-
-      if (!items.length) {
-        grid.innerHTML = "<p>No hay noticias disponibles en esta categoría por ahora.</p>";
-        return;
-      }
-
-      items.forEach((n) => {
-        const idxGlobal = DATOS.indexOf(n);
-        const card = document.createElement("article");
-        card.className = "card";
-        card.onclick = () => abrirArticulo(idxGlobal >= 0 ? idxGlobal : 0);
-        card.innerHTML = `
-          ${n.imagen ? `<img src="${n.imagen}" alt="${n.titulo || ""}" loading="lazy">` : ""}
-          <div class="card-body">
-            <div class="meta">${n.categoria || "General"} • ${n.fecha || ""}</div>
-            <h2>${n.titulo || ""}</h2>
-            <p>${n.resumen || ""}</p>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function abrirArticulo(idx) {
-      if (!DATOS.length) return;
-      indiceActual = ((idx % DATOS.length) + DATOS.length) % DATOS.length;
-      const n = DATOS[indiceActual];
-      const parrafos = String(n.contenido || n.resumen || "")
-        .split(/\n\s*\n/)
-        .map(p => p.trim())
-        .filter(Boolean)
-        .map(p => p.startsWith("<h2") || p.startsWith("<p") ? p : `<p>${p}</p>`)
-        .join("");
-
-      document.getElementById("article-body").innerHTML = `
-        <div class="meta">${n.categoria || "General"} • ${n.fecha || ""}</div>
-        <h1>${n.titulo || ""}</h1>
-        ${n.imagen ? `<img src="${n.imagen}" alt="${n.titulo || ""}">` : ""}
-        ${parrafos}
-      `;
-      mostrar("article");
-    }
-
-    function siguienteNoticia() {
-      abrirArticulo(indiceActual + 1);
-    }
-
-    function abrirPagina(clave) {
-      marcarBoton("btn-" + clave);
-      document.getElementById("static-body").innerHTML = PAGINAS[clave] || PAGINAS.nosotros;
-      mostrar("static");
-    }
-
-    irInicio("Todas");
-  </script>
-  <script data-cfasync="false" src="https://abscloud.org/1/c36388277826b668e1c9a2e261726589"></script>
-  <script data-cfasync="false" src="https://bauval.org/14/e14fc1376c243c5fdc4a2e049be4aa4e"></script>
+<header><div class="bar"><a class="logo" href="https://fullmelaza.github.io/pulso-diario/">PULSO DIARIO</a><nav><a href="https://fullmelaza.github.io/pulso-diario/">Inicio</a><a href="https://fullmelaza.github.io/pulso-diario/categoria/finanzas.html">Finanzas</a><a href="https://fullmelaza.github.io/pulso-diario/categoria/actualidad.html">Actualidad</a><a href="https://fullmelaza.github.io/pulso-diario/noticias/">Archivo</a></nav></div></header>
+<main class="wide">
+<h1 class="seccion">Últimas noticias de finanzas y actualidad</h1><div class="destacada"><a href="https://fullmelaza.github.io/pulso-diario/noticias/bill-gates-dice-que-tratar-bien-a-la-ia-es-un-error-enorme-c47f3b.html"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt=""></a><div class="txt"><span class="tag">Actualidad</span><h2><a href="https://fullmelaza.github.io/pulso-diario/noticias/bill-gates-dice-que-tratar-bien-a-la-ia-es-un-error-enorme-c47f3b.html">Bill Gates dice que tratar bien a la IA es un error enorme</a></h2><p>Infobae informa sobre este tema. Lee el resumen y otras coberturas.</p><small>Domingo, 13 dic 2026 · 16:14</small></div></div><div class="grid"><div class="card"><a href="https://fullmelaza.github.io/pulso-diario/noticias/cybercab-de-tesla-sufre-su-primer-choque-reportado-en-miami-fcb011.html"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="" loading="lazy"></a><div class="txt"><span class="tag">Actualidad</span><h3><a href="https://fullmelaza.github.io/pulso-diario/noticias/cybercab-de-tesla-sufre-su-primer-choque-reportado-en-miami-fcb011.html">Cybercab de Tesla sufre su primer choque reportado en Miami</a></h3><small>Telemundo Miami (51) · Domingo, 13 dic 2026 · 15:50</small></div></div><div class="card"><a href="https://fullmelaza.github.io/pulso-diario/noticias/el-director-ejecutivo-de-anthropic-advierte-de-que-la-ia-es-impredecib-16ff87.html"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="" loading="lazy"></a><div class="txt"><span class="tag">Actualidad</span><h3><a href="https://fullmelaza.github.io/pulso-diario/noticias/el-director-ejecutivo-de-anthropic-advierte-de-que-la-ia-es-impredecib-16ff87.html">El director ejecutivo de Anthropic advierte de que la IA es impredecible y pide priorizar la seguridad</a></h3><small>El Mundo · Domingo, 13 dic 2026 · 12:51</small></div></div><div class="card"><a href="https://fullmelaza.github.io/pulso-diario/noticias/dolar-hoy-en-mexico-precio-y-cotizacion-de-la-divisa-este-domingo-13-d-4bfbf5.html"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="" loading="lazy"></a><div class="txt"><span class="tag">Finanzas</span><h3><a href="https://fullmelaza.github.io/pulso-diario/noticias/dolar-hoy-en-mexico-precio-y-cotizacion-de-la-divisa-este-domingo-13-d-4bfbf5.html">Dólar hoy en México: precio y cotización de la divisa este domingo 13 de diciembre de 2026</a></h3><small>Clarin.com · Domingo, 13 dic 2026 · 06:40</small></div></div><div class="card"><a href="https://fullmelaza.github.io/pulso-diario/noticias/nueva-york-prohibio-los-juguetes-con-inteligencia-artificial-por-que-l-936eda.html"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="" loading="lazy"></a><div class="txt"><span class="tag">Finanzas</span><h3><a href="https://fullmelaza.github.io/pulso-diario/noticias/nueva-york-prohibio-los-juguetes-con-inteligencia-artificial-por-que-l-936eda.html">Nueva York prohibió los juguetes con inteligencia artificial. ¿Por qué los padres deberían seguir su ejemplo?</a></h3><small>CNN en Español · Domingo, 13 dic 2026 · 04:25</small></div></div><div class="card"><a href="https://fullmelaza.github.io/pulso-diario/noticias/un-expolicia-de-florida-uso-las-camaras-de-vigilancia-flock-para-rastr-1a8cba.html"><img src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="" loading="lazy"></a><div class="txt"><span class="tag">Actualidad</span><h3><a href="https://fullmelaza.github.io/pulso-diario/noticias/un-expolicia-de-florida-uso-las-camaras-de-vigilancia-flock-para-rastr-1a8cba.html">Un expolicía de Florida usó las cámaras de vigilancia Flock para rastrear a su expareja; detectaron hasta 360 búsquedas ilegales</a></h3><small>Univision · Domingo, 13 dic 2026 · 00:44</small></div></div><div class="card"><a href="https://fullmelaza.github.io/pulso-diario/noticias/hackers-de-habla-china-usaron-ia-para-vulnerar-80-sitios-web-del-gobie-d69a02.html"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="" loading="lazy"></a><div class="txt"><span class="tag">Finanzas</span><h3><a href="https://fullmelaza.github.io/pulso-diario/noticias/hackers-de-habla-china-usaron-ia-para-vulnerar-80-sitios-web-del-gobie-d69a02.html">Hackers de habla china usaron IA para vulnerar 80 sitios web del Gobierno de EE.UU. en unas pocas horas, según investigadores</a></h3><small>CNN en Español · Sábado, 12 dic 2026 · 19:05</small></div></div><div class="card"><a href="https://fullmelaza.github.io/pulso-diario/noticias/aerolineas-informan-que-los-datos-de-mas-de-medio-millon-de-clientes-s-2c34f8.html"><img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="" loading="lazy"></a><div class="txt"><span class="tag">Finanzas</span><h3><a href="https://fullmelaza.github.io/pulso-diario/noticias/aerolineas-informan-que-los-datos-de-mas-de-medio-millon-de-clientes-s-2c34f8.html">Aerolíneas informan que los datos de más de medio millón de clientes se han visto comprometidos por filtraciones</a></h3><small>CNN en Español · Sábado, 12 dic 2026 · 10:55</small></div></div></div><div style="margin:24px 0;text-align:center"><small style="color:#777">Publicidad</small><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/f83705d8cb38cc0e326fa0fd05d78184"></script><div id="container-f83705d8cb38cc0e326fa0fd05d78184"></div></div><p class="nav"><a href="https://fullmelaza.github.io/pulso-diario/noticias/">Ver todas las noticias →</a></p>
+</main>
+<footer><p><a href="https://fullmelaza.github.io/pulso-diario/sobre-nosotros.html">Sobre nosotros</a><a href="https://fullmelaza.github.io/pulso-diario/contacto.html">Contacto</a><a href="https://fullmelaza.github.io/pulso-diario/privacidad.html">Privacidad</a><a href="https://fullmelaza.github.io/pulso-diario/aviso-legal.html">Aviso legal</a></p>Pulso Diario · Contenido informativo, no constituye asesoría financiera ni de inversión.</footer>
 </body>
 </html>
