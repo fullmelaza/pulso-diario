@@ -107,7 +107,7 @@ FOOT = "".join(f'<a href="{BASE_URL}/{k}.html">{t}</a>' for k, t in
                [("sobre-nosotros", "Sobre nosotros"), ("contacto", "Contacto"),
                 ("privacidad", "Privacidad"), ("aviso-legal", "Aviso legal")])
 
-CORREO = "contacto@ejemplo.com"   # <-- CAMBIA ESTO por tu correo real
+CORREO = "pulso-diario@gmail.com"   # <-- CAMBIA ESTO por tu correo real
 
 MAIL = f'<a href="mailto:{CORREO}">{CORREO}</a>' if "ejemplo.com" not in CORREO else "nuestras redes sociales"
 X_URL = ""    # <-- pega aquí la URL de tu cuenta de X cuando la crees (ej. https://x.com/PulsoDiarioNews)
