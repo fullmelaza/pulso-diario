@@ -109,6 +109,34 @@ FOOT = "".join(f'<a href="{BASE_URL}/{k}.html">{t}</a>' for k, t in
 
 CORREO = "contacto@ejemplo.com"   # <-- CAMBIA ESTO por tu correo real
 
+MAIL = f'<a href="mailto:{CORREO}">{CORREO}</a>' if "ejemplo.com" not in CORREO else "nuestras redes sociales"
+X_URL = ""    # <-- pega aquí la URL de tu cuenta de X cuando la crees (ej. https://x.com/PulsoDiarioNews)
+FB_URL = ""   # <-- pega aquí la URL de tu página de Facebook
+FOOT += (f'<a href="{X_URL}" target="_blank" rel="noopener me">X</a>' if X_URL else "")
+FOOT += (f'<a href="{FB_URL}" target="_blank" rel="noopener me">Facebook</a>' if FB_URL else "")
+
+ICONO = ('<rect width="64" height="64" rx="14" fill="#111317"/><polyline points="6,35 20,35 27,19 35,50 41,27 45,35 58,35" '
+         'fill="none" stroke="#c81e1e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
+FAVICON_SVG = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{ICONO}</svg>'
+LOGO_SVG = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 44" width="250" height="44">'
+            f'<g transform="scale(0.6875)">{ICONO}</g>'
+            f'<text x="54" y="30" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="22" '
+            f'letter-spacing="1" fill="#ffffff">PULSO <tspan fill="#c81e1e">DIARIO</tspan></text></svg>')
+OG_DEFAULT = (f'<meta property="og:image" content="{BASE_URL}/og.png">'
+              f'<meta name="twitter:card" content="summary_large_image">')
+
+CSS += """
+h1,h2,.destacada h2{font-family:Georgia,"Times New Roman",serif}
+.logo img{display:block}
+.franja{background:#c81e1e;color:#fff;text-align:center;font-size:.72rem;padding:5px;letter-spacing:1.5px;font-weight:700}
+.card{transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.14)}
+article p,article li{font-size:1.07rem}
+.share{margin:22px 0}
+.share a{display:inline-block;background:#111317;color:#fff;padding:7px 16px;border-radius:20px;margin:0 8px 8px 0;text-decoration:none;font-size:.85rem;font-weight:700}
+.share a:hover{background:#c81e1e}
+"""
+
 LEGALES = {
     "sobre-nosotros": ("Sobre nosotros", f"""
 <p>{SITE} reúne y organiza noticias de finanzas, mercados y actualidad en español. Cada nota enlaza a la fuente original e incluye otras coberturas del mismo tema para que el lector pueda contrastar.</p>
@@ -117,7 +145,7 @@ LEGALES = {
 <h2>Fuentes y derechos</h2>
 <p>Los titulares y marcas pertenecen a sus respectivos medios. Si eres titular de contenidos y quieres que se modifique o retire algo, escríbenos.</p>"""),
     "contacto": ("Contacto", f"""
-<p>Para sugerencias, correcciones o solicitudes de retiro de contenido, escríbenos a <a href="mailto:{CORREO}">{CORREO}</a>.</p>
+<p>Para sugerencias, correcciones o solicitudes de retiro de contenido, escríbenos a {MAIL}.</p>
 <p>Respondemos lo antes posible.</p>"""),
     "privacidad": ("Política de privacidad", f"""
 <p>En {SITE} respetamos tu privacidad. No pedimos registro ni recopilamos datos personales de forma directa.</p>
@@ -126,7 +154,7 @@ LEGALES = {
 <h2>Enlaces externos</h2>
 <p>Nuestras notas enlazan a sitios de terceros sobre cuyas prácticas de privacidad no tenemos control.</p>
 <h2>Contacto</h2>
-<p>Para cualquier consulta sobre privacidad: <a href="mailto:{CORREO}">{CORREO}</a>.</p>"""),
+<p>Para cualquier consulta sobre privacidad: {MAIL}.</p>"""),
     "aviso-legal": ("Aviso legal", f"""
 <h2>Contenido informativo</h2>
 <p>La información publicada en {SITE} tiene fines exclusivamente informativos y educativos. No constituye asesoría financiera, legal ni de inversión.</p>
@@ -348,6 +376,8 @@ def pagina_html(titulo_pagina, descripcion, canonical, cuerpo, extra_head="", cl
 <title>{esc(titulo_pagina)}</title>
 <meta name="description" content="{esc(descripcion)}">
 <link rel="canonical" href="{esc(canonical)}">
+<link rel="icon" type="image/svg+xml" href="{BASE_URL}/favicon.svg">
+{'' if 'og:image' in extra_head else OG_DEFAULT}
 <meta property="og:title" content="{esc(titulo_pagina)}">
 <meta property="og:description" content="{esc(descripcion)}">
 <meta property="og:type" content="article">
@@ -356,7 +386,8 @@ def pagina_html(titulo_pagina, descripcion, canonical, cuerpo, extra_head="", cl
 <style>{CSS}</style>
 </head>
 <body>
-<header><div class="bar"><a class="logo" href="{BASE_URL}/">PULSO DIARIO</a><nav>{NAV}</nav></div></header>
+<div class="franja">FINANZAS · MERCADOS · ACTUALIDAD</div>
+<header><div class="bar"><a class="logo" href="{BASE_URL}/"><img src="{BASE_URL}/logo.svg" alt="Pulso Diario" height="38"></a><nav>{NAV}</nav></div></header>
 <main class="{clase}">
 {cuerpo}
 </main>
@@ -371,6 +402,11 @@ def pagina_noticia(a):
     desc = ((a.get("ia") or {}).get("descripcion") or f"{a['titular']} Resumen y otras coberturas. Fuente: {a['medio']}.")[:160]
     leer_mas = "" if a.get("ia") else (f'<p><a href="{esc(a["enlace"])}" target="_blank" rel="noopener nofollow">'
                                        f'Leer la nota completa en {esc(a["medio"])} ↗</a></p>')
+    q = urllib.parse.quote
+    share = (f'<p class="share">Compartir: '
+             f'<a href="https://twitter.com/intent/tweet?text={q(a["titular"])}&url={q(url)}" target="_blank" rel="noopener">X</a>'
+             f'<a href="https://www.facebook.com/sharer/sharer.php?u={q(url)}" target="_blank" rel="noopener">Facebook</a>'
+             f'<a href="https://wa.me/?text={q(a["titular"] + " " + url)}" target="_blank" rel="noopener">WhatsApp</a></p>')
     schema = {
         "@context": "https://schema.org",
         "@type": "NewsArticle",
@@ -390,8 +426,10 @@ def pagina_noticia(a):
 {cuerpo_html(a)}
 {leer_mas}
 </article>
+{share}
 {ADS_HTML}
 <p class="nav"><a href="{BASE_URL}/">← Inicio</a><a href="{BASE_URL}/noticias/">Más noticias</a></p>"""
+    extra += f'<meta property="og:image" content="{esc(a["imagen"])}"><meta name="twitter:card" content="summary_large_image">'
     if not a.get("ia"):          # sin artículo IA válido: página fina, no se indexa
         extra += '<meta name="robots" content="noindex,follow">'
     return pagina_html(f"{a['titular']} | {SITE}", desc, url, cuerpo, extra)
@@ -514,6 +552,13 @@ def main():
     with open("articulos.json", "w", encoding="utf-8") as f:
         json.dump(archivo, f, ensure_ascii=False, indent=1)
 
+    with open("logo.svg", "w", encoding="utf-8") as f:
+        f.write(LOGO_SVG)
+    with open("favicon.svg", "w", encoding="utf-8") as f:
+        f.write(FAVICON_SVG)
+    with open("redes.txt", "w", encoding="utf-8") as f:     # textos listos para copiar y pegar en X / Facebook
+        for a in visibles[:10]:
+            f.write(f"{a['titular']}\n{BASE_URL}/noticias/{a['slug']}.html\n#Finanzas #Economía #Mercados\n\n---\n\n")
     os.makedirs("noticias", exist_ok=True)
     for a in archivo:
         with open(os.path.join("noticias", f"{a['slug']}.html"), "w", encoding="utf-8") as f:
