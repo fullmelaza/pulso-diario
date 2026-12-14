@@ -11,6 +11,7 @@ Análisis propio (recomendado): crea un archivo analisis/<slug>.txt con tu texto
 (párrafos separados por una línea en blanco) y aparecerá en esa noticia.
 """
 import hashlib
+import time
 import html
 import json
 import os
@@ -136,6 +137,95 @@ LEGALES = {
 }
 
 
+# ---- IA: se configura con secretos de GitHub (LLM_API_KEY, opcional LLM_MODEL / LLM_API_URL) ----
+LLM_URL = os.environ.get("LLM_API_URL", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions")
+LLM_KEY = os.environ.get("LLM_API_KEY", "")
+LLM_MODEL = os.environ.get("LLM_MODEL", "gemini-2.5-flash")
+MAX_IA = 4        # artículos con IA por ejecución (cuida el límite gratuito)
+ADS_MID = ""      # anuncio extra a mitad del artículo (pega otro código de Adsterra)
+ADS_EXTRA = ""    # scripts globales de Adsterra (social bar, etc.), van antes de </body>
+ARCHIVO_REF = []  # noticias visibles (se llena en main)
+
+CSS += """
+.nota-ia{font-size:.85rem;color:#555;background:#efeee8;padding:10px 12px;border-radius:6px;margin:16px 0}
+.fuentes{font-size:.8rem;color:#666;margin-top:18px}
+"""
+
+SISTEMA = ("Eres redactor de un medio de finanzas y actualidad en español neutro. Escribe una nota original y clara "
+           "usando SOLO hechos presentes en las fuentes. Reglas: no inventes cifras, fechas, citas ni nombres; "
+           "no copies frases literales (parafrasea); si las fuentes difieren, dilo; atribuye con 'según [medio]'; "
+           "no des recomendaciones de compra/venta ni predicciones; tono informativo. "
+           'Devuelve SOLO JSON: {"titulo": "titular propio, máx 90 caracteres", "descripcion": "máx 150 caracteres", '
+           '"parrafos": ["..."]}. Entre 5 y 8 elementos en "parrafos" (uno puede ser subtítulo si empieza con "## "), '
+           "entre 300 y 500 palabras en total.")
+
+
+def texto_fuente(enlace):
+    """Descarga y extrae el texto de una nota a partir del enlace de Google News."""
+    try:
+        import trafilatura
+        url = enlace
+        try:
+            from googlenewsdecoder import gnewsdecoder
+            r = gnewsdecoder(enlace, interval=1)
+            if r.get("status"):
+                url = r["decoded_url"]
+        except Exception:
+            pass
+        bajado = trafilatura.fetch_url(url)
+        return (trafilatura.extract(bajado) or "")[:3500] if bajado else ""
+    except Exception:
+        return ""
+
+
+def llamar_llm(usuario):
+    r = requests.post(LLM_URL, headers={"Authorization": f"Bearer {LLM_KEY}"}, timeout=90, json={
+        "model": LLM_MODEL, "temperature": 0.3,
+        "messages": [{"role": "system", "content": SISTEMA}, {"role": "user", "content": usuario}]})
+    r.raise_for_status()
+    txt = r.json()["choices"][0]["message"]["content"]
+    return json.loads(txt[txt.find("{"): txt.rfind("}") + 1])
+
+
+def validar_ia(art, base):
+    """Filtros automáticos: si algo no cuadra, NO se publica el artículo IA."""
+    try:
+        ps = [p.strip() for p in art["parrafos"] if isinstance(p, str) and p.strip()]
+        tit, desc = art["titulo"].strip(), art["descripcion"].strip()
+    except Exception:
+        return None
+    texto = " ".join(ps)
+    if not tit or len(texto.split()) < 250:
+        return None
+    if re.search(r"(?i)garantizad|\b(compra|vende|invierte)\s+(ahora|ya)\b", texto):
+        return None
+    cifras = set(re.findall(r"\d[\d.,]*\d|\d", texto))
+    if [n for n in cifras if len(n) >= 2 and n not in base]:   # cifra que no está en las fuentes
+        return None
+    return {"titulo": tit[:110], "descripcion": desc[:160], "parrafos": ps}
+
+
+def generar_articulo_ia(a):
+    fuentes = [{"medio": a["medio"], "enlace": a["enlace"], "texto": texto_fuente(a["enlace"])}]
+    fuentes += [{"medio": o["medio"], "enlace": o["enlace"], "texto": texto_fuente(o["enlace"])}
+                for o in a.get("otras", [])]
+    fuentes = [f for f in fuentes if len(f["texto"]) > 400]
+    if len(fuentes) < 2:          # sin al menos 2 fuentes con texto real, no se escribe nada
+        return None
+    usuario = "FUENTES:\n\n" + "\n\n".join(f"[{f['medio']}]\n{f['texto']}" for f in fuentes)
+    time.sleep(7)                 # respeta el límite por minuto del plan gratuito
+    try:
+        art = llamar_llm(usuario)
+    except Exception as e:
+        print(f"[IA] error: {e}")
+        return None
+    base = " ".join(f["texto"] for f in fuentes) + " " + a["fecha_iso"]
+    ok = validar_ia(art, base)
+    if ok:
+        ok["fuentes"] = [{"medio": f["medio"], "enlace": f["enlace"]} for f in fuentes]
+    return ok
+
+
 # ---------- utilidades ----------
 def esc(s):
     return html.escape(str(s or ""), quote=True)
@@ -180,7 +270,7 @@ def extraer_medio(titulo):
     return "Prensa especializada", titulo.strip()
 
 
-def otras_coberturas(titular, maximo=3):
+def otras_coberturas(titular, maximo=4):
     """Busca otras notas sobre el mismo tema (datos reales del RSS, con enlace)."""
     palabras = [p for p in re.findall(r"[A-Za-zÁÉÍÓÚáéíóúñÑ]{4,}", titular)
                 if p.lower() not in PALABRAS_VACIAS]
@@ -217,6 +307,23 @@ def leer_analisis(slug):
 # ---------- HTML ----------
 def cuerpo_html(a):
     """Contenido central de la noticia (se usa en la página y en noticias.js)."""
+    ia = a.get("ia")
+    if ia:
+        out = []
+        for i, p in enumerate(ia["parrafos"]):
+            out.append(f"<h2>{esc(p[3:])}</h2>" if p.startswith("## ") else f"<p>{esc(p)}</p>")
+            if i == 1 and ADS_MID:
+                out.append(ADS_MID)
+        rel = [x for x in ARCHIVO_REF if x["slug"] != a["slug"] and x["categoria"] == a["categoria"]][:4]
+        if rel:
+            out.append("<h2>Te puede interesar</h2><ul>" + "".join(
+                f'<li><a href="{BASE_URL}/noticias/{x["slug"]}.html">{esc(x["titular"])}</a></li>' for x in rel) + "</ul>")
+        out.append('<p class="nota-ia">Resumen elaborado con asistencia de inteligencia artificial a partir de varias '
+                   'fuentes. Información de carácter general; no constituye asesoría financiera.</p>')
+        out.append('<p class="fuentes">Fuentes consultadas: ' + " · ".join(
+            f'<a href="{esc(f["enlace"])}" target="_blank" rel="noopener nofollow">{esc(f["medio"])}</a>'
+            for f in ia["fuentes"]) + "</p>")
+        return "".join(out)
     partes = [f"<h2>La noticia</h2><p>{esc(a['medio'])} informa: {esc(a['titular'])}.</p>"]
     analisis = leer_analisis(a["slug"])
     if analisis:
@@ -254,14 +361,16 @@ def pagina_html(titulo_pagina, descripcion, canonical, cuerpo, extra_head="", cl
 {cuerpo}
 </main>
 <footer><p>{FOOT}</p>{SITE} · Contenido informativo, no constituye asesoría financiera ni de inversión.</footer>
-</body>
+{ADS_EXTRA}</body>
 </html>
 """
 
 
 def pagina_noticia(a):
     url = f"{BASE_URL}/noticias/{a['slug']}.html"
-    desc = f"{a['titular']} Resumen y otras coberturas. Fuente: {a['medio']}."[:160]
+    desc = ((a.get("ia") or {}).get("descripcion") or f"{a['titular']} Resumen y otras coberturas. Fuente: {a['medio']}.")[:160]
+    leer_mas = "" if a.get("ia") else (f'<p><a href="{esc(a["enlace"])}" target="_blank" rel="noopener nofollow">'
+                                       f'Leer la nota completa en {esc(a["medio"])} ↗</a></p>')
     schema = {
         "@context": "https://schema.org",
         "@type": "NewsArticle",
@@ -279,10 +388,12 @@ def pagina_noticia(a):
 <p class="meta">{esc(a['fecha'])} · {esc(a['categoria'])} · Fuente: {esc(a['medio'])}</p>
 <img class="hero" src="{esc(a['imagen'])}" alt="Imagen ilustrativa: {esc(a['categoria'])}" loading="lazy">
 {cuerpo_html(a)}
-<p><a href="{esc(a['enlace'])}" target="_blank" rel="noopener nofollow">Leer la nota completa en {esc(a['medio'])} ↗</a></p>
+{leer_mas}
 </article>
 {ADS_HTML}
 <p class="nav"><a href="{BASE_URL}/">← Inicio</a><a href="{BASE_URL}/noticias/">Más noticias</a></p>"""
+    if not a.get("ia"):          # sin artículo IA válido: página fina, no se indexa
+        extra += '<meta name="robots" content="noindex,follow">'
     return pagina_html(f"{a['titular']} | {SITE}", desc, url, cuerpo, extra)
 
 
@@ -380,8 +491,25 @@ def main():
             existentes.add(slug)
             nuevos += 1
 
+    if LLM_KEY:
+        hechos = 0
+        for a in sorted(archivo, key=lambda x: x["fecha_iso"], reverse=True):
+            if hechos >= MAX_IA:
+                break
+            if a.get("ia") or a.get("ia_intentos", 0) >= 3:
+                continue
+            hechos += 1
+            a["ia_intentos"] = a.get("ia_intentos", 0) + 1
+            a["ia"] = generar_articulo_ia(a)
+            if a["ia"]:
+                a["titular_orig"] = a.get("titular_orig", a["titular"])
+                a["titular"] = a["ia"]["titulo"]
+            print(f"[IA] {'OK' if a['ia'] else 'sin artículo'}: {a.get('titular_orig', a['titular'])[:60]}")
+
     archivo.sort(key=lambda a: a["fecha_iso"], reverse=True)
     archivo = archivo[:MAX_ARCHIVO]
+    visibles = [a for a in archivo if a.get("ia")] or archivo   # solo se muestran/indexan los artículos IA válidos
+    ARCHIVO_REF[:] = visibles
 
     with open("articulos.json", "w", encoding="utf-8") as f:
         json.dump(archivo, f, ensure_ascii=False, indent=1)
@@ -391,15 +519,15 @@ def main():
         with open(os.path.join("noticias", f"{a['slug']}.html"), "w", encoding="utf-8") as f:
             f.write(pagina_noticia(a))
     with open(os.path.join("noticias", "index.html"), "w", encoding="utf-8") as f:
-        f.write(pagina_listado(archivo))
+        f.write(pagina_listado(visibles))
 
     # Portada, categorías y páginas legales (HTML estático)
     with open("index.html", "w", encoding="utf-8") as f:
-        f.write(pagina_home(archivo))
+        f.write(pagina_home(visibles))
     os.makedirs("categoria", exist_ok=True)
     for cat, _ in FEEDS:
         with open(os.path.join("categoria", f"{cat.lower()}.html"), "w", encoding="utf-8") as f:
-            f.write(pagina_categoria(cat, archivo))
+            f.write(pagina_categoria(cat, visibles))
     for clave, (t, cuerpo) in LEGALES.items():
         with open(f"{clave}.html", "w", encoding="utf-8") as f:
             f.write(pagina_html(f"{t} | {SITE}", f"{t} de {SITE}.", f"{BASE_URL}/{clave}.html", f"<h1>{t}</h1>{cuerpo}"))
@@ -408,7 +536,7 @@ def main():
     hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     urls = [f"  <url><loc>{BASE_URL}/</loc><lastmod>{hoy}</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>",
             f"  <url><loc>{BASE_URL}/noticias/</loc><lastmod>{hoy}</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>"]
-    for a in archivo:
+    for a in [x for x in visibles if x.get("ia")]:
         urls.append(f"  <url><loc>{BASE_URL}/noticias/{a['slug']}.html</loc>"
                     f"<lastmod>{a['fecha_iso'][:10]}</lastmod><priority>0.6</priority></url>")
     for cat, _ in FEEDS:
