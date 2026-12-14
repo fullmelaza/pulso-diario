@@ -5,7 +5,7 @@ Cada ejecución:
   1. Lee los RSS de Google News.
   2. Agrega solo las noticias NUEVAS a articulos.json (archivo histórico).
   3. Genera una página HTML por noticia en noticias/<slug>.html
-  4. Genera noticias/index.html (listado), noticias.js (portada) y sitemap.xml
+  4. Genera index.html (portada), categorías, páginas legales, noticias/ (archivo) y sitemap.xml
 
 Análisis propio (recomendado): crea un archivo analisis/<slug>.txt con tu texto
 (párrafos separados por una línea en blanco) y aparecerá en esa noticia.
@@ -75,6 +75,65 @@ a{color:#b91c1c}
 .nav a{margin-right:16px;font-weight:700}
 footer{border-top:1px solid #ddd;padding:22px 18px;text-align:center;color:#666;font-size:.85rem}
 """
+
+
+CSS += """
+header .bar{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header .logo{color:#fff;font-weight:900;font-size:1.3rem;text-decoration:none}
+header nav a{color:#d4d4d8;margin-left:18px;text-decoration:none;font-weight:600;font-size:.95rem;letter-spacing:0}
+header nav a:hover{color:#fff}
+main.wide{max-width:1100px}
+.destacada{display:grid;grid-template-columns:1.3fr 1fr;gap:0;background:#fff;border-radius:10px;overflow:hidden;margin-bottom:28px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.destacada img{width:100%;height:100%;object-fit:cover;min-height:240px;display:block}
+.destacada .txt{padding:24px}
+.destacada h2{font-size:1.7rem;line-height:1.25;margin:6px 0 10px}
+.destacada h2 a,.card h3 a{color:#18181b;text-decoration:none}
+.destacada h2 a:hover,.card h3 a:hover{color:#b91c1c}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card img{width:100%;height:150px;object-fit:cover;display:block}
+.card .txt{padding:14px}
+.card h3{font-size:1.02rem;line-height:1.35;margin:4px 0}
+.tag{color:#c81e1e;font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px}
+.seccion{font-size:1.3rem;border-left:4px solid #c81e1e;padding-left:10px;margin:30px 0 14px}
+footer a{color:#666;margin:0 8px}
+@media(max-width:700px){.destacada{grid-template-columns:1fr}header nav a{margin:0 12px 0 0}}
+"""
+
+NAV = (f'<a href="{BASE_URL}/">Inicio</a><a href="{BASE_URL}/categoria/finanzas.html">Finanzas</a>'
+       f'<a href="{BASE_URL}/categoria/actualidad.html">Actualidad</a><a href="{BASE_URL}/noticias/">Archivo</a>')
+FOOT = "".join(f'<a href="{BASE_URL}/{k}.html">{t}</a>' for k, t in
+               [("sobre-nosotros", "Sobre nosotros"), ("contacto", "Contacto"),
+                ("privacidad", "Privacidad"), ("aviso-legal", "Aviso legal")])
+
+CORREO = "contacto@ejemplo.com"   # <-- CAMBIA ESTO por tu correo real
+
+LEGALES = {
+    "sobre-nosotros": ("Sobre nosotros", f"""
+<p>{SITE} reúne y organiza noticias de finanzas, mercados y actualidad en español. Cada nota enlaza a la fuente original e incluye otras coberturas del mismo tema para que el lector pueda contrastar.</p>
+<h2>Cómo trabajamos</h2>
+<p>La selección de titulares se realiza de forma automática a partir de fuentes públicas (Google News). El contenido marcado como "Análisis de {SITE}" es redacción propia. No publicamos recomendaciones de inversión.</p>
+<h2>Fuentes y derechos</h2>
+<p>Los titulares y marcas pertenecen a sus respectivos medios. Si eres titular de contenidos y quieres que se modifique o retire algo, escríbenos.</p>"""),
+    "contacto": ("Contacto", f"""
+<p>Para sugerencias, correcciones o solicitudes de retiro de contenido, escríbenos a <a href="mailto:{CORREO}">{CORREO}</a>.</p>
+<p>Respondemos lo antes posible.</p>"""),
+    "privacidad": ("Política de privacidad", f"""
+<p>En {SITE} respetamos tu privacidad. No pedimos registro ni recopilamos datos personales de forma directa.</p>
+<h2>Registros y cookies</h2>
+<p>El sitio se aloja en GitHub Pages, que puede registrar datos técnicos de acceso (dirección IP, navegador) según su propia política. Los anuncios de redes publicitarias externas, como Adsterra, pueden usar cookies o identificadores para mostrar y medir anuncios según las políticas de cada proveedor.</p>
+<h2>Enlaces externos</h2>
+<p>Nuestras notas enlazan a sitios de terceros sobre cuyas prácticas de privacidad no tenemos control.</p>
+<h2>Contacto</h2>
+<p>Para cualquier consulta sobre privacidad: <a href="mailto:{CORREO}">{CORREO}</a>.</p>"""),
+    "aviso-legal": ("Aviso legal", f"""
+<h2>Contenido informativo</h2>
+<p>La información publicada en {SITE} tiene fines exclusivamente informativos y educativos. No constituye asesoría financiera, legal ni de inversión.</p>
+<h2>Riesgo</h2>
+<p>Invertir implica riesgos, incluida la pérdida del capital. Consulta con un profesional antes de tomar decisiones financieras.</p>
+<h2>Responsabilidad</h2>
+<p>Procuramos que la información sea correcta, pero no garantizamos su exactitud ni actualización. Las marcas y contenidos de terceros pertenecen a sus propietarios.</p>"""),
+}
 
 
 # ---------- utilidades ----------
@@ -173,7 +232,7 @@ def cuerpo_html(a):
     return "".join(partes)
 
 
-def pagina_html(titulo_pagina, descripcion, canonical, cuerpo, extra_head=""):
+def pagina_html(titulo_pagina, descripcion, canonical, cuerpo, extra_head="", clase=""):
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -190,11 +249,11 @@ def pagina_html(titulo_pagina, descripcion, canonical, cuerpo, extra_head=""):
 <style>{CSS}</style>
 </head>
 <body>
-<header><a href="{BASE_URL}/">PULSO DIARIO</a></header>
-<main>
+<header><div class="bar"><a class="logo" href="{BASE_URL}/">PULSO DIARIO</a><nav>{NAV}</nav></div></header>
+<main class="{clase}">
 {cuerpo}
 </main>
-<footer>{SITE} · Contenido informativo, no constituye asesoría financiera ni de inversión.</footer>
+<footer><p>{FOOT}</p>{SITE} · Contenido informativo, no constituye asesoría financiera ni de inversión.</footer>
 </body>
 </html>
 """
@@ -237,6 +296,41 @@ def pagina_listado(archivo):
     return pagina_html(f"Todas las noticias | {SITE}",
                        "Archivo de noticias de finanzas y actualidad de Pulso Diario.",
                        f"{BASE_URL}/noticias/", cuerpo)
+
+
+def tarjeta(a):
+    u = f"{BASE_URL}/noticias/{a['slug']}.html"
+    return (f'<div class="card"><a href="{u}"><img src="{esc(a["imagen"])}" alt="" loading="lazy"></a>'
+            f'<div class="txt"><span class="tag">{esc(a["categoria"])}</span>'
+            f'<h3><a href="{u}">{esc(a["titular"])}</a></h3>'
+            f'<small>{esc(a["medio"])} · {esc(a["fecha"])}</small></div></div>')
+
+
+def pagina_home(archivo):
+    desc = "Noticias de finanzas, mercados y actualidad en español, con fuentes y otras coberturas."
+    if not archivo:
+        cuerpo = f"<h1>{SITE}</h1><p>Pronto publicaremos las primeras noticias.</p>"
+    else:
+        d = archivo[0]
+        u = f"{BASE_URL}/noticias/{d['slug']}.html"
+        cuerpo = (f'<h1 class="seccion">Últimas noticias de finanzas y actualidad</h1>'
+                  f'<div class="destacada"><a href="{u}"><img src="{esc(d["imagen"])}" alt=""></a>'
+                  f'<div class="txt"><span class="tag">{esc(d["categoria"])}</span>'
+                  f'<h2><a href="{u}">{esc(d["titular"])}</a></h2>'
+                  f'<p>{esc(d["medio"])} informa sobre este tema. Lee el resumen y otras coberturas.</p>'
+                  f'<small>{esc(d["fecha"])}</small></div></div>'
+                  f'<div class="grid">{"".join(tarjeta(a) for a in archivo[1:13])}</div>'
+                  f'{ADS_HTML}'
+                  f'<p class="nav"><a href="{BASE_URL}/noticias/">Ver todas las noticias →</a></p>')
+    return pagina_html(f"{SITE} — Finanzas, Mercados y Actualidad", desc, f"{BASE_URL}/", cuerpo, clase="wide")
+
+
+def pagina_categoria(cat, archivo):
+    items = [a for a in archivo if a["categoria"] == cat][:60]
+    cuerpo = (f'<h1 class="seccion">{esc(cat)}</h1><div class="grid">{"".join(tarjeta(a) for a in items)}</div>'
+              f'<p class="nav"><a href="{BASE_URL}/">← Inicio</a></p>')
+    return pagina_html(f"{cat} | {SITE}", f"Últimas noticias de {cat.lower()} en {SITE}.",
+                       f"{BASE_URL}/categoria/{cat.lower()}.html", cuerpo, clase="wide")
 
 
 # ---------- principal ----------
@@ -299,22 +393,16 @@ def main():
     with open(os.path.join("noticias", "index.html"), "w", encoding="utf-8") as f:
         f.write(pagina_listado(archivo))
 
-    # Portada (compatible con tu index.html actual)
-    home = []
-    for i, a in enumerate(archivo[:MAX_HOME], start=1):
-        home.append({
-            "id": i,
-            "categoria": a["categoria"],
-            "titulo": a["titular"],
-            "resumen": f"{a['titular']} — {a['medio']}.",
-            "contenido": cuerpo_html(a),
-            "imagen": a["imagen"],
-            "fecha": a["fecha"],
-            "enlace": a["enlace"],
-            "url": f"{BASE_URL}/noticias/{a['slug']}.html",
-        })
-    with open("noticias.js", "w", encoding="utf-8") as f:
-        f.write("const NOTICIAS = " + json.dumps(home, ensure_ascii=False, indent=2) + ";\n")
+    # Portada, categorías y páginas legales (HTML estático)
+    with open("index.html", "w", encoding="utf-8") as f:
+        f.write(pagina_home(archivo))
+    os.makedirs("categoria", exist_ok=True)
+    for cat, _ in FEEDS:
+        with open(os.path.join("categoria", f"{cat.lower()}.html"), "w", encoding="utf-8") as f:
+            f.write(pagina_categoria(cat, archivo))
+    for clave, (t, cuerpo) in LEGALES.items():
+        with open(f"{clave}.html", "w", encoding="utf-8") as f:
+            f.write(pagina_html(f"{t} | {SITE}", f"{t} de {SITE}.", f"{BASE_URL}/{clave}.html", f"<h1>{t}</h1>{cuerpo}"))
 
     # Sitemap
     hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -323,6 +411,10 @@ def main():
     for a in archivo:
         urls.append(f"  <url><loc>{BASE_URL}/noticias/{a['slug']}.html</loc>"
                     f"<lastmod>{a['fecha_iso'][:10]}</lastmod><priority>0.6</priority></url>")
+    for cat, _ in FEEDS:
+        urls.append(f"  <url><loc>{BASE_URL}/categoria/{cat.lower()}.html</loc><lastmod>{hoy}</lastmod><priority>0.7</priority></url>")
+    for clave in LEGALES:
+        urls.append(f"  <url><loc>{BASE_URL}/{clave}.html</loc><priority>0.3</priority></url>")
     with open("sitemap.xml", "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
