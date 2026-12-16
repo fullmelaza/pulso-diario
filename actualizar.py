@@ -261,10 +261,10 @@ def _obtener_candidatos():
         return _MODELOS_CANDIDATOS
 
     preferidos = [
-        "gemini-2.5-flash",
+        "gemini-3.5-flash-lite",
         "gemini-3.5-flash",
         "gemini-2.5-flash-lite",
-        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite",
         "gemini-flash-latest",
         "gemini-flash-lite-latest",
     ]
@@ -288,7 +288,7 @@ def _obtener_candidatos():
         ordenados = [m for m in preferidos if m in disponibles]
         extras = [
             m for m in disponibles
-            if m not in ordenados and not any(bad in m for bad in excluidos)
+            if m not in ordenados and m != "gemini-2.5-flash" and not any(bad in m for bad in excluidos)
         ]
         _MODELOS_CANDIDATOS = ordenados + extras
     except Exception as e:
@@ -296,7 +296,7 @@ def _obtener_candidatos():
         _MODELOS_CANDIDATOS = preferidos
 
     if not _MODELOS_CANDIDATOS:
-        _MODELOS_CANDIDATOS = ["gemini-2.5-flash"]
+        _MODELOS_CANDIDATOS = ["gemini-3.5-flash-lite"]
 
     print("[IA] candidatos:", ", ".join(_MODELOS_CANDIDATOS[:6]))
     return _MODELOS_CANDIDATOS
@@ -323,7 +323,7 @@ def llamar_llm(usuario):
         txt = r.json()["choices"][0]["message"]["content"]
         return json.loads(txt[txt.find("{"): txt.rfind("}") + 1])
 
-    # API nativa de Gemini con reintentos y rotación automática de modelos ante 503/429
+    # API nativa de Gemini con reintentos y rotación automática ante 404/429/500/503
     ultimo_error = None
     total_modelos = len(candidatos)
 
@@ -342,6 +342,10 @@ def llamar_llm(usuario):
                         "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json"},
                     },
                 )
+                if r.status_code == 404:
+                    ultimo_error = RuntimeError(f"[{modelo}] 404 {r.text[:250]}")
+                    print(f"[IA] {modelo} no disponible (404), saltando al siguiente...")
+                    break
                 if r.status_code in (503, 429, 500):
                     ultimo_error = RuntimeError(f"[{modelo}] {r.status_code} {r.text[:250]}")
                     print(f"[IA] {modelo} respondió {r.status_code} (intento {intento + 1}/2)")
