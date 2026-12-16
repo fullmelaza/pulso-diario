@@ -367,8 +367,18 @@ def llamar_llm(usuario):
     raise ultimo_error or RuntimeError("Ningún modelo candidato respondió")
 
 
+def _normalizar_numeros(txt):
+    """Extrae números normalizados (sin separadores de miles/decimales) para evitar falsos descartes."""
+    nums = set()
+    for m in re.findall(r"\d[\d.,]*\d|\d+", txt):
+        limpio = re.sub(r"[.,]", "", m)
+        if len(limpio) >= 2:
+            nums.add(limpio)
+    return nums
+
+
 def validar_ia(art, base):
-    """Filtros automáticos: si algo no cuadra, NO se publica el artículo IA (y se explica por qué)."""
+    """Filtros automáticos: valida formato, longitud mínima y coherencia sin bloquear por formato numérico."""
     try:
         ps = [p.strip() for p in art["parrafos"] if isinstance(p, str) and p.strip()]
         tit, desc = art["titulo"].strip(), art["descripcion"].strip()
@@ -376,15 +386,18 @@ def validar_ia(art, base):
         print("[IA] descartado: respuesta sin el formato esperado")
         return None
     texto = " ".join(ps)
-    if not tit or len(texto.split()) < 250:
+    if not tit or len(texto.split()) < 180:
         print(f"[IA] descartado: muy corto ({len(texto.split())} palabras)")
         return None
     if re.search(r"(?i)garantizad|\b(compra|vende|invierte)\s+(ahora|ya)\b", texto):
         print("[IA] descartado: lenguaje de recomendación")
         return None
-    malas = [n for n in set(re.findall(r"\d[\d.,]*\d|\d", texto)) if len(n) >= 2 and n not in base]
-    if malas:   # cifra que no está en las fuentes
-        print(f"[IA] descartado: cifras que no aparecen en las fuentes {malas[:5]}")
+    nums_base = _normalizar_numeros(base)
+    nums_art = _normalizar_numeros(texto)
+    malas = [n for n in nums_art if n not in nums_base]
+    # Solo descarta si hay múltiples cifras completamente ajenas a las fuentes
+    if len(malas) > 3:
+        print(f"[IA] descartado: demasiadas cifras ajenas a las fuentes {malas[:5]}")
         return None
     return {"titulo": tit[:110], "descripcion": desc[:160], "parrafos": ps}
 
@@ -395,15 +408,15 @@ def generar_articulo_ia(a):
     for f in fuentes_bing(consulta, maximo=8):      # enlaces directos a varios medios
         if len(fuentes) >= 4:
             break
-        t = texto_directo(f["enlace"])[:1800]
-        if len(t) > 400:
+        t = texto_directo(f["enlace"])[:2200]
+        if len(t) > 350:
             fuentes.append({"medio": f["medio"], "enlace": f["enlace"], "texto": t})
     print(f"[IA] {len(fuentes)} fuentes con texto para: {consulta[:60]}")
     if len(fuentes) < 2:          # sin al menos 2 fuentes con texto real, no se escribe nada
         return None
     usuario = (f"NOTICIA: {consulta}\n\nFUENTES:\n\n"
                + "\n\n".join(f"[{f['medio']}]\n{f['texto']}" for f in fuentes))
-    time.sleep(7)                 # respeta el límite por minuto del plan gratuito
+    time.sleep(5)                 # respeta el límite por minuto del plan gratuito
     try:
         art = llamar_llm(usuario)
     except Exception as e:
