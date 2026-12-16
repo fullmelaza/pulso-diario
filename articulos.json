@@ -2,7 +2,7 @@
  {
   "slug": "por-que-el-bitcoin-perdio-la-mitad-de-su-valor-en-un-ano-478ab9",
   "categoria": "Finanzas",
-  "titular": "Por qué el bitcoin perdió la mitad de su valor en un año",
+  "titular": "El bitcoin se hunde y pierde la mitad de su valor en un año",
   "medio": "CNN en Español",
   "enlace": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNU05VT05uWlQ4TjF1a3lvTTJGOVdsWlVBSWl6d2dpLUU1N2JmODBIU1NzdWtqSXhYZndfMFZWdGpiYi1yQ2hteXVIWHg2WmdUQlU1U0VmQmdwRFIyellZdGR1SWpWdHFSaGRpamY5OGNXV1FwSWZSZVU2UzBoRnJBZ3BhM2V5VTFHREsza093?oc=5",
   "fecha": "Miércoles, 16 dic 2026 · 06:24",
@@ -30,8 +30,38 @@
     "enlace": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNN2tRVEQwY0JTZEY0eDduemZkaHRlM05EU1k3UnAtTF9QNFlfU0NwTjY0Q3Zvd25aVld2ZXJsd0hnNFJUbTFURGhkNEwzaTJpd3VjTzFlOG9lSklTbE1hUlRoakkwUUJRUngtNmswdEdENldFRGJ2S1ZhT1dBeWFsT0JUa1lKVzFoRjNmb1pveXpTbmJtM1A5aXNfRUhNdkNLYTNQdldQMEhnY1hvakhaZzZ4M2tMWkh3U1Iw?oc=5"
    }
   ],
-  "ia_intentos": 2,
-  "ia": null
+  "ia_intentos": 3,
+  "ia": {
+   "titulo": "El bitcoin se hunde y pierde la mitad de su valor en un año",
+   "descripcion": "La criptomoneda sufre un fuerte desplome en 2026 presionado por salidas de fondos cotizados, tasas de la FED y movimientos de monedas antiguas.",
+   "parrafos": [
+    "## Un desplome que marca el año",
+    "El bitcoin atraviesa uno de sus momentos más delicados y acumula una caída cercana al 50% durante 2026, según datos de dolarhoy.com y elboletin.com. La criptomoneda arrancó el año en la zona de los 87.500 dólares, muy lejos del récord histórico superior a los 126.000 dólares alcanzado en octubre de 2025.",
+    "## El impacto de los fondos cotizados y la FED",
+    "Según dolarhoy.com, la presión vendedora proviene en gran medida de los fondos cotizados (ETF) de bitcoin al contado en Estados Unidos, que han registrado varias jornadas consecutivas de salidas netas de capital. A este escenario se suma la decisión de la Reserva Federal de subir su tasa de interés al rango de 4% a 4,25% y anticipar nuevas subas, encareciendo el dinero y castigando a los activos de riesgo.",
+    "## Movimientos de carteras inactivas y amenazas tecnológicas",
+    "Por otro lado, es.finance.yahoo.com señala que se ha registrado un movimiento inusual de monedas antiguas que llevaban años inactivas, incluidas recompensas de minería de 2009 y 2010. Asimismo, elboletin.com e eldiariony.com indican que el mercado también reacciona ante la volatilidad general y las advertencias sobre los riesgos de la inteligencia artificial y la computación cuántica para los sistemas de encriptación."
+   ],
+   "fuentes": [
+    {
+     "medio": "dolarhoy.com",
+     "enlace": "https://dolarhoy.com/bitcoins/bitcoin-perdio-casi-la-mitad-de-su-valor-en-2026-y-se-hunde-a-un-nuevo-piso-2026121611200"
+    },
+    {
+     "medio": "eldiariony.com",
+     "enlace": "https://eldiariony.com/2026/12/15/bitcoin-cae-mas-de-50-es-momento-de-comprar-oro-para-proteger-tus-ahorros/"
+    },
+    {
+     "medio": "elboletin.com",
+     "enlace": "https://www.elboletin.com/el-bitcoin-se-hunde-hasta-los-45-000-dolares-y-pierde-la-mitad-de-su-valor-en-2026/"
+    },
+    {
+     "medio": "es.finance.yahoo.com",
+     "enlace": "https://es.finance.yahoo.com/noticias/bitcoin-15-a%C3%B1os-mueve-10-090000532.html"
+    }
+   ]
+  },
+  "titular_orig": "Por qué el bitcoin perdió la mitad de su valor en un año"
  },
  {
   "slug": "en-la-sede-de-anthropic-con-jovenes-que-quieren-frenar-a-la-ia-la-casa-bbcdaa",
@@ -64,7 +94,7 @@
     "enlace": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOX2RQQ1lzU0RzeDdWMm5aUUJ6elgxay13bWY4bldTT18yUlg5eE1mX1BOTXhjelRxLUZmSmJpTDdLLXladGFMOFF6ZU9qV1c1YmpBOXB0YnlnOTlwS0ppcThrT2tPNl84ZGlxN3h3c1I2RnlJRHY3YkdSRUxnd1NvUm1Wa0dYNG9oR2UzYmhVNVByc2pIR1pyczE1eXh4bzE0RjJiWDgxZDNiV3ZEZm0tLUsxcHBkeGdJdGJySlNacDc4RlVGRW50RE1NSTJ5VEJ1ZXE5MmxraU9TeHRiWllN?oc=5"
    }
   ],
-  "ia_intentos": 2,
+  "ia_intentos": 3,
   "ia": null
  },
  {
@@ -188,7 +218,7 @@
  {
   "slug": "el-g-20-aprueba-la-declaracion-de-doral-sin-el-respaldo-de-brasil-y-ni-7d179c",
   "categoria": "Actualidad",
-  "titular": "El G-20 aprueba la “Declaración de Doral” sin el respaldo de Brasil y ninguna mención a Ucrania",
+  "titular": "El G-20 aprueba la Declaración de Doral sin el respaldo de Brasil y sin aludir a Ucrania",
   "medio": "EL PAÍS",
   "enlace": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQTXBodWdqM2lCeHkwc2pKY010cERfbVY3NkptMFNIOEtrb291d2docEdfaGtyQl83M0RjRzdjMmZMTGdvTG0xeXZHU1ZpdTdwTTFfVDhfRWpZa2hpaHVnVTllSHdzWWZzSEFTaDVEQ3JJUXFnLWwzWUpLMjFJR1dOejBVN3QyODZUczBnUXdMUzJJOXEybEVPU3Rzc2x1cUpVdFNWeUhKUUF4QjVmU1IyeS1GNC1meGpSTEhlNmRtRlVMb1ZnM1YzQ3E1ck5WLWxhUzJOR0w4a2FCUdIB7gFBVV95cUxOMFBDUUtWa25hWWMwTnhSai12UVpmZFItNC02Vnp5enNKb0JlOEllazNZblBZeW81U2Vvb05pSnpiQ3pOc3JUUzVlUU9OV1lXd25ycEJPQTZDeVgtcEVWS1ZCTzM4VWdhdmV3NkJRLW1xUkhFOV9kZkZtQnBaYW4xaEZrbTJLdkplZC1ueXJvWk1WLUxIVnVtZEtKTm55Q0dMWkM0NGsyLUN1MzA5QW9pcFhaU1FyU3RENkVpdVRoMGV1Q25oc3JMa2hhN2tBdzJCS2hUS19paWVsai1PNnFmeWplNGtqMGI5eDFmTVBB?oc=5",
   "fecha": "Martes, 15 dic 2026 · 18:17",
@@ -216,13 +246,45 @@
     "enlace": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQYWNuUXR2NVo2c1l1eklkaVl1QWNmYlZ5TXlJVjlKS3FXZldoZGdUZDE5YjZKcHo5YUIteThmeml2TFB4YVE3QWtFY0RyVnkyWWRBODZ4NERhc3NUeWkyNlhmX2h2TW1jeGI1c1llX0VwT2J1MlhBM3JMWEJ3SGtDczdXRGwzTV9yeUlya2xBRk1nTW9Jd2p0cllIZw?oc=5"
    }
   ],
-  "ia_intentos": 1,
-  "ia": null
+  "ia_intentos": 2,
+  "ia": {
+   "titulo": "El G-20 aprueba la Declaración de Doral sin el respaldo de Brasil y sin aludir a Ucrania",
+   "descripcion": "Los líderes del G-20 aprobaron el documento final en Florida que refleja las prioridades de Estados Unidos.",
+   "parrafos": [
+    "## Un acuerdo alcanzado en Florida",
+    "Los líderes del Grupo de los Veinte aprobaron este martes una declaración conjunta al término de la cumbre celebrada en Doral, Florida, según informaron diversos medios internacionales.",
+    "El documento final contó con el apoyo de 19 de los miembros permanentes y de 17 países invitados, aunque se aprobó sin la firma ni el respaldo de Brasil, que se desmarcó de la decisión del bloque.",
+    "## Ausencia de referencias a conflictos y clima",
+    "Según La República, Infobae y Yahoo Noticias, el texto oficial no incluye menciones explícitas a las guerras en Ucrania e Irán, ni aborda de manera directa la crisis climática o el calentamiento global.",
+    "En lugar de identificar los enfrentamientos por su nombre, el comunicado se limita a pedir de forma genérica la resolución de los conflictos y la seguridad en rutas marítimas fundamentales como el estrecho de Ormuz.",
+    "## Las críticas de Brasil",
+    "El presidente brasileño, Luiz Inácio Lula da Silva, cuestionó duramente la exclusión del cambio climático y lamentó que, por primera vez en 18 años, el grupo dejara fuera este asunto de su declaración oficial, tal como consignan los medios.",
+    "Asimismo, el mandatario brasileño criticó la falta de compromisos sobre energías limpias y sostuvo que la dependencia de los combustibles fósiles representa un veneno para la economía mundial.",
+    "## Prioridades de Estados Unidos",
+    "Según las fuentes, la llamada declaración de Doral plasma las prioridades de la administración de Donald Trump al apostar por la desregulación, el protagonismo del sector privado y la defensa del petróleo como activo energético.",
+    "El texto también aborda el potencial de la inteligencia artificial y hace un llamamiento al control de los flujos migratorios irregulares, manteniendo una postura neutral respecto a la combinación energética de cada país."
+   ],
+   "fuentes": [
+    {
+     "medio": "larepublica.pe",
+     "enlace": "https://larepublica.pe/mundo/2026/12/15/g20-aprueba-declaracion-sin-mencionar-directamente-las-guerras-en-ucrania-e-iran-ni-la-crisis-climatica-500565"
+    },
+    {
+     "medio": "infobae.com",
+     "enlace": "https://www.infobae.com/america/mundo/2026/12/15/el-g20-cerro-su-cumbre-con-una-declaracion-sin-el-respaldo-de-brasil-y-sin-referencias-a-las-guerras-de-ucrania-e-iran/"
+    },
+    {
+     "medio": "es-us.noticias.yahoo.com",
+     "enlace": "https://es-us.noticias.yahoo.com/g20-publica-declaraci%C3%B3n-apoyo-brasil-212526192.html"
+    }
+   ]
+  },
+  "titular_orig": "El G-20 aprueba la “Declaración de Doral” sin el respaldo de Brasil y ninguna mención a Ucrania"
  },
  {
   "slug": "us-3-millones-para-su-asistente-y-sus-acciones-a-obras-beneficas-como-a7e5a6",
   "categoria": "Finanzas",
-  "titular": "US$3 millones para su asistente y sus acciones a obras benéficas: cómo se distribuirá la fortuna del fallecido multimillonario Warren Buffett",
+  "titular": "Testamento de Warren Buffett: distribución de su riqueza y obras benéficas",
   "medio": "BBC",
   "enlace": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5yLUxFcVhwNVRNVGFZMkJJZTRiSVJIeHduaWYwdUdGMDBsMFhXWDF4N3hnV1dURnFBZXJtTWMyeDl1RVpXQlItcnNFaV9JdVBEektoTTRJSUZxeUFh0gFiQVVfeXFMUHZybTlCNUhEZm84ZGY3WFZFd1BYZTJJT012OGg1WHMyaVZoYV9MT3ZIRmE4TDEyT0RIVi1HbnJ0Y3FabGo4LVRLM0JSSi1UWUsxWjN5ZENTaGF1b3VmLXJBOVE?oc=5",
   "fecha": "Martes, 15 dic 2026 · 14:43",
@@ -250,8 +312,39 @@
     "enlace": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPOWI4V1BlSDZ5aTJXNExxeE0xMlVLMl9CdjN4NTJSNThaUHN3Tk91aWlYRGdpMmMweHBtWHpnQUJyV21UclpKQXd2R3hkZm1jaC0yOGdOZXhPejNXaUhGS3VoRHhFdGxPVEIxa0ExdUdhM2JxQ0VmbkJaaHpBUDJHQ0FFUl9jQQ?oc=5"
    }
   ],
-  "ia_intentos": 1,
-  "ia": null
+  "ia_intentos": 2,
+  "ia": {
+   "titulo": "Testamento de Warren Buffett: distribución de su riqueza y obras benéficas",
+   "descripcion": "Se revelaron los detalles sobre el reparto de la herencia del inversionista estadounidense tras la presentación del documento en Nebraska.",
+   "parrafos": [
+    "Tras el reciente fallecimiento del reconocido inversor estadounidense Warren Buffett a los 96 años, su testamento fue presentado ante un tribunal del estado de Nebraska. El documento, cuya última actualización data de julio de 2024, establece la distribución de un patrimonio estimado en 157.000 millones de dólares, donde más del 99 % de sus activos terminarán destinados a obras de caridad.",
+    "## Reparto para la familia y allegados",
+    "En el ámbito familiar, su esposa Astrid recibirá 100 millones de dólares, además de la residencia en Omaha en la que el empresario habitaba desde 1958. Sus tres hijos, Howard, Susie y Peter, heredarán 20 millones de dólares cada uno, unas cinco hectáreas en Omaha y la participación que poseía el inversionista en Uniway Partners. Asimismo, según indicaron Noticaribe y La 100, un vecino del empresario percibirá 100.000 dólares.",
+    "## Reconocimiento al personal de la compañía",
+    "El testamento incluye asignaciones económicas directas para colaboradores de Berkshire Hathaway. Su asistente personal durante décadas, Debbie Bosanek, obtendrá 3 millones de dólares, mientras que el director financiero Marc Hamburg percibirá 2 millones de dólares. Según La República, el director de activos financieros Mark Millard recibirá 1 millón de dólares. A su vez, los empleados de la sede central con al menos seis meses de antigüedad recibirán un mínimo de 100.000 dólares cada uno, suma que también se le otorgará a su entrenador personal. No obstante, Greg Abel, quien asumió la dirección ejecutiva de la firma en 2026, no figura como beneficiario.",
+    "Adicionalmente, se estableció un fideicomiso de 20 millones de dólares para asistir en emergencias médicas o financieras a un grupo de 28 personas, entre las que destacan familiares, las periodistas Becky Quick y Carol Loomis, y su compañera de juego Sharon Osberg. Por otro lado, la fundación creada por Ajit Jain, vicepresidente del grupo empresarial, recibirá 25 millones de dólares.",
+    "El núcleo principal de la herencia está constituido por sus acciones en Berkshire Hathaway, valoradas en cerca de 160.000 millones de dólares. Sus hijos tendrán un plazo de ocho años, hasta finales de 2034, para administrarlas y distribuirlas en organizaciones benéficas. Según citó La 100 sobre datos de Forbes, Buffett donó en vida más de 72.000 millones de dólares mediante ventas anuales de acciones, reafirmando el compromiso filantrópico que impulsó formalmente en 2010."
+   ],
+   "fuentes": [
+    {
+     "medio": "laprensagrafica.com",
+     "enlace": "https://www.laprensagrafica.com/internacional/3-millones-para-su-asistente-y-sus-acciones-a-obras-beneficas-como-se-distribuira-la-fortuna-del-fallecido-multimillonario-warren-buffett-20261215-0025.html"
+    },
+    {
+     "medio": "noticaribe.com.mx",
+     "enlace": "https://noticaribe.com.mx/2026/12/14/warren-buffett-destina-casi-160-mil-millones-de-dolares-a-obras-beneficas-y-deja-parte-de-su-fortuna-a-familiares-y-empleados/"
+    },
+    {
+     "medio": "larepublica.pe",
+     "enlace": "https://larepublica.pe/economia/2026/12/15/testamento-de-warren-buffett-millones-para-empleados-y-familiares-y-mas-del-99-de-su-fortuna-a-obras-beneficas-1016325"
+    },
+    {
+     "medio": "la100.cienradios.com",
+     "enlace": "https://la100.cienradios.com/mundo/se-conocio-como-se-distribuira-la-multimillonaria-herencia-de-warren-buffett-tras-su-muerte/"
+    }
+   ]
+  },
+  "titular_orig": "US$3 millones para su asistente y sus acciones a obras benéficas: cómo se distribuirá la fortuna del fallecido multimillonario Warren Buffett"
  },
  {
   "slug": "retiran-del-mercado-mas-de-101-000-baterias-externas-por-riesgo-de-inc-bc6215",
