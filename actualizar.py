@@ -166,9 +166,9 @@ LEGALES = {
 
 
 # ---- IA: se configura con secretos de GitHub (LLM_API_KEY, opcional LLM_MODEL / LLM_API_URL) ----
-LLM_URL = os.environ.get("LLM_API_URL", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions")
+LLM_URL = os.environ.get("LLM_API_URL", "")   # vacío = API nativa de Gemini
 LLM_KEY = os.environ.get("LLM_API_KEY", "")
-LLM_MODEL = os.environ.get("LLM_MODEL", "gemini-2.5-flash")
+LLM_MODEL = os.environ.get("LLM_MODEL", "")   # vacío = se elige solo un modelo disponible
 MAX_IA = 4        # artículos con IA por ejecución (cuida el límite gratuito)
 ADS_MID = ""      # anuncio extra a mitad del artículo (pega otro código de Adsterra)
 ADS_EXTRA = ""    # scripts globales de Adsterra (social bar, etc.), van antes de </body>
@@ -183,6 +183,7 @@ SISTEMA = ("Eres redactor de un medio de finanzas y actualidad en español neutr
            "usando SOLO hechos presentes en las fuentes. Reglas: no inventes cifras, fechas, citas ni nombres; "
            "no copies frases literales (parafrasea); si las fuentes difieren, dilo; atribuye con 'según [medio]'; "
            "no des recomendaciones de compra/venta ni predicciones; tono informativo. "
+           "Si las fuentes no tratan de la noticia indicada, devuelve titulo vacío y parrafos vacío. "
            'Devuelve SOLO JSON: {"titulo": "titular propio, máx 90 caracteres", "descripcion": "máx 150 caracteres", '
            '"parrafos": ["..."]}. Entre 5 y 8 elementos en "parrafos" (uno puede ser subtítulo si empieza con "## "), '
            "entre 300 y 500 palabras en total.")
@@ -243,12 +244,53 @@ def fuentes_bing(titular, maximo=6):
     return salida
 
 
+API_FALLO = {"v": False}
+_MODELO = {}
+
+
+def elegir_modelo():
+    """Usa LLM_MODEL si existe; si no, pide a Google la lista y elige un modelo Flash disponible."""
+    if LLM_MODEL:
+        return LLM_MODEL
+    if "n" in _MODELO:
+        return _MODELO["n"]
+    elegido = "gemini-flash-latest"
+    try:
+        r = requests.get("https://generativelanguage.googleapis.com/v1beta/models", params={"pageSize": 200},
+                         headers={"x-goog-api-key": LLM_KEY}, timeout=20)
+        r.raise_for_status()
+        nombres = [m["name"].split("/")[-1] for m in r.json().get("models", [])
+                   if "generateContent" in m.get("supportedGenerationMethods", [])]
+        print("[IA] modelos disponibles:", ", ".join(nombres[:30]))
+        if "gemini-flash-latest" not in nombres:
+            malos = ("lite", "image", "tts", "live", "audio", "embed", "robotics", "computer", "gemma")
+            flash = sorted(n for n in nombres if "flash" in n and not any(x in n for x in malos))
+            if flash:
+                elegido = flash[-1]
+    except Exception as e:
+        print(f"[IA] no se pudo listar modelos: {e}")
+    print(f"[IA] modelo elegido: {elegido}")
+    _MODELO["n"] = elegido
+    return elegido
+
+
 def llamar_llm(usuario):
-    r = requests.post(LLM_URL, headers={"Authorization": f"Bearer {LLM_KEY}"}, timeout=90, json={
-        "model": LLM_MODEL, "temperature": 0.3,
-        "messages": [{"role": "system", "content": SISTEMA}, {"role": "user", "content": usuario}]})
-    r.raise_for_status()
-    txt = r.json()["choices"][0]["message"]["content"]
+    if LLM_URL:   # modo opcional compatible con OpenAI (otros proveedores)
+        r = requests.post(LLM_URL, headers={"Authorization": f"Bearer {LLM_KEY}"}, timeout=90, json={
+            "model": LLM_MODEL, "temperature": 0.3,
+            "messages": [{"role": "system", "content": SISTEMA}, {"role": "user", "content": usuario}]})
+        if r.status_code != 200:
+            raise RuntimeError(f"{r.status_code} {r.text[:300]}")
+        txt = r.json()["choices"][0]["message"]["content"]
+    else:         # API nativa de Gemini
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{elegir_modelo()}:generateContent",
+                          headers={"x-goog-api-key": LLM_KEY}, timeout=120, json={
+            "systemInstruction": {"parts": [{"text": SISTEMA}]},
+            "contents": [{"role": "user", "parts": [{"text": usuario}]}],
+            "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json"}})
+        if r.status_code != 200:
+            raise RuntimeError(f"{r.status_code} {r.text[:300]}")
+        txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
     return json.loads(txt[txt.find("{"): txt.rfind("}") + 1])
 
 
@@ -275,25 +317,24 @@ def validar_ia(art, base):
 
 
 def generar_articulo_ia(a):
-    fuentes = [{"medio": a["medio"], "enlace": a["enlace"], "texto": texto_fuente(a["enlace"])}]
-    fuentes += [{"medio": o["medio"], "enlace": o["enlace"], "texto": texto_fuente(o["enlace"])}
-                for o in a.get("otras", [])]
-    fuentes = [f for f in fuentes if len(f["texto"]) > 400]
-    if len(fuentes) < 2:          # respaldo: enlaces directos desde Bing Noticias
-        for f in fuentes_bing(a["titular"]):
-            if len(fuentes) >= 4:
-                break
-            t = texto_directo(f["enlace"])
-            if len(t) > 400 and f["medio"] not in {x["medio"] for x in fuentes}:
-                fuentes.append({"medio": f["medio"], "enlace": f["enlace"], "texto": t})
-    print(f"[IA] {len(fuentes)} fuentes con texto para: {a['titular'][:60]}")
+    consulta = a.get("titular_orig", a["titular"])
+    fuentes = []
+    for f in fuentes_bing(consulta, maximo=8):      # enlaces directos a varios medios
+        if len(fuentes) >= 4:
+            break
+        t = texto_directo(f["enlace"])
+        if len(t) > 400:
+            fuentes.append({"medio": f["medio"], "enlace": f["enlace"], "texto": t})
+    print(f"[IA] {len(fuentes)} fuentes con texto para: {consulta[:60]}")
     if len(fuentes) < 2:          # sin al menos 2 fuentes con texto real, no se escribe nada
         return None
-    usuario = "FUENTES:\n\n" + "\n\n".join(f"[{f['medio']}]\n{f['texto']}" for f in fuentes)
+    usuario = (f"NOTICIA: {consulta}\n\nFUENTES:\n\n"
+               + "\n\n".join(f"[{f['medio']}]\n{f['texto']}" for f in fuentes))
     time.sleep(7)                 # respeta el límite por minuto del plan gratuito
     try:
         art = llamar_llm(usuario)
     except Exception as e:
+        API_FALLO["v"] = True
         print(f"[IA] error al llamar a la IA: {e}")
         return None
     base = " ".join(f["texto"] for f in fuentes) + " " + a["fecha_iso"]
@@ -588,6 +629,10 @@ def main():
             hechos += 1
             a["ia_intentos"] = a.get("ia_intentos", 0) + 1
             a["ia"] = generar_articulo_ia(a)
+            if API_FALLO["v"]:
+                a["ia_intentos"] -= 1
+                print("[IA] la IA no respondió; se detiene esta ejecución (no se gastan intentos)")
+                break
             if a["ia"]:
                 a["titular_orig"] = a.get("titular_orig", a["titular"])
                 a["titular"] = a["ia"]["titulo"]
