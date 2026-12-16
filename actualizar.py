@@ -245,53 +245,122 @@ def fuentes_bing(titular, maximo=6):
 
 
 API_FALLO = {"v": False}
-_MODELO = {}
+_MODELOS_CANDIDATOS = []
+_INDICE_MODELO = 0
 
 
-def elegir_modelo():
-    """Usa LLM_MODEL si existe; si no, pide a Google la lista y elige un modelo Flash disponible."""
+def _obtener_candidatos():
+    """Construye una lista ordenada de modelos candidatos disponibles en la API de Gemini."""
+    global _MODELOS_CANDIDATOS
+    if _MODELOS_CANDIDATOS:
+        return _MODELOS_CANDIDATOS
+
     if LLM_MODEL:
-        return LLM_MODEL
-    if "n" in _MODELO:
-        return _MODELO["n"]
-    elegido = "gemini-flash-latest"
+        _MODELOS_CANDIDATOS = [m.strip() for m in LLM_MODEL.split(",") if m.strip()]
+        print("[IA] modelos configurados:", ", ".join(_MODELOS_CANDIDATOS))
+        return _MODELOS_CANDIDATOS
+
+    preferidos = [
+        "gemini-2.5-flash",
+        "gemini-3.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-flash-latest",
+        "gemini-flash-lite-latest",
+    ]
+    excluidos = ("image", "tts", "live", "audio", "embed", "robotics", "computer", "gemma", "transcribe", "nano-banana")
+
     try:
-        r = requests.get("https://generativelanguage.googleapis.com/v1beta/models", params={"pageSize": 200},
-                         headers={"x-goog-api-key": LLM_KEY}, timeout=20)
+        r = requests.get(
+            "https://generativelanguage.googleapis.com/v1beta/models",
+            params={"pageSize": 200},
+            headers={"x-goog-api-key": LLM_KEY},
+            timeout=20,
+        )
         r.raise_for_status()
-        nombres = [m["name"].split("/")[-1] for m in r.json().get("models", [])
-                   if "generateContent" in m.get("supportedGenerationMethods", [])]
-        print("[IA] modelos disponibles:", ", ".join(nombres[:30]))
-        if "gemini-flash-latest" not in nombres:
-            malos = ("lite", "image", "tts", "live", "audio", "embed", "robotics", "computer", "gemma")
-            flash = sorted(n for n in nombres if "flash" in n and not any(x in n for x in malos))
-            if flash:
-                elegido = flash[-1]
+        disponibles = [
+            m["name"].split("/")[-1]
+            for m in r.json().get("models", [])
+            if "generateContent" in m.get("supportedGenerationMethods", [])
+        ]
+        print("[IA] modelos disponibles:", ", ".join(disponibles[:30]))
+
+        ordenados = [m for m in preferidos if m in disponibles]
+        extras = [
+            m for m in disponibles
+            if m not in ordenados and not any(bad in m for bad in excluidos)
+        ]
+        _MODELOS_CANDIDATOS = ordenados + extras
     except Exception as e:
         print(f"[IA] no se pudo listar modelos: {e}")
-    print(f"[IA] modelo elegido: {elegido}")
-    _MODELO["n"] = elegido
-    return elegido
+        _MODELOS_CANDIDATOS = preferidos
+
+    if not _MODELOS_CANDIDATOS:
+        _MODELOS_CANDIDATOS = ["gemini-2.5-flash"]
+
+    print("[IA] candidatos:", ", ".join(_MODELOS_CANDIDATOS[:6]))
+    return _MODELOS_CANDIDATOS
 
 
 def llamar_llm(usuario):
+    global _INDICE_MODELO
+    candidatos = _obtener_candidatos()
+
     if LLM_URL:   # modo opcional compatible con OpenAI (otros proveedores)
-        r = requests.post(LLM_URL, headers={"Authorization": f"Bearer {LLM_KEY}"}, timeout=90, json={
-            "model": LLM_MODEL, "temperature": 0.3,
-            "messages": [{"role": "system", "content": SISTEMA}, {"role": "user", "content": usuario}]})
+        modelo = candidatos[_INDICE_MODELO % len(candidatos)]
+        r = requests.post(
+            LLM_URL,
+            headers={"Authorization": f"Bearer {LLM_KEY}"},
+            timeout=90,
+            json={
+                "model": modelo,
+                "temperature": 0.3,
+                "messages": [{"role": "system", "content": SISTEMA}, {"role": "user", "content": usuario}],
+            },
+        )
         if r.status_code != 200:
             raise RuntimeError(f"{r.status_code} {r.text[:300]}")
         txt = r.json()["choices"][0]["message"]["content"]
-    else:         # API nativa de Gemini
-        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{elegir_modelo()}:generateContent",
-                          headers={"x-goog-api-key": LLM_KEY}, timeout=120, json={
-            "systemInstruction": {"parts": [{"text": SISTEMA}]},
-            "contents": [{"role": "user", "parts": [{"text": usuario}]}],
-            "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json"}})
-        if r.status_code != 200:
-            raise RuntimeError(f"{r.status_code} {r.text[:300]}")
-        txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
-    return json.loads(txt[txt.find("{"): txt.rfind("}") + 1])
+        return json.loads(txt[txt.find("{"): txt.rfind("}") + 1])
+
+    # API nativa de Gemini con reintentos y rotación automática de modelos ante 503/429
+    ultimo_error = None
+    total_modelos = len(candidatos)
+
+    for offset in range(total_modelos):
+        idx = (_INDICE_MODELO + offset) % total_modelos
+        modelo = candidatos[idx]
+        for intento in range(2):
+            try:
+                r = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
+                    headers={"x-goog-api-key": LLM_KEY},
+                    timeout=90,
+                    json={
+                        "systemInstruction": {"parts": [{"text": SISTEMA}]},
+                        "contents": [{"role": "user", "parts": [{"text": usuario}]}],
+                        "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json"},
+                    },
+                )
+                if r.status_code in (503, 429, 500):
+                    ultimo_error = RuntimeError(f"[{modelo}] {r.status_code} {r.text[:250]}")
+                    print(f"[IA] {modelo} respondió {r.status_code} (intento {intento + 1}/2)")
+                    time.sleep(3 * (intento + 1))
+                    continue
+                if r.status_code != 200:
+                    raise RuntimeError(f"[{modelo}] {r.status_code} {r.text[:300]}")
+
+                _INDICE_MODELO = idx
+                txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
+                return json.loads(txt[txt.find("{"): txt.rfind("}") + 1])
+            except requests.Timeout as e:
+                ultimo_error = RuntimeError(f"[{modelo}] timeout: {e}")
+                print(f"[IA] {modelo} tuvo timeout (intento {intento + 1}/2)")
+                time.sleep(2)
+
+        print(f"[IA] cambiando de modelo tras fallo en {modelo}...")
+
+    raise ultimo_error or RuntimeError("Ningún modelo candidato respondió")
 
 
 def validar_ia(art, base):
@@ -322,7 +391,7 @@ def generar_articulo_ia(a):
     for f in fuentes_bing(consulta, maximo=8):      # enlaces directos a varios medios
         if len(fuentes) >= 4:
             break
-        t = texto_directo(f["enlace"])
+        t = texto_directo(f["enlace"])[:1800]
         if len(t) > 400:
             fuentes.append({"medio": f["medio"], "enlace": f["enlace"], "texto": t})
     print(f"[IA] {len(fuentes)} fuentes con texto para: {consulta[:60]}")
