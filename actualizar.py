@@ -188,22 +188,59 @@ SISTEMA = ("Eres redactor de un medio de finanzas y actualidad en español neutr
            "entre 300 y 500 palabras en total.")
 
 
-def texto_fuente(enlace):
-    """Descarga y extrae el texto de una nota a partir del enlace de Google News."""
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"}
+
+
+def texto_directo(url):
+    """Descarga una nota y extrae solo el texto del artículo."""
     try:
         import trafilatura
-        url = enlace
-        try:
-            from googlenewsdecoder import gnewsdecoder
-            r = gnewsdecoder(enlace, interval=1)
-            if r.get("status"):
-                url = r["decoded_url"]
-        except Exception:
-            pass
+        if not url or "news.google.com" in url:
+            return ""
         bajado = trafilatura.fetch_url(url)
-        return (trafilatura.extract(bajado) or "")[:3500] if bajado else ""
-    except Exception:
+        if not bajado:
+            bajado = requests.get(url, headers=UA, timeout=12).text
+        return (trafilatura.extract(bajado) or "")[:3500]
+    except Exception as e:
+        print(f"[IA] no se pudo leer {url[:60]}: {e}")
         return ""
+
+
+def texto_fuente(enlace):
+    """Enlace de Google News -> enlace real del medio -> texto."""
+    url = enlace
+    try:
+        from googlenewsdecoder import gnewsdecoder
+        r = gnewsdecoder(enlace, interval=1)
+        if r.get("status"):
+            url = r["decoded_url"]
+        else:
+            print(f"[IA] decodificador: {r.get('message')}")
+    except Exception as e:
+        print(f"[IA] decodificador: {e}")
+    return texto_directo(url)
+
+
+def fuentes_bing(titular, maximo=6):
+    """Respaldo: enlaces directos a otros medios desde Bing Noticias (RSS)."""
+    palabras = [p for p in re.findall(r"[A-Za-zÁÉÍÓÚáéíóúñÑ0-9]{4,}", titular) if p.lower() not in PALABRAS_VACIAS]
+    q = urllib.parse.quote(" ".join(palabras[:6]))
+    salida = []
+    try:
+        r = requests.get(f"https://www.bing.com/news/search?q={q}&format=rss&setlang=es", headers=UA, timeout=12)
+        for e in feedparser.parse(r.text).entries[:15]:
+            link = getattr(e, "link", "")
+            m = re.search(r"[?&]url=([^&]+)", link)
+            real = urllib.parse.unquote(m.group(1)) if m else link
+            medio = urllib.parse.urlparse(real).netloc.replace("www.", "")
+            if real and medio and medio not in {x["medio"] for x in salida}:
+                salida.append({"medio": medio, "enlace": real})
+            if len(salida) >= maximo:
+                break
+    except Exception as e:
+        print(f"[IA] bing: {e}")
+    print(f"[IA] bing devolvió {len(salida)} enlaces")
+    return salida
 
 
 def llamar_llm(usuario):
@@ -216,19 +253,23 @@ def llamar_llm(usuario):
 
 
 def validar_ia(art, base):
-    """Filtros automáticos: si algo no cuadra, NO se publica el artículo IA."""
+    """Filtros automáticos: si algo no cuadra, NO se publica el artículo IA (y se explica por qué)."""
     try:
         ps = [p.strip() for p in art["parrafos"] if isinstance(p, str) and p.strip()]
         tit, desc = art["titulo"].strip(), art["descripcion"].strip()
     except Exception:
+        print("[IA] descartado: respuesta sin el formato esperado")
         return None
     texto = " ".join(ps)
     if not tit or len(texto.split()) < 250:
+        print(f"[IA] descartado: muy corto ({len(texto.split())} palabras)")
         return None
     if re.search(r"(?i)garantizad|\b(compra|vende|invierte)\s+(ahora|ya)\b", texto):
+        print("[IA] descartado: lenguaje de recomendación")
         return None
-    cifras = set(re.findall(r"\d[\d.,]*\d|\d", texto))
-    if [n for n in cifras if len(n) >= 2 and n not in base]:   # cifra que no está en las fuentes
+    malas = [n for n in set(re.findall(r"\d[\d.,]*\d|\d", texto)) if len(n) >= 2 and n not in base]
+    if malas:   # cifra que no está en las fuentes
+        print(f"[IA] descartado: cifras que no aparecen en las fuentes {malas[:5]}")
         return None
     return {"titulo": tit[:110], "descripcion": desc[:160], "parrafos": ps}
 
@@ -238,6 +279,14 @@ def generar_articulo_ia(a):
     fuentes += [{"medio": o["medio"], "enlace": o["enlace"], "texto": texto_fuente(o["enlace"])}
                 for o in a.get("otras", [])]
     fuentes = [f for f in fuentes if len(f["texto"]) > 400]
+    if len(fuentes) < 2:          # respaldo: enlaces directos desde Bing Noticias
+        for f in fuentes_bing(a["titular"]):
+            if len(fuentes) >= 4:
+                break
+            t = texto_directo(f["enlace"])
+            if len(t) > 400 and f["medio"] not in {x["medio"] for x in fuentes}:
+                fuentes.append({"medio": f["medio"], "enlace": f["enlace"], "texto": t})
+    print(f"[IA] {len(fuentes)} fuentes con texto para: {a['titular'][:60]}")
     if len(fuentes) < 2:          # sin al menos 2 fuentes con texto real, no se escribe nada
         return None
     usuario = "FUENTES:\n\n" + "\n\n".join(f"[{f['medio']}]\n{f['texto']}" for f in fuentes)
@@ -245,7 +294,7 @@ def generar_articulo_ia(a):
     try:
         art = llamar_llm(usuario)
     except Exception as e:
-        print(f"[IA] error: {e}")
+        print(f"[IA] error al llamar a la IA: {e}")
         return None
     base = " ".join(f["texto"] for f in fuentes) + " " + a["fecha_iso"]
     ok = validar_ia(art, base)
@@ -534,7 +583,7 @@ def main():
         for a in sorted(archivo, key=lambda x: x["fecha_iso"], reverse=True):
             if hechos >= MAX_IA:
                 break
-            if a.get("ia") or a.get("ia_intentos", 0) >= 3:
+            if a.get("ia") or a.get("ia_intentos", 0) >= 8:
                 continue
             hechos += 1
             a["ia_intentos"] = a.get("ia_intentos", 0) + 1
