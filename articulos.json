@@ -593,7 +593,7 @@
     "enlace": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPU05yd2FnN3NkRVZQV0xGdDZQclFDcjBteGhqVUY3c0NBNjBWYTlabGNLZ0hEY3d1ZHBod0VyeDNwWUNCNk9IbHRJWFpudkFkZmFsaTN3TWgxS0EwOHowdGtHNk9Ocl8tV2xuN3p5MW82UGpDWGs1T204OXg5NWphcTA2cU84RFpNeGt3ei1aZkFyRkU5R0FF?oc=5"
    }
   ],
-  "ia_intentos": 1,
+  "ia_intentos": 2,
   "ia": null
  },
  {
@@ -791,7 +791,7 @@
  {
   "slug": "ataques-con-ia-golpean-nasa-departamento-de-energia-y-patentes-de-ee-u-50a703",
   "categoria": "Finanzas",
-  "titular": "Ataques con IA golpean NASA, Departamento de Energía y Patentes de EE. UU. por falla en Microsoft",
+  "titular": "Ciberataques con IA afectan a la NASA y agencias de EE.UU.",
   "medio": "Cubadebate",
   "enlace": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOcHBQa3IxMXJyQTZKQzAtRldQSmZMbmJSUTJzUWZhS1kzS3dhQjdJUGJncUE5M2ZxMlhVZ0I0Q2xyUE5RUzY4TjBDa29TT3BiX3pCUS1aM25PcXpIMVR4d0VacXJNX2xhS05nSy1WUkZwTlVvdTcyYVZsczR4UmctdjhGam52VkRVdEtYTU5jbWp3WmJQNVRRYW5XaFA0WWl0QUgtWlh6SWNhcXZVQ21ZX0sxd1BIZFZiSm9GUWRuTWd0OHJmLU1oN0xGaXBpVDBlWFNKWHg3ONIB3AFBVV95cUxNS0lyZGc2V3pVaXE2SGZmVjdxcDJvMS1xYnZua3B3dng3ZFluN0Z5ak8tOFFSNmVwUmhacXhvZ0FSY2VEYU1yWGdNOW5LWWwzbmVoMXZjUm5hS3laVXoyUUF6a1RqbFRtLW00VjF6OWtBME85MkdPY1h5Wm5UcTJSTzRFWTlwQ2lVaXV6UUNPUWlpRHNoekZacG1tZWVjLWV4ZDFuWjg4SmxxX2xxaXU5ZnJGc1dOZGVILUdmaEdsa1BSRVJnUXlMRmFYV0dKcUxpRjB1Z2FvTnJfcXJE?oc=5",
   "fecha": "Martes, 15 dic 2026 · 10:31",
@@ -818,12 +818,49 @@
     "titulo": "'La IA permite a los atacantes operar hasta 100 veces más rápido': ola de hackeos golpea a la NASA y a 80 agencias de EE.UU.",
     "enlace": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQMGo5V01DWUdEYlpPOFlUWlRQSGNLSVdsdXNpVUNPZ3dNTXFUTUFKbEQ0azE2RzNhUDlnUTBrMmJ6YlBGWElTSm1Vb0NhNGd6eTEtZmc4d2dpdHJRQzdRV09jLWU5YmlXbUF4WTc5aC1DN1AtcWtFbzZydlFsSEFRTlNOSm1VNVplWmRFTDB4aXZwVnI2My1FVTRETV95S19rc29HbjJ0THnSAa4BQVVfeXFMUHFzdjVQOFN1Ulc1UjNCS21kbEVEbWVya05ubWlHMWgwT24tT1JTb0pSTlZ1Z3hzTmJCMXh4dk85VWt6X1B1ajl2UTN6UXRyMktoczhSMjFXbzRIVHNDTVFoYng4RjNjZjdZbmo2NFJmUTdBTXU3NG12dEtYQ25MNmhmOE1mTXdwQkY2UTQwS3hSQkJlT1M4UFpMcW9Za083S3N6cjRaRkVta0lwSG1R?oc=5"
    }
-  ]
+  ],
+  "ia_intentos": 1,
+  "ia": {
+   "titulo": "Ciberataques con IA afectan a la NASA y agencias de EE.UU.",
+   "descripcion": "Una falla en un software de Microsoft fue aprovechada mediante inteligencia artificial para vulnerar cerca de 80 organismos públicos estadounidenses.",
+   "parrafos": [
+    "Una nueva campaña de ciberataques impulsados por inteligencia artificial ha vulnerado los sistemas informáticos de cerca de 80 organismos públicos en Estados Unidos, entre los que se encuentran la NASA, el Departamento de Energía y la Oficina de Patentes y Marcas, según una investigación exclusiva publicada por Reuters.",
+    "## El origen de la brecha digital",
+    "La puerta de entrada para los piratas informáticos fue una vulnerabilidad detectada recientemente en Internet Information Services (IIS), un programa de Microsoft empleado habitualmente para alojar sitios web y servicios en línea. El uso masivo de esta herramienta facilitó una explotación rápida y extendida en múltiples redes oficiales, de acuerdo con los registros revisados.",
+    "## Hallazgo fortuito del caso",
+    "El incidente salió a la luz pública debido a que los dos hackers responsables de la operación publicaron por error sus propios registros e información en internet. A partir de estos datos, agencias de noticias y empresas especializadas en ciberseguridad lograron reconstruir los hechos y elaborar la lista detallada de los afectados.",
+    "## Alcance y entidades perjudicadas",
+    "Además de las agencias federales mencionadas, los registros indicaron la presencia de otras víctimas como el Servicio de Parques Nacionales, el Laboratorio Nacional de Oak Ridge, el Sitio de Seguridad Nacional de Nevada, tribunales federales, así como el gobierno de Kentucky, el departamento de salud de Misisipi y el de medio ambiente de Nuevo México. Firmas como Hudson Rock y SocRadar estimaron que el impacto pudo alcanzar a más de 300 organizaciones, aunque Reuters solo verificó cerca de 80.",
+    "## Datos comprometidos y respuestas oficiales",
+    "Los documentos analizados sugieren que los intrusos obtuvieron credenciales de acceso y archivos de buzones de correo en la NASA. Sin embargo, la Oficina de Patentes reportó una intrusión de impacto limitado sin compromiso de datos sensibles, mientras que el Departamento de Energía indicó que su personal de ciberseguridad evalúa la situación y adoptó medidas de protección.",
+    "## El papel de la inteligencia artificial",
+    "Especialistas en la materia destacaron la utilización de herramientas de inteligencia artificial en el ataque. Según directivos de firmas de ciberseguridad como SocRadar e Hudson Rock, esta tecnología permitió a los atacantes operar con una velocidad muy superior a la habitual y aprovechar la falla de forma masiva."
+   ],
+   "fuentes": [
+    {
+     "medio": "eltiempolatino.com",
+     "enlace": "https://eltiempolatino.com/2026/12/16/tecnologia/hackers-con-ia-golpean-a-la-nasa-energia-y-cerca-de-80-entidades-publicas/"
+    },
+    {
+     "medio": "exitosanoticias.pe",
+     "enlace": "https://www.exitosanoticias.pe/mundo/hackers-golpean-nasa-casi-80-agencias-estados-unidos-ciberataque-impulsado-inteligencia-artificial-n190326"
+    },
+    {
+     "medio": "negociosnow.com",
+     "enlace": "https://negociosnow.com/ciberataques-con-ia-alcanzan-a-la-nasa-y-otras-agencias-de-ee-uu"
+    },
+    {
+     "medio": "larednoticias.com",
+     "enlace": "https://larednoticias.com/ciberataques-con-ia-golpean-a-la-nasa-y-otras-80-agencias-de-eu/"
+    }
+   ]
+  },
+  "titular_orig": "Ataques con IA golpean NASA, Departamento de Energía y Patentes de EE. UU. por falla en Microsoft"
  },
  {
   "slug": "el-testamento-de-warren-buffett-uno-de-los-mas-ricos-del-mundo-deja-he-42cecf",
   "categoria": "Finanzas",
-  "titular": "El testamento de Warren Buffett, uno de los más ricos del mundo, deja herencias millonarias a sus empleados y el 99 % de su fortuna a causas benéficas",
+  "titular": "El testamento de Warren Buffett detalla su fortuna, herencias y fines benéficos",
   "medio": "El Tiempo",
   "enlace": "https://news.google.com/rss/articles/CBMiowJBVV95cUxOTGFzWnp4U08wUkZVOHlBN3JKaU9HbTNoQlhMSjhvVGlOdFZiaWtFOWQydlhLT0NUb2pGX3RjSGhFV2NwZVFSNGo1WVhDY0JCOU1BTUtXWGg3bXI0V0N6TFhkX1pvQmZGQkxJcmtOZ0xvdW04OFc5YTdiaGFORjR4SGVzSzAydFhreElJd19KaHI4cVdEajNVNlNPYmN6OWZ5MzdfUmJvc0lsOWFSY214d1Vpak1pZl9UYnVMOEt6VzNHNVJLRC04V3lEdlJMdlZpZXZpTkgtNGU4U1F3T3hCNnFqUWxBbHNlX3ZTSWh3aTR2dE5BSnd1MmdHV3pDZkdtc0VHTWJ1dEhHUzYzMEczUThMdmFOTW0xWFdRS0JPbVpHNHfSAagCQVVfeXFMT1FsM04wSTZqZjdUM19fYmxHSXNqSml6MDgtdFdfWUh2RGxQOWZnazBzNXVDUjAyRDBscUJmcXlIaUFJZG5TTkRZSVFqWHN3T3BNQVFHVk1NN1VJdUtleWFCdmxZa0pHOFl1Z0ZKMTRBRGl4eFJudEpZTExJTWlSMHR0d3o4NEYtR3BBS1dJRlVDUjRRMXFnbXJBdGpvanVzWXJwTk1za1drWXh2M0lPNzRibFdPLTFxdE9Eb2NvaGpIWXNfLW1YYzVuY2pLb0ZpMm9mcHFrbTRxMW5wTW5CU1RBVGplNWxJZ2hjdE9JTUJ5TmdPYWFxOGgtMTk0UUtka0ZMV0V1SC1fU3lyNm9VOG5PaEQxdGdwZjlxeV9PekhHNVpTbE9HSTA?oc=5",
   "fecha": "Martes, 15 dic 2026 · 10:18",
@@ -850,12 +887,46 @@
     "titulo": "Abren el testamento Warren Buffett y se revela la sorpresiva forma en que eligió repartir su fortuna",
     "enlace": "https://news.google.com/rss/articles/CBMiswFBVV95cUxORmFkWmNoOGdsdWhrd09fR2pMNHJuWjktUktYOU13c1N2V1lPLXJvY2kyV3duVUFkcGhhQ3FjQUhxSzFWMmdidHdNQUF6ckRKVVc4UnNvNjN1dFExXzB0di1QdUswSFdyTXhpWjRBWXk1UmVZTUpMa09HZkxKbktTaXM2Q2EzajRaTEpTbTJFVVVxTng1T3Fia0ZkeU9UcTlpUURDSFNVanJxMVdlMnR2YUdLbw?oc=5"
    }
-  ]
+  ],
+  "ia_intentos": 1,
+  "ia": {
+   "titulo": "El testamento de Warren Buffett detalla su fortuna, herencias y fines benéficos",
+   "descripcion": "El testamento del inversor revela asignaciones para sus empleados, familiares y una donación masiva a causas benéficas.",
+   "parrafos": [
+    "## El reparto de la fortuna del \"Oráculo de Omaha\"",
+    "Según medios como Infobae y El Mundo, el testamento del empresario Warren Buffett, presentado ante un tribunal de Omaha y actualizado por última vez en julio de 2024, detalla el destino de su patrimonio personal tras su fallecimiento el 1 de diciembre a los 96 años.",
+    "El grueso de su riqueza, compuesto por acciones del conglomerado Berkshire Hathaway valoradas en cerca de 160.000 millones de dólares según Uniradio Informa, será destinado a la caridad. Sus tres hijos deberán encargarse de donar dichos títulos en un plazo de ocho años, hasta finales de 2034.",
+    "En cuanto a su círculo más cercano, el documento establece que su segunda esposa, Astrid Menks Buffett, recibirá 100 millones de dólares y la residencia de Omaha donde el inversor residió durante décadas. Sus tres hijos, Howard, Susie y Peter, percibirán 20 millones de dólares cada uno.",
+    "## Recompensas para empleados y colaboradores",
+    "El testamento también reserva partidas económicas significativas para quienes trabajaron junto al magnate. De acuerdo con CNN en Español, su asistente histórica Debbie Bosanek heredará 3 millones de dólares, mientras que el director financiero Marc Hamburg obtendrá 2 millones.",
+    "Asimismo, según Uniradio Informa, aproximadamente dos docenas de empleados de la sede central de Berkshire Hathaway en Nebraska recibirán un piso mínimo de 100.000 dólares cada uno, condicionado a haber permanecido en la compañía al menos seis meses.",
+    "Por último, el testamento incluye un fideicomiso dotado con 20 millones de dólares destinado a actuar como red de seguridad ante emergencias médicas o crisis financieras para un grupo de 28 personas, entre las que figuran familiares y figuras conocidas como la periodista Becky Quick."
+   ],
+   "fuentes": [
+    {
+     "medio": "uniradioinforma.com",
+     "enlace": "https://www.uniradioinforma.com/viral/el-testamento-warren-buffett-deja-100-millones-dolares-su-esposa-casi-160-mil-millones-caridad-n919668"
+    },
+    {
+     "medio": "infobae.com",
+     "enlace": "https://www.infobae.com/estados-unidos/2026/12/14/el-testamento-de-warren-buffett-deja-millones-a-su-asistente-y-al-menos-usd-100000-a-cada-empleado-de-su-sede/"
+    },
+    {
+     "medio": "cnnespanol.cnn.com",
+     "enlace": "https://cnnespanol.cnn.com/2026/12/15/economia/warren-buffett-deja-dinero-familia-empleados-ap"
+    },
+    {
+     "medio": "elmundo.es",
+     "enlace": "https://www.elmundo.es/loc/2026/12/14/6b204ba621efa053088b45b9.html"
+    }
+   ]
+  },
+  "titular_orig": "El testamento de Warren Buffett, uno de los más ricos del mundo, deja herencias millonarias a sus empleados y el 99 % de su fortuna a causas benéficas"
  },
  {
   "slug": "el-multimillonario-warren-buffett-deja-dinero-a-su-familia-y-a-los-emp-ebb7dd",
   "categoria": "Finanzas",
-  "titular": "El multimillonario Warren Buffett deja dinero a su familia y a los empleados de larga data en la sede de Berkshire Hathaway",
+  "titular": "Revelan detalles del testamento del fallecido inversor Warren Buffett",
   "medio": "CNN en Español",
   "enlace": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNYkFjd0ZTbmU0a2txYm5PbGc0QjVOMXUtaTJEN2hHcmM2WDUxcURId3l3MEgzY0dJTmZXam9qOUpiUVZkYU96V2pYbjBNT1NpYUtzaG43OVBJSi1yd0dfTjhRWVlJMFd4bi1GMG92cV9VeVBWcDBvZE82d2N2bWFJWFY5eG44R3UtSGNuUVc4ajNjdVhOZ1R5OVhn?oc=5",
   "fecha": "Martes, 15 dic 2026 · 09:38",
@@ -882,7 +953,39 @@
     "titulo": "Muere Warren Buffett, el legendario inversor y filántropo conocido como el ‘Oráculo de Omaha’, a los 96 años",
     "enlace": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPdDZGaTN1bHM5UER4dmRpSDNWeTZLSVQxZDlEVlJzX0kyYWdaVXZxOW5LejUxNmJteDM5V1dBaWFGaGlxWHV0bUZIQW91amNCOXhQaHRNTXhDcFNreUhPQ2pJalA2RkN4RFM4b29nVlZWVGNYVXNSMGVOU05vZFhPOGFWYmZINDhsNUlpMElrR1dmQW9oRVFETS1IaFlJaEtqOUx2VUdMS2N4YWl1UElZRFI4cU1CbDJWQlRJRlVhcGVLbUctamVVRUE0YXlVWjQtTlpWVzZlZHhvLTZMU3dLdGFDTm4?oc=5"
    }
-  ]
+  ],
+  "ia_intentos": 1,
+  "ia": {
+   "titulo": "Revelan detalles del testamento del fallecido inversor Warren Buffett",
+   "descripcion": "El testamento del magnate Warren Buffett detalla millonarias herencias para su familia, colaboradores y empleados de Berkshire Hathaway.",
+   "parrafos": [
+    "## Un testamento que detalla la fortuna personal de Buffett",
+    "Tras el fallecimiento del conocido inversor Warren Buffett a los 96 años, su testamento fue presentado ante una corte de Nebraska para dar a conocer su última voluntad, según informaron diversos medios. El documento, actualizado por última vez en julio de 2024, detalla cómo se distribuirá el resto de la fortuna personal del magnate.",
+    "Según los reportes, su esposa Astrid recibirá US$ 100 millones a través de un fideicomiso, además de la casa familiar en Omaha. Por su parte, cada uno de sus tres hijos heredará US$ 20 millones. Sin embargo, las fuentes difieren ligeramente sobre el monto total de su patrimonio, situándolo entre los US$ 153.000 millones y unos US$ 157.000 millones.",
+    "El plan general sobre sus acciones de Berkshire Hathaway se mantiene intacto, de modo que sus hijos donarán dichos títulos a obras benéficas durante los próximos ocho años. No obstante, el testamento incluye importantes legados económicos individuales para colaboradores cercanos y empleados de la sede central.",
+    "Entre los beneficiarios individuales destacan su asistente personal, Debbie Bosanek, quien recibirá US$ 3 millones, y el director financiero Marc Hamburg, con un legado de US$ 2 millones. Además, las fuentes discrepan sobre el número exacto de trabajadores beneficiados en la oficina de Nebraska: CNN y El Diario NY mencionan a unas dos docenas de empleados, mientras que la BBC eleva la cifra a más de 40. En cualquier caso, todos ellos percibirán al menos US$ 100.000 siempre que cumplan con la antigüedad requerida.",
+    "El documento también contempla la creación de un fondo de emergencia de US$ 20 millones destinado a 28 personas, en su mayoría familiares, para ayudarles ante crisis financieras, desastres o gastos médicos extraordinarios. Dicho fondo incluye de forma sorpresiva a figuras como la periodista Becky Quick, quien expresó su sorpresa y conmoverse por la mención, aclarando que no planea utilizarlo."
+   ],
+   "fuentes": [
+    {
+     "medio": "cnnespanol.cnn.com",
+     "enlace": "https://cnnespanol.cnn.com/2026/12/15/economia/warren-buffett-deja-dinero-familia-empleados-ap"
+    },
+    {
+     "medio": "eldiariony.com",
+     "enlace": "https://eldiariony.com/2026/12/15/warren-buffett-deja-en-su-testamento-100000-a-sus-empleados-y-millones-a-sus-familiares-cercanos/"
+    },
+    {
+     "medio": "es-us.noticias.yahoo.com",
+     "enlace": "https://es-us.noticias.yahoo.com/testamento-warren-buffett-revelan-cu%C3%A1nto-142034282.html"
+    },
+    {
+     "medio": "bbc.com",
+     "enlace": "https://www.bbc.com/mundo/articles/c62klwlg5y5ko"
+    }
+   ]
+  },
+  "titular_orig": "El multimillonario Warren Buffett deja dinero a su familia y a los empleados de larga data en la sede de Berkshire Hathaway"
  },
  {
   "slug": "dos-aviones-chocaron-en-el-aeropuerto-jfk-dejando-tres-personas-herida-99895a",
