@@ -1,8 +1,132 @@
 [
  {
+  "slug": "los-robotaxis-de-waymo-registran-menos-accidentes-que-los-conductores-0d0be2",
+  "categoria": "Actualidad",
+  "titular": "Cifras y polémica sobre la seguridad de los robotaxis de Waymo",
+  "medio": "Infobae",
+  "enlace": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNUWR3R1Nvb3BiTnppLUd2aEJhLUFkc0g1NGVSekFHbUJCdnI3OVBibndTeWlBWjBNR3hlVkh2dGlOb0FkMGYtSDVmT21FTmx5YjJkOVU1ZVlPbFRSSWFnUy1kUDZPLVNacE9vZHFua241WVNfSzNhVW11eUZrLWtuaDZlbVZxMVlCVkRqRzU2ZWFsYWk0eDhWWVVmbmJTYXl2Wk5JLW1RMXlzbTRTc0dKemNOUmlEanB2MFYtSVlUR2lsUHVhZXBqN0lid2xId1o2a2NLYUJqY0F5b2llUjUzc2F2RW43UdIBgAJBVV95cUxPYk1laTVZTi03bGRMeXZPMWk4VXJ1UVRmVlhobWlwNFRRZzNJdmw2dVkyQVRxWkctbVNwSWMzNkFkY0FfZ1Z0MVhKNE4tc2xFLTRrZVNTeWdXamlXRURjRlQxOUpZMDR0Q2RxMXIwZVR5czB6RGhmMm9nZDdLMVZjZVhkSGtlb0Vac2Z5QnoyUndQd0xvR19mbWV5MkpuWl9vbmRoaEhoeG4wd21vRmR4UXNqWTJQVmxvbTZENXBocWNENDhJbnhiX2JFVDJBb3VNNU1NckxrU21RcWQ3U2VrNjZGT29JSUpUYzZlNVhnSjB6djREOWVtdkpzeFZWQ0N1?oc=5",
+  "fecha": "Viernes, 18 dic 2026 · 09:19",
+  "fecha_iso": "2026-12-18T13:19:00Z",
+  "imagen": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80",
+  "otras": [
+   {
+    "medio": "DiarioBitcoin",
+    "titulo": "Waymo registra un 95,2% menos reclamos por lesiones que los conductores humanos",
+    "enlace": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNG9ZWGVEZ0F5dU9vRW1pNmJGX28wLWlOSE1mSjJZUGxnSk9NOWdtX3UwRm5lY2N0bXdqdjdCZEkydDM1ckZyR2tpelJRcGt2clp3RWFHUnBzY0dnSXczeW12YnMxRFBLaWtMOVZCQWtUTk5DUGVlZWJuM3J6N0pmSjdLQm5iU19JaE1JNWdyNU9yLUgzbl9icUhlSFBqRmR0Z3RDdnFMVkNQYWZlTzNtRWUyYzdwOGtCdVRYY0xyaGQ?oc=5"
+   },
+   {
+    "medio": "CNN en Español",
+    "titulo": "Análisis de registros públicos expone infracciones y fallas de seguridad en robotaxis de Waymo",
+    "enlace": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQRWVremZ0M0t5S3hITFpweURaSDNfYXFOMERnV1hMRVVsU01NUUI3YXViLWlUaVRtbURRTjhILWVFb0UyVXVsWUE0OGVkZXBTMTV5ZjBDaGEyemtkSkxsRl9USEJnV2Z6NUxycjJNUU52dTI5ZmdIeUVwajBfOWJONUpENlA0ODA5WmNvd19Cd0RyUjdxaWZqeDZJM0Y?oc=5"
+   },
+   {
+    "medio": "fomoera.com",
+    "titulo": "Waymo denuncia siete ataques con huevos a sus robotaxis en Denver",
+    "enlace": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBXaVJERVRtVVlmR09KN2dWTUt2YmY4TlY5dXNqcXJtLUVZLU14VVFYRXJDc1NLbEh5VnFsdDRpOUhrcTlhc2pBX2pCVGtlU2NrREZvbHBxeGFoQlA5UGl1QVJCVTVIX3A2cFE?oc=5"
+   },
+   {
+    "medio": "es.qz.com",
+    "titulo": "La flota de robotaxis de Tesla en Texas es superada por Waymo según nuevos documentos.",
+    "enlace": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNWl1SXFYVVFKM1VBa0dzMVdzVFdITEdfU0pyaXR4YUdRVFhjb0V1OFl3U292WkpvYXNlRHV5ZUF4T0hRbldMeDdwQl9PSjJDdGUxUUdvMkJjeU5iajRnOFVBcE1uOWJEZjhPb2s4U0RBT3NOeGdwUkg5RVpBd2ZuUnU3SXk?oc=5"
+   }
+  ],
+  "ia_intentos": 1,
+  "ia": {
+   "titulo": "Cifras y polémica sobre la seguridad de los robotaxis de Waymo",
+   "descripcion": "Los vehículos autónomos de Waymo reportan menos accidentes que los humanos, aunque se han registrado aumentos de choques locales.",
+   "parrafos": [
+    "La expansión de los vehículos autónomos en diferentes ciudades ha puesto bajo la lupa su desempeño frente a la conducción convencional. Según [infobae.com], Waymo publicó una actualización de su sistema de seguimiento de seguridad para examinar el comportamiento de su flota.",
+    "## Estadísticas y comparación con conductores humanos",
+    "De acuerdo con [infobae.com], la compañía informó que sus unidades registran un 84% menos de choques con lesiones reportadas y un 95% menos de accidentes con lesiones graves o muerte en comparación con las tasas de conductores humanos en las mismas regiones analizadas.",
+    "Sin embargo, según [infobae.com], estas cifras se calcularon por distancia recorrida y deben interpretarse considerando los criterios estadísticos y las limitaciones de los registros, ya que no constituyen una auditoría independiente.",
+    "## Aumento de incidentes a nivel local",
+    "Por otro lado, según [univision.com], en el condado de Los Ángeles se ha detectado un incremento en los choques que involucran a estos robotaxis, pasando de 69 percances en 2024 a 219 en 2025. No obstante, la empresa defiende su historial de seguridad basado en las millas recorridas.",
+    "Mientras tanto, los servicios de estas unidades sin conductor continúan su expansión en distintas regiones de Estados Unidos, abriéndose recientemente al público general en Miami, según informa [telemundo51.com]."
+   ],
+   "fuentes": [
+    {
+     "medio": "infobae.com",
+     "enlace": "https://www.infobae.com/estados-unidos/2026/12/18/los-robotaxis-de-waymo-registran-menos-accidentes-que-los-conductores-humanos-que-revelan-las-cifras/"
+    },
+    {
+     "medio": "univision.com",
+     "enlace": "https://www.univision.com/shows/noticiero-univision/el-debate-por-la-tecnologia-autonoma-choques-de-waymo-en-los-angeles-reavivan-dudas-entre-usuarios-video"
+    },
+    {
+     "medio": "computerworld.es",
+     "enlace": "https://www.computerworld.es/article/4258978/la-proxima-revolucion-tecnologica-en-las-calles-los-robotaxis.html"
+    },
+    {
+     "medio": "telemundo51.com",
+     "enlace": "https://www.telemundo51.com/noticias/local/waymo-se-abre-a-todo-miami-y-ofrece-viajes-en-autos-sin-conductor/2771519/?ref=app"
+    }
+   ]
+  },
+  "titular_orig": "Los robotaxis de Waymo registran menos accidentes que los conductores humanos: qué revelan las cifras"
+ },
+ {
+  "slug": "la-agotadora-audiencia-de-lutnick-en-el-senado-paso-por-alto-una-verda-b8d385",
+  "categoria": "Actualidad",
+  "titular": "Audiencia en el Senado cuestiona la gestión de exportaciones de chips hacia China",
+  "medio": "CNN en Español",
+  "enlace": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQSnExTjlsOF9SX1V6eVl6UW1jNl9TVEszYkxHUXZaMTVjVTNUZGFzaGVDQ0tpenJsTGswVXFUUWE3YUdjM3RyaEVIWUVCYm5ELV9jZS01N2c0OUd5cWg5dThQRGtSTEktZWpfOHhXbXV4YWZXbVVBUFg0cTY0VDVCaU96LVpLUQ?oc=5",
+  "fecha": "Viernes, 18 dic 2026 · 08:12",
+  "fecha_iso": "2026-12-18T12:12:00Z",
+  "imagen": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80",
+  "otras": [
+   {
+    "medio": "Prensa especializada",
+    "titulo": "La agotadora audiencia de Lutnick en el Senado pasó por alto una verdad crucial sobre el mercado de la IA - News Channel 3-12",
+    "enlace": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQRENvaVctZXlqbXAwNjRkZmg4VHJWMF9EazZaazVVejJDcmtkTGR5ak04d1p5clg4c0ticWFNOWFqRTFyZ0t5TUo3STZxaTRxSE1VbWhxWVJDN0VCV2JwNW9pQjRjLW54NERwR2I4LTRJNjN2d2VhY29JT3NnaVlmQkdEbFMzeTRaOGRCbGtaU1BpX0hhV1RFVDNSeHcxYXpNa0NBTEVJVW9fQVRZNGxJam5PdVVUOG5KZHNRODNObktiQ0xtLWxRZHZqMjBvb3BqT3NlMVlfU2hfTXpGX3B4NlVGLUN3ajdv?oc=5"
+   },
+   {
+    "medio": "CNN en Español",
+    "titulo": "Conclusiones de la audiencia de Howard Lutnick sobre el escándalo de Nvidia",
+    "enlace": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQQnlfRVR5S2xvdUQxZ0VWOGhtczJwVkg5eFdZdWN5QVFCeVVqazg4ZHNoTjlTN0VEWEpGTTZZZ2RtN1M1UXFpN3czejlvX0duQ284V2ZRVmlDUnVxMEJiaEJCOUpTdkRZT1QtYWZzZDRQZmQ0STgtNjlXMVl5T3JfV01hZWdKdw?oc=5"
+   },
+   {
+    "medio": "Yahoo Finanzas",
+    "titulo": "Yahoo Finanzas: Mercado de acciones en vivo, cotizaciones, negocios y noticias financieras",
+    "enlace": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1MeFZjbUphLTlURmVGSUVoaDNZREVjdEpXbEhwVnFWN0RSV2FxY3dEeno3dGFrbnRYaF9YWTdHeDJJM2QtRldBdA?oc=5"
+   }
+  ],
+  "ia_intentos": 1,
+  "ia": {
+   "titulo": "Audiencia en el Senado cuestiona la gestión de exportaciones de chips hacia China",
+   "descripcion": "El secretario de Comercio, Howard Lutnick, enfrentó críticas en el Senado por la filtración de chips avanzados de Nvidia hacia el mercado chino.",
+   "parrafos": [
+    "El secretario de Comercio, Howard Lutnick, compareció ante la Comisión Bancaria del Senado el pasado 17 de diciembre para responder por la aplicación de las restricciones a la exportación de chips de inteligencia artificial hacia China. Durante la sesión, legisladores de ambos partidos cuestionaron cómo tecnología avanzada de Nvidia logró llegar a territorio chino a pesar de los controles vigentes.",
+    "## Una brecha temporal bajo escrutinio",
+    "El centro del debate fue un desfase de 17 meses en la inclusión de la empresa Megaspeed en la lista negra comercial. Según reportes, Nvidia dejó de vender a este cliente en junio de 2025, pero el Departamento de Comercio no formalizó su restricción hasta noviembre de 2026. Senadores como Tim Scott calificaron las explicaciones de Lutnick como insuficientes, señalando que el secretario se dedicó a delegar responsabilidades en otros funcionarios.",
+    "La investigación también abordó posibles cargos contra figuras vinculadas al caso, mientras Lutnick admitió que chips de Nvidia fueron desviados y aseguró estar trabajando para cerrar vacíos legales. Por su parte, el Departamento de Justicia aclaró que no autorizó la divulgación de información sobre las pesquisas por contrabando de chips.",
+    "Más allá de la controversia política, analistas sugieren que las restricciones han tenido efectos complejos. Según SemiAnalysis, China contaría con 1,5 gigavatios de chips prohibidos en sus centros de datos. No obstante, estas limitaciones han incentivado a empresas como Huawei a acelerar su propia capacidad de producción, mientras los modelos de IA chinos han reducido significativamente la brecha tecnológica con Estados Unidos.",
+    "En paralelo, el presidente Donald Trump mencionó haber dialogado con Xi Jinping sobre la posibilidad de establecer restricciones uniformes a la inteligencia artificial. El mandatario indicó que Estados Unidos podría prolongar la tregua comercial si se alcanza un acuerdo adecuado, advirtiendo que, de no existir reciprocidad en las limitaciones, el país corre el riesgo de perder su posición de liderazgo en el sector en pocos meses."
+   ],
+   "fuentes": [
+    {
+     "medio": "kesq.com",
+     "enlace": "https://kesq.com/kunamundo/noticias-cnn/cnn-spanish/2026/12/18/la-agotadora-audiencia-de-lutnick-en-el-senado-paso-por-alto-una-verdad-crucial-sobre-el-mercado-de-la-ia/"
+    },
+    {
+     "medio": "cnnespanol.cnn.com",
+     "enlace": "https://cnnespanol.cnn.com/2026/12/17/eeuu/live-news/audiencia-lutnick-nvidia-chips-senado-trax"
+    },
+    {
+     "medio": "financefeeds.com",
+     "enlace": "https://financefeeds.com/es/audiencia-lutnick-brecha-megaspeed-nvidia/"
+    },
+    {
+     "medio": "es-us.noticias.yahoo.com",
+     "enlace": "https://es-us.noticias.yahoo.com/howard-lutnick-pide-audiencia-p%C3%BAblica-000417176.html"
+    }
+   ]
+  },
+  "titular_orig": "La agotadora audiencia de Lutnick en el Senado pasó por alto una verdad crucial sobre el mercado de la IA"
+ },
+ {
   "slug": "la-candidata-de-trump-para-el-puesto-mas-alto-de-ciberseguridad-en-la-564c53",
   "categoria": "Actualidad",
-  "titular": "La candidata de Trump para el puesto más alto de ciberseguridad en la Casa Blanca difundió contenido de QAnon",
+  "titular": "Kirsten Davies asume la dirección interina de ciberseguridad en la Casa Blanca",
   "medio": "CNN en Español",
   "enlace": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNYWtJME8wajBKVXphdVJiRjVMTUNIalVoQm1FSFNOLWd1MUtabWVvWUVuQ2VqTlJoR3pFRk9OQ0xOTWhneUlxU1phMmc3SDAzcVk4Z2hvSDNHdFpzYkZuQXJ4N2tzM3hpYVgwWkw2eVVFcE93ZlZCb2pRWk9hZVRfTHBDOEJXQ09WSXVKOWd4MmVwelhZY3F3S0ZFTVo?oc=5",
   "fecha": "Jueves, 17 dic 2026 · 22:46",
@@ -30,8 +154,91 @@
     "enlace": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPdG8yZVlXLTVxdy1mREc2VXZEMEQ3ZUxoQzVOWGRzMi1wS0kxdEN5R0ZrYlluM2IwWG5GcEhMSEc4aDh4VE5VNmNtd2J2MzJUaE9zYWJMN05ndkpUeFZlZHVETV9fWUxxV3QzSElCSlVVaThiZ1NEN0pQLVR5bTJXV29VcXJLa2lOT0FSM0daU1RkLXBSNVU0cXgxLUI5VDg?oc=5"
    }
   ],
+  "ia_intentos": 2,
+  "ia": {
+   "titulo": "Kirsten Davies asume la dirección interina de ciberseguridad en la Casa Blanca",
+   "descripcion": "Tras la salida de Sean Cairncross, Kirsten Davies liderará la ciberseguridad nacional en medio de una serie de fallos tecnológicos recientes.",
+   "parrafos": [
+    "La administración de Donald Trump ha anunciado cambios significativos en su cúpula de seguridad digital. Sean Cairncross, quien se desempeñaba como director nacional de ciberseguridad de la Casa Blanca desde agosto de 2025, dejará su puesto, según confirmaron fuentes gubernamentales este jueves.",
+    "## Un relevo en un contexto de inestabilidad tecnológica",
+    "Kirsten A. Davies, actual directora de información del Departamento de Defensa, ha sido designada para ocupar el cargo de manera interina. Según reportes iniciales de Axios, este nombramiento requerirá posteriormente la confirmación del Senado para que la funcionaria pueda ejercer la titularidad de forma permanente.",
+    "La transición ocurre en una semana marcada por diversas interrupciones técnicas que impactaron a servicios esenciales, incluyendo la aviación estadounidense, la plataforma Outlook de Microsoft y un presunto apagón en la red de comunicaciones de la Agencia de Seguridad Nacional (NSA).",
+    "Aunque la Casa Blanca ha descartado que estos incidentes sean producto de ciberataques coordinados o acciones de actores malintencionados, la recurrencia de las fallas ha intensificado el escrutinio sobre la resiliencia de las infraestructuras críticas del país.",
+    "Davies expresó su agradecimiento al presidente Trump y subrayó la necesidad de modernizar los sistemas nacionales. En una publicación en la red social X, la funcionaria destacó que Estados Unidos se encuentra ante el desafío de integrar tecnologías analógicas, digitales y cuánticas, señalando que la modernización es clave para fortalecer el liderazgo estadounidense en el sector.",
+    "Por su parte, el saliente Cairncross tuvo un papel central en la definición de políticas de inteligencia artificial, participando en deliberaciones clave tras la orden del secretario de Comercio, Howard Lutnick, de desactivar sistemas avanzados de la empresa Anthropic por motivos de seguridad nacional. Hasta el momento, la Casa Blanca no ha ofrecido detalles adicionales sobre la reestructuración interna."
+   ],
+   "fuentes": [
+    {
+     "medio": "es-us.finanzas.yahoo.com",
+     "enlace": "https://es-us.finanzas.yahoo.com/noticias/trump-mueve-ficha-fallas-tecnolo-150326414.html"
+    },
+    {
+     "medio": "univision.com",
+     "enlace": "https://www.univision.com/noticias/politica/sean-cairncross-deja-su-cargo-como-director-nacional-de-ciberseguridad-de-la-casa-blanca-en-medio-de-una-semana-llena-de-fallos"
+    },
+    {
+     "medio": "telemundodallas.com",
+     "enlace": "https://www.telemundodallas.com/noticias/la-casa-blanca/director-nacional-ciberseguridad-sean-cairncross-gobierno-trump-dejara-cargo/2615571/"
+    }
+   ]
+  },
+  "titular_orig": "La candidata de Trump para el puesto más alto de ciberseguridad en la Casa Blanca difundió contenido de QAnon"
+ },
+ {
+  "slug": "marca-de-khloe-kardashian-pierde-demanda-por-despido-de-una-empleada-c-ba2b3b",
+  "categoria": "Finanzas",
+  "titular": "Good American, marca de Khloé Kardashian, pierde juicio por despido injustificado",
+  "medio": "Listín Diario",
+  "enlace": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPNTVmMmo5cG9ZenFCbVZLN3ZLTDJNM01VckhXRGlRMElFSW92LXdyNTVETUFOVnhDcVZhdWFFTy1VSUJUalQxbmJvbnlMdkdxbzZZTnlqSUR0QkZYdVdIcGR3RTJ4MGVqYTN0Y25oczlkVUh4MDdYYTl2VlJiRE85dmV6WC1WN2hjUjRvTnNJNDB4djI4UjBVVkJSMzN2cTNvMG0ycUEwV0dtTXVtdmo5TmJtV2FTcGo3LTdXWW5sNExHZU1PYmYwUEo3b2F5Z9IB0wFBVV95cUxNeDlYT0FUY3lUSk5uc1lCRjQzRG10UER2WU1DQXowcDZuR3BQb25PUDBVRW1TRkNBejhVTTlMRnlxMHpzb2x4TE5ROVJ5SmxCcjJkWC05ZWJmdThCcm9QY1hyVUhpNFlyZjJMZ0llMnE5cmxwNGlVN2hjWTIyVEJPbzBxNXJHUVBCdmoteG9seFZoU1BRV1psSGl4WnlQR0h0Tk9mMzd1NHlOdjk1QjFpb09pUDItQlg3OUVnY3hUNzR0eTJYSF9SWUVabGZBeHdFVUdF?oc=5",
+  "fecha": "Jueves, 17 dic 2026 · 20:05",
+  "fecha_iso": "2026-12-18T00:05:37Z",
+  "imagen": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80",
+  "otras": [
+   {
+    "medio": "EL PAÍS",
+    "titulo": "La marca Good American, de Khloé Kardashian, condenada a pagar 8,4 millones por despedir a una empleada tras su diagnóstico de cáncer",
+    "enlace": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNMW5WMkpFaHVuSHFZY0wtbHBlOTVoVC1jNWJhajBPNmVGNVRrdDRETlpZbURkVEtuUTFRWk52dnJoSElGSnBxX1hzUzIzcmhBek1XWnlTTHUxUFl0dGNvajJuUHpNOGJ5aHI4TVVhVm9oblVLTkp3VU0xNmFPRFgtVWlYSERXQVpReUxqN0hIUTdTZTZIN0JIZW9vRGFENWlFUHFXVm5EWXk4Z2RfR05YYlB2UnlSNmdCdmFPYTJIV2k2QzJvTWhTbUk5U04yQnZWcm41RENJUk9IdERMUmZzVUlsUFV5Q0xteTlzSFpRc28xOXNZa1k0bUJJdkR2LXgw0gGUAkFVX3lxTE9ZOTBVZXVJcVR0TVZsa29uUWthN0FBdm44cDlMcFhObno1bEU5aXA4cUNDcnZiWUZhbFBrbWVkT3RjVS1EeWczdmlPbWlEbU92RG1ob0NOcEE1dDZNM0hDM2lfRzFzUXpRVURRcDZ0MjZvTGNTdjJvVkxaeF9maG5fZWsxc3NJT2RvcUpYUTVpY1YzdHR2Y3VEMHUzMmtWTVFSXzlFQjdzcmRoRUJjVHNxRkRxeUpON1lqSHJlVkZ6RWpYNzVybjJxUjZBdDg5YWVDa0syMUZlYV84M0dnSmYyYndTODdWODItRFdFdDVRRHN3eFA0QS1KWURrQkpCLUprVWVJMUtUX1BnZk9iVWUtZnhUQQ?oc=5"
+   },
+   {
+    "medio": "RC Noticias",
+    "titulo": "Marca de Khloé Kardashian deberá pagar US$9 millones a exempleada despedida tras diagnóstico de cáncer",
+    "enlace": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPbG5waDNGZjJqbXJGSkhKbE1rYWJzcXRRRmRVcm1oaFNPdVA3WTZVMXFON0p4UURGRVBGbHZxSGtTVzdPUlNVQnB6bXVPNmhrTHNFYk1SeEQwdmllWEdNank2SVZNUHRVY1haRVBUb0NhdFhaUVhZR25GY2RYc0tSeWlPemFZTnFXeHN5aUV1TXlIN1BHeWE2TnNDTlNObGx4VGhGT2F5S2pKZ19WNGJrcC1GamtjQW1HTWl5VWtoTGxCT3hZdE84?oc=5"
+   },
+   {
+    "medio": "El Mundo",
+    "titulo": "Condenan a Good American, la marca de vaqueros de Khloé Kardashian, a pagar nueve millones a una empleada por su despido",
+    "enlace": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQV2I0UllFallvR3d5d2E5bVd0ejRxWTd4ZGhlOUVjTjRwUjNPWWtFdlNwS2NPdURCelhFWDRqWUZXV3VjdlhjSkJDeGptVC1nMFNQeXRLWmd5MTNYVFVvTE8wLTczcnRxeUtDTl9tRW51Zk1LdlZCaXIxcmhDWEpiRHBrUm1Wd9IBhgFBVV95cUxPakVVOVRoNEk1Q21BVFB4Q1hVdWNZcGFmOXhfcEM2ak9Rc2QtQy1LcXZ6eUFKNE1IR0pkSkhfM0dEQlI2VmtoVFhqSWg2eWxraWM1emtmNzVsc3NCbUF3VVpWdWsydkp2YTNXdVh3M0xCbjNvVnEzZTJqeGtoaktVaV9hWWdIdw?oc=5"
+   },
+   {
+    "medio": "Chic Magazine",
+    "titulo": "Khloé Kardashian deberá pagar millonaria indemnización a ex empleada",
+    "enlace": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYUU1VjkyYWloWmNudVFldTVPdUJlek9rVHRtX1VQVGtZNk5UbF92djZlNEhUR3Vyd3Nzb1NRZUZaSHJ3SkIxTS1GaWdwQzBhbF9oSXRTVFFDTnc4aHZwX0lxa2k5LVJsM2Mtelg3d0Y4Qm5jNWh1MVNwa2FleGtUWDBqLWpXTm5ZMENadnY1N2FBVWVFZ0ZtT0JvRmNRb3U5Wi01UzNxUXZxalpJb01mSjBB?oc=5"
+   }
+  ],
   "ia_intentos": 1,
-  "ia": null
+  "ia": {
+   "titulo": "Good American, marca de Khloé Kardashian, pierde juicio por despido injustificado",
+   "descripcion": "La empresa de moda deberá indemnizar con 9 millones de dólares a una exempleada que fue despedida tras solicitar ajustes laborales por cáncer.",
+   "parrafos": [
+    "La firma de moda Good American, cofundada por Khloé Kardashian y Emma Grede, enfrenta una condena judicial tras perder una demanda interpuesta por Brooke Sassa, una exempleada que alegó haber sido despedida de forma injustificada. Según reportes de Listín Diario y Primicia, un jurado determinó que la compañía debe pagar una indemnización total de nueve millones de dólares, dividida en cinco millones por daños compensatorios y cuatro millones por daños punitivos.",
+    "## El origen del conflicto legal",
+    "Brooke Sassa, quien se desempeñó en la empresa desde 2019, fue diagnosticada en 2023 con linfoma no Hodgkin. De acuerdo con la demanda, la trabajadora contaba con un historial laboral positivo, incluyendo ascensos y aumentos salariales. La controversia surgió cuando Sassa, debido a su estado de salud y a la necesidad de recibir tratamiento médico, solicitó formalmente trabajar de manera remota, respaldando su petición con documentación médica que detallaba su condición de inmunodeprimida.",
+    "La exempleada sostuvo que, tras presentar su solicitud, sus superiores mostraron inconformidad y le indicaron que su petición afectaba a la organización. Poco tiempo después, en octubre de 2023, la empresa notificó su despido bajo el argumento de una reducción de personal que supuestamente afectaba a varios departamentos. No obstante, Sassa argumentó ante el tribunal que ella fue la única persona de su área en ser desvinculada y señaló que la compañía comenzó a buscar reemplazo para sus funciones semanas después.",
+    "Por su parte, la defensa de Good American y Emma Grede rechazó las acusaciones de discriminación durante el proceso. La empresa sostuvo que la salida de la empleada obedeció estrictamente a motivos corporativos y no a su estado de salud. Además, argumentaron que la firma ya había proporcionado adaptaciones previas y que desconocían la necesidad de medidas adicionales. Según Primicia, los representantes legales de la marca han manifestado su intención de impugnar la decisión judicial tras conocerse el veredicto del jurado.",
+    "El caso ha puesto bajo la lupa las políticas internas de la marca de moda, centrando el debate en la gestión de los ajustes laborales por motivos de salud y la validez de los recortes de personal como justificación para desvincular a trabajadores con condiciones médicas graves. Mientras la batalla legal continúa, la resolución actual marca un precedente significativo en cuanto a las indemnizaciones por daños punitivos y compensatorios en casos de terminación laboral por supuesta discriminación."
+   ],
+   "fuentes": [
+    {
+     "medio": "listindiario.com",
+     "enlace": "https://listindiario.com/entretenimiento/farandula/20261217/marca-khloe-kardashian-pierde-demanda-despido-empleada-cancer_934195.html"
+    },
+    {
+     "medio": "primicia.com.ve",
+     "enlace": "https://primicia.com.ve/placeres/khloe-kardashian-pierde-batalla-legal-empresa-pagara-exempleada/"
+    }
+   ]
+  },
+  "titular_orig": "Marca de Khloé Kardashian pierde demanda por despido de una empleada con cáncer"
  },
  {
   "slug": "resumen-de-noticias-de-la-audiencia-de-howard-lutnick-en-el-senado-f10895",
@@ -92,6 +299,70 @@
    ]
   },
   "titular_orig": "Resumen de noticias de la audiencia de Howard Lutnick en el Senado"
+ },
+ {
+  "slug": "peso-gana-tras-la-decision-sobre-la-tasa-de-interes-del-banxico-asi-ci-dccc6d",
+  "categoria": "Finanzas",
+  "titular": "Peso gana tras la decisión sobre la tasa de interés del Banxico: Así cierra ante el dólar",
+  "medio": "El Financiero",
+  "enlace": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZ0RqV2QyTExiaWtqRERkRDROTUp0dmpWY1pOSzZ3eGFkTjhvOGhfTmdPOG1UeUtMMkNSQU5RYUhRVW1vRzFDc0s4TDEyUU1TTTdWRlpOTVo5VzZmWHlnWW50S016WUtydTJrV1NIY3VwNlkwaVhlajExNHRnWTlfX3ZrQk9NSE9sUFRjazZCdEIyY21tS1h5emVGdnIwVms?oc=5",
+  "fecha": "Jueves, 17 dic 2026 · 17:26",
+  "fecha_iso": "2026-12-17T21:26:05Z",
+  "imagen": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80",
+  "otras": [
+   {
+    "medio": "MARCA",
+    "titulo": "Precio del dólar HOY viernes 18 de diciembre 2026: Peso gana terreno tras decisión de Banxico",
+    "enlace": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOZ3loTnp3S2xzNkVyLXJtUWVJSWpXbmxwc2VIZF9MN1lkLVY3ZVY0WjZqWVlPMlFUM3FKckpGaUtuUFFPYXJqeFhsOVFxVkNOdUVZSVpyb2JTVFQ1cEtVek9MLWhXZGFWR2ROSlAxUklOcURWanVablVqZVdsYy1VUmpwc3hXT2VTbnlvWS0xVEVOOUF6NmdsUXFmeFRkYVN3eUJVMElQaDlrcVdDbkdHamVMWUxUYTVMUW5aQnBfZ2x6R195cEtkX3JIMHpyMDFPeEHSAdIBQVVfeXFMTWdUU2ZHZm9ULTlTZUczQWhPWHJwQ2dyTUhQZjVVcEJyd2owUXJZZUctdTlzT1ZybVI4X1pxX1JJc21IT0FseXUwV2t0NS1ZZEFfUlMyM3RRVF9rWlplMGhicWdkWXJaRGg5UDdFZER6RWN6eU5yQm56amd3SGh0YVhHWDU3WjVkN0tjVXJxY1JvbGxSdlVBbkN0a1RYNU1xdC1OWF9ZcmlKMmYxR3VSN05BT2dYWGlaTnAybDdSMXNjY1I4Q2l5YmdmdV82S0xvOGZB?oc=5"
+   },
+   {
+    "medio": "El Informador",
+    "titulo": "¿El peso gana? Así impacta la sorpresiva decisión de Banxico al dólar",
+    "enlace": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPVk1ySWlRUHVkdTNJMi1reGlZWGpZWEhnMzNLdkNTbXdzejhLVGgxQWtwRGJuZVhSVVFUanB1RDVzNkdrX2RTTjNHSTQ5ZG0zVzJQUHc4SURLYWt0bHRYa2t0R2oxbVJpX0tRcmZjWTZWZVVwZlRIS3dBbEx5MHAzc3dGaXYtdkR3cnU5VVlDbHBFZDhMTzlPWVpkMWNTN3RldGxVOHAyWUhDU2J3OUFvTmxjaXI0Y052YTN0X0NvOUhjTG5YSmZxbHVIRGdMV0RGQ3FCYXJwRDkyZzU4RXNwbjgta9IB6AFBVV95cUxQTlVJLVJjcVQ3NEhLR3V1cVZmdHF2WkI5N2pLRGR2Y2dDajBMU2M4T0hDcHFhVktDUlJVbmdubm5TTmF5TU1EbEZUeEl6YWpMZkVrNjYtUmlqYzF0MWJqQm9YUlN2STREVmZTUjVCM1M4c2J0M1J6OWt3WnNpZkJuUHU3bEJGQkdqdEEtcmhORVczUzJ1SkVmUnJyVnE4SktnNTlrcEhZeF9nNTdPTGRiS2E5YzF1aVZlVmU2MkxXWUVxZ2UzNzhSdjBMTmdiRjlFOWdMek9TVXh4WDMyVWI1SlZfcG5fYnBm?oc=5"
+   },
+   {
+    "medio": "El Mexicano",
+    "titulo": "Peso mexicano gana terreno previo a decisión de Banxico",
+    "enlace": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNVHdPOUNtQmdhTUkteVdRUzg1TzRYMUN4QUw3S0NlOEpIeEdZV2N5ZHFyNDB1ZGJPbElWLVBCcDI5dl9aazlSdFlLRUdjZF9ubmc3UEVXV0p6X1Q3T1F2ZVJWN1Q4WWJMX0w2UFdUWmpkQ2V2OVdmVmphNFZyYnJIeWRyc1pla0Q2R253YXVkN0RhaWdqTlZwQTFxWlhLRXYwajRNbGc2bVJoZw?oc=5"
+   },
+   {
+    "medio": "EL CEO",
+    "titulo": "Peso mexicano gana frente al dólar, aunque la decisión monetaria de Banxico limita su avance",
+    "enlace": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQckgtNGRwR1Z2aWFGV0Y0dE1ZSXFPMHhOZVFPZHNTREhGTXAxdlN0U0V5RVZZMC1FM3RaeEdVSVJOOFVDcWRjV0hfNW9hMFF3MlhEUl9EenRZUXM4dFdPeS1fNF9sRlk0WFZScjhlQlNmU0pvM1dzdm9qME1xM09ORGZIMUZBbDZO?oc=5"
+   }
+  ]
+ },
+ {
+  "slug": "conectan-la-red-electrica-al-mayor-proyecto-solar-y-de-baterias-de-la-202c72",
+  "categoria": "Finanzas",
+  "titular": "Conectan la red eléctrica al mayor proyecto solar y de baterías de la isla",
+  "medio": "Primera Hora",
+  "enlace": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxORG9ETkxMUVVSaTVlVWpNNzhTbkJMREkwU2JqVTNsNjBkU2UydkpSNG9tZ1h6bk11V2tIYzctQlZBb3E5dWhJUTBZUXZsNVNXQXVvbzg5bUQyM0MxVjZBSlV2VUEzMF9XNmRwa0lQT21xVGZmLTE1RHA4OElEeTFhNEQ2bFptYW1ySUhDQ3E2Y0stWjZsOWlYbTcwZERrYVlQN3hPSW91ODJDNnJ1MWVXWUU3QTJtMmQ1dmpXLWdDTG9Rc0FDcTBXSVU5Q0R4bTIwWlE?oc=5",
+  "fecha": "Jueves, 17 dic 2026 · 15:07",
+  "fecha_iso": "2026-12-17T19:07:02Z",
+  "imagen": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80",
+  "otras": [
+   {
+    "medio": "WPLG Local 10",
+    "titulo": "Red eléctrica de Puerto Rico se conecta al mayor proyecto de energía solar de la isla",
+    "enlace": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSmp6T21oQl9vY2VnVTZHNDA4czJPUzIxcmY4N3VOQ0JmRFZfLUlpaWFyLUl0WE5ZcEhtRVd2SjBUaGNYdlFHd2VpbXlWRTV0d0JKVFRpVloxc3I2ZEJKUGZkMnpiWE5HdVhsdllFMmJ6M0pvTTRtc0k1ekxzU194Z3FIOFM1b0h1SUItRll6WUVpd3lFSnFuM1JjUV8yNEdEM2VLaW9oaThoeTFFZGd5Q2tRa2Y5ODVkX3kzd0pEMEtKb003X1hrNQ?oc=5"
+   },
+   {
+    "medio": "Infobae",
+    "titulo": "El mayor operador eléctrico de Estados Unidos propuso reducir a un año la espera para conectar centros de datos",
+    "enlace": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQa1JuN0liRnlBTEI4c0tKZ0RmVUdvRXRyUzFuUkl3MFpzRmlYV2dwbTAwUU5hNUtHalZHS3VoZEM1cENiTlVnYjQ3Q1FRVm8tWjlfOFppYjVGbVhyYWw3cEN0NTBhcVZKNDU0VmlsWldVVWFkTnBFZHd1azYwR1E4akxjYU1JZm9jeFRQcFNzc1AzNGl6VTVTb2dPcjRDcnBTQlZDSGZxQ1lmeUEyTk5yREJRcnJRYTVOcHlfNUJpUGFabmxkUHNvaVU0dHpodDFtN1ZkUnRqMm80SUJJc3dseVdvZG91QU430gGDAkFVX3lxTE0xOVJ3MXpwY29NdEhPYjZKLTJzZk83eXZaQ18zTVBRTmxLc2dZRjcwYWxud1pWWXhsMzg1ek45RUxtdWJuVmk2YUVtbWtseFZoLXZFVWFlMHZ4b2tHZGZFWFVodThEYVphOEFwX2pkWUpPQ0NJclU2aXJlTnNpUVRmT0QxQVpPWVE5WHZRc0l1eGJiazdnckVneVAyZDl5c1FYVW1PRnRTRnBKZ29leHY3Y283MmlraC1hVjNGaG9DcUVaeVJ4RThVcmoxNm9mQmxFUmM1d3d3WG9zb3A2NnRVcVZqZVlFaTluaGJpUExQNVpHOUQyaHJyZjViZ2dzWFh1aHc?oc=5"
+   },
+   {
+    "medio": "Revista Raya",
+    "titulo": "Tenjo: autorizan la conexión eléctrica del mayor centro de datos del país en medio del fenómeno de E",
+    "enlace": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNX3FVTDNfdTZPRHZtR2duSVlHOTJPem5adDBUSW16OEJnUC1nY0lZRDFLX0h4NEw2WXJoTzA3QXdNQWNHbFVSSUZVU1FLbXFmTE9TOGV3d3RhMlhjamZBNXpPTDhmMlgxNUt6VXJiQW1mS3hWV3RvOVJaZTB1WW43UlpDazYxS0xZVnU2TVhtR25xcEtXZnNCRUtCcVNxZFJFSG9rS1VYbXZCNDZnWkx0c3UzcDYzdFJYNXo2OTNvUVU1RlF3WTFEUnRvN1dkUzQ?oc=5"
+   },
+   {
+    "medio": "Yahoo",
+    "titulo": "El cable submarino que busca conectar Europa e Israel",
+    "enlace": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcVB4NzJmejJ3b3YtNXphbXJkb2ZLaUFycktSczZWX29kcWlKVGl6LVZMa1VKR0xNQ3dQTzRkcF9tRlctdDFkay16eDVCRGgtRkNZa05MeUw1d1Fha240SVloZlBNR21LVEZ2bnV6VVZxMlUwSkdGdk1qY0Q5VlU1eXpCdmFvUHRPTWJlZjJ3?oc=5"
+   }
+  ]
  },
  {
   "slug": "duerman-en-navidad-el-consejo-del-cofundador-de-anthropic-detras-de-su-a53fe8",
