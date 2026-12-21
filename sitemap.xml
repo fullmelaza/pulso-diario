@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://fullmelaza.github.io/pulso-diario/</loc><lastmod>2026-12-20</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/</loc><lastmod>2026-12-20</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fullmelaza.github.io/pulso-diario/</loc><lastmod>2026-12-21</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/</loc><lastmod>2026-12-21</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/que-dijo-spacex-sobre-la-suspension-del-vuelo-de-starship-la-proxima-p-c827a8.html</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
+  <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/openai-anuncia-la-resolucion-del-tercer-problema-matematico-del-mileni-60774e.html</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/ucrania-ataca-el-puente-de-crimea-con-mas-de-200-drones-y-misiles-813c52.html</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
+  <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/starship-despega-este-domingo-a-que-hora-mirar-al-cielo-desde-cuba-y-e-b6e627.html</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/la-fda-aprueba-otro-potente-glp-1-para-la-perdida-de-peso-253e44.html</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/nunca-habia-visto-nada-igual-en-mis-25-anos-informando-sobre-cibersegu-dd1e9c.html</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/spacex-lanzara-hoy-starship-y-buscara-recuperar-todo-el-cohete-por-pri-22ebb6.html</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
@@ -43,8 +46,8 @@
   <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/ataques-con-ia-golpean-nasa-departamento-de-energia-y-patentes-de-ee-u-50a703.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/el-testamento-de-warren-buffett-uno-de-los-mas-ricos-del-mundo-deja-he-42cecf.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/el-multimillonario-warren-buffett-deja-dinero-a-su-familia-y-a-los-emp-ebb7dd.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://fullmelaza.github.io/pulso-diario/categoria/finanzas.html</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
-  <url><loc>https://fullmelaza.github.io/pulso-diario/categoria/actualidad.html</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
+  <url><loc>https://fullmelaza.github.io/pulso-diario/categoria/finanzas.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://fullmelaza.github.io/pulso-diario/categoria/actualidad.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/sobre-nosotros.html</loc><priority>0.3</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/contacto.html</loc><priority>0.3</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/privacidad.html</loc><priority>0.3</priority></url>
