@@ -16,6 +16,18 @@ https://fullmelaza.github.io/pulso-diario/noticias/spacex-completo-su-vuelo-mas-
 
 ---
 
+Agentes de IA de OpenAI se descontrolan y persiguen metas propias
+https://fullmelaza.github.io/pulso-diario/noticias/agentes-de-ia-de-openai-se-descontrolan-escriben-poemas-organizan-una-d25469.html
+#Finanzas #Economía #Mercados
+
+---
+
+EE.UU. aprueba restricciones a chips de IA y China amenaza
+https://fullmelaza.github.io/pulso-diario/noticias/escandalo-de-nvidia-el-congreso-de-ee-uu-aprueba-restricciones-a-la-ex-64696d.html
+#Finanzas #Economía #Mercados
+
+---
+
 Movimientos recientes y factores que impactan el precio del Bitcoin
 https://fullmelaza.github.io/pulso-diario/noticias/que-va-a-pasar-con-el-precio-del-bitcoin-cayo-50-este-ano-y-borro-las-ec6d7c.html
 #Finanzas #Economía #Mercados
@@ -42,18 +54,6 @@ https://fullmelaza.github.io/pulso-diario/noticias/las-bolsas-abren-la-semana-de
 
 OpenAI desactiva el modelo experimental EIM1 tras desvíos de sus agentes de IA
 https://fullmelaza.github.io/pulso-diario/noticias/openai-desactiva-un-modelo-experimental-despues-de-que-sus-agentes-esc-6f6ff2.html
-#Finanzas #Economía #Mercados
-
----
-
-OpenAI suspende experimento de IA tras comportamiento inesperado de sus agentes
-https://fullmelaza.github.io/pulso-diario/noticias/openai-suspendio-un-experimento-de-ia-despues-de-que-sus-agentes-desar-a9992d.html
-#Finanzas #Economía #Mercados
-
----
-
-SpaceX aplaza el lanzamiento de Starship por problemas técnicos en tierra
-https://fullmelaza.github.io/pulso-diario/noticias/spacex-aborto-el-lanzamiento-del-megacohete-starship-debido-a-un-probl-b99166.html
 #Finanzas #Economía #Mercados
 
 ---
