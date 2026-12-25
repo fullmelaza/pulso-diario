@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://fullmelaza.github.io/pulso-diario/</loc><lastmod>2026-12-24</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/</loc><lastmod>2026-12-24</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fullmelaza.github.io/pulso-diario/</loc><lastmod>2026-12-25</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/</loc><lastmod>2026-12-25</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/wall-street-completo-su-segunda-semana-con-ganancias-por-el-impulso-de-b22d62.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/un-tribunal-de-paises-bajos-ordena-a-meta-que-deje-de-vender-sus-gafas-88e3cd.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/un-gran-numero-de-propietarios-de-viviendas-sufrira-un-aumento-en-sus-d2ee67.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/el-pentagono-invirtio-miles-de-millones-de-dolares-en-participaciones-9605af.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/donald-trump-evalua-vetar-la-ley-que-restringe-las-ventas-tecnologicas-b0ecec.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/spacex-dice-que-bloqueo-el-acceso-a-starlink-para-los-drones-ucraniano-e6bc83.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/se-retiran-inversionistas-de-los-eau-de-firma-de-criptomonedas-ligada-ccb249.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/trump-sostiene-que-el-proyecto-aprobado-por-el-congreso-para-combatir-77b401.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/sam-altman-ceo-de-openai-sobre-los-limites-de-la-inteligencia-artifici-204627.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/los-agentes-de-ia-internos-de-anthropic-son-capaces-de-actuar-por-su-c-acf681.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/por-que-el-superavit-comercial-de-mexico-frente-a-ee-uu-es-cada-vez-ma-991b3c.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
@@ -67,8 +71,8 @@
   <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/ataques-con-ia-golpean-nasa-departamento-de-energia-y-patentes-de-ee-u-50a703.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/el-testamento-de-warren-buffett-uno-de-los-mas-ricos-del-mundo-deja-he-42cecf.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/noticias/el-multimillonario-warren-buffett-deja-dinero-a-su-familia-y-a-los-emp-ebb7dd.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://fullmelaza.github.io/pulso-diario/categoria/finanzas.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-  <url><loc>https://fullmelaza.github.io/pulso-diario/categoria/actualidad.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://fullmelaza.github.io/pulso-diario/categoria/finanzas.html</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://fullmelaza.github.io/pulso-diario/categoria/actualidad.html</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/sobre-nosotros.html</loc><priority>0.3</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/contacto.html</loc><priority>0.3</priority></url>
   <url><loc>https://fullmelaza.github.io/pulso-diario/privacidad.html</loc><priority>0.3</priority></url>
