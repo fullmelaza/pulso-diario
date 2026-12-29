@@ -30,7 +30,7 @@
     "enlace": "https://news.google.com/rss/articles/CBMixAFBVV95cUxObDRsR21tLTdSdWxZdm9XVE15VFlBNkk3UjU2VlBtOXNuUFRhS3otWHA2ZlRYakNXV0laTzMtams2bG5qSGJQYV95MTk3dFgwZWNUTkg0Vk9oSnQ2NFFEWks5clpuWm1sTVVDcmhJd3Z5bEF3M1RYRmsxWW4zYlRwS0NfU3VNbXg5Mnk4MVd6QXdUeFpIb2l3OWtVV3BsZVVNV2wzclZEN0FvQ19mSkhHcFNaSVk0Um1zZV9PTGdKX0RoTjBz0gHYAUFVX3lxTFBnT0xVQWRVVVV4emtlYnFFS2xfbWFEbkxlODFQejFzNm4zLV85NDRKVFhkQ2dSZUJicXpkMXpqaTY4WHZCalJJc3F2V1NzU1VZREkwUldfTG9SMkRXT0dLYmpOQnNVVTBTdXZaS0RUMGprdGpsNENDY2pJeFJpMVV5UjF4a3lXZFFudDN0SEFjdzZabURfZ190VjZXNE04dnFvRDh0ZnloYThaT2Y5QmQtUEhtSHFVOC1FdXhlNTdjODBvakRWR1BvWUIyVUl2djZISGZfQmtKbA?oc=5"
    }
   ],
-  "ia_intentos": 1,
+  "ia_intentos": 2,
   "ia": null
  },
  {
@@ -227,7 +227,7 @@
  {
   "slug": "singapur-presenta-cargos-penales-contra-megaspeed-por-conspirar-para-t-44aec0",
   "categoria": "Finanzas",
-  "titular": "Singapur presenta cargos penales contra Megaspeed por conspirar para transferir ilegalmente chips de Nvidia",
+  "titular": "Singapur presenta cargos contra Megaspeed por contrabando de chips",
   "medio": "CNN en Español",
   "enlace": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNT3pTbmJydmkyUjRxbkVUSHRBSldVeUVnVU9HTEk1RGRmaTVIQ3dUREM1MlZVM3ZFWUtReGNIZWdNeDdDVmVVTG9fM3E5QVp6SGl2dTR6MW5LNkxBWTZVSGd6dC1kR2Y4emVvM0dUTmJDNmFmRXdVbk9YNlZrSTFhLWREdUVQQjlUNzhWaHFzbl8tRlpZbzh2RXozamcxT2M?oc=5",
   "fecha": "Lunes, 28 dic 2026 · 02:31",
@@ -254,12 +254,44 @@
     "titulo": "Singapur presenta cargos contra Megaspeed por contrabando de chips Nvidia",
     "enlace": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNbjJhRDdhaXpkRmZFbjIzcW1SblJHdk13Z2JiLXhLd3BKb1RUNlhUTG1Tb1JkVjhMNGlUUWh6MEFDOWRtMVNoc3ZhME1UMG91SFhNZ01CMEF6eXM4T3dQdXlueWlYcFdDUzhlRUZpZkRrejZ1eEJBeklyRkc0Z3l3aA?oc=5"
    }
-  ]
+  ],
+  "ia_intentos": 1,
+  "ia": {
+   "titulo": "Singapur presenta cargos contra Megaspeed por contrabando de chips",
+   "descripcion": "La fiscalía de Singapur acusa penalmente a Megaspeed por transferir ilegalmente servidores con chips de inteligencia artificial de Nvidia hacia China.",
+   "parrafos": [
+    "Singapur se convirtió en el primer país en presentar cargos penales contra la empresa Megaspeed International Pte, en el marco de sus acciones para combatir el contrabando de semiconductores de inteligencia artificial fabricados por Nvidia Corp., según informaron medios locales y agencias internacionales.",
+    "De acuerdo con la policía de la ciudad-Estado, los fiscales formularon dos cargos contra la compañía de computación en la nube bajo la legislación sobre confiscación de beneficios y el Código Penal. Se acusa a la firma de conspirar con Aperia International Pte para transferir de forma irregular un total de 576 servidores dotados de chips de Nvidia.",
+    "El valor conjunto de los equipos supera los 161 millones de dólares. Según los detalles difundidos, el primer cargo abarca 512 servidores Dell con chips H800 valorados en unos 142,8 millones de dólares, mientras que el segundo incluye 64 servidores Asus H800 por un monto cercano a los 19 millones de dólares.",
+    "Las investigaciones policiales señalan que los servidores estaban destinados a una tercera empresa llamada Superphi Pte, la cual ya había sido acusada previamente por la adquisición ilegal de estos equipos. Previamente este año, las autoridades también presentaron cargos por fraude contra Aperia y otras entidades vinculadas.",
+    "Este caso ha situado a Megaspeed en el centro de atención internacional debido a las indagaciones de Washington sobre el desvío a gran escala de tecnología restringida hacia China. Además, la situación ha generado repercusiones políticas tras revelarse que Alice Huang, exdirectora ejecutiva de Megaspeed hasta 2025, mantuvo una relación sentimental con el máximo ejecutivo de Nvidia, Jensen Huang.",
+    "Mientras que agencias de inteligencia de Estados Unidos vinculan a Alice Huang con actividades de espionaje a favor de Pekín —acusaciones que China ha desestimado—, Megaspeed ha negado cualquier tipo de irregularidad en sus operaciones y las investigaciones continúan abiertas en múltiples jurisdicciones."
+   ],
+   "fuentes": [
+    {
+     "medio": "es-us.finanzas.yahoo.com",
+     "enlace": "https://es-us.finanzas.yahoo.com/noticias/singapur-presenta-cargos-megaspeed-tr%C3%A1fico-110550841.html"
+    },
+    {
+     "medio": "telemundo.com",
+     "enlace": "https://www.telemundo.com/noticias/noticias-telemundo/internacional/singapur-acusa-formalmente-a-megaspeed-de-conspirar-para-transferir-il-rcna616703"
+    },
+    {
+     "medio": "eldia.es",
+     "enlace": "https://www.eldia.es/internacional/2026/12/24/singapur-adelanta-eeuu-cargos-criminales-megaspeed-contrabando-chips-nvidia-ia-china-137813337.html"
+    },
+    {
+     "medio": "financefeeds.com",
+     "enlace": "https://financefeeds.com/es/acciones-de-nvidia-caen-tras-cargos-singapur-megaspeed/"
+    }
+   ]
+  },
+  "titular_orig": "Singapur presenta cargos penales contra Megaspeed por conspirar para transferir ilegalmente chips de Nvidia"
  },
  {
   "slug": "trump-acusa-a-cuba-de-fabricar-misiles-y-drones-y-afirma-que-eeuu-tien-dc86e7",
   "categoria": "Actualidad",
-  "titular": "Trump acusa a Cuba de fabricar misiles y drones y afirma que EEUU tiene la oportunidad de liberarla",
+  "titular": "Trump acusa a Cuba de fabricar misiles y drones",
   "medio": "El Nuevo Herald",
   "enlace": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPam91M0ZKNnRWSzU1TTgyS0ZUaFlhS0F0TWhSZzY5TGxNdGhHQllJY2Q3Ri1rRjRGZGhteGhqc0NRdE15cTE0ak8zUGZZMHM0Mi1uU3FTRjZtRVNUaG5ELUlIODNnTmJZNVJYLU9GWXVELUZnakZQMDhpZGk5STZ5ctIBgAFBVV95cUxPdzRiQnA5QlZOamhWRzBWSXU5ZDRTUDJTODRINHdZUDAwS1ZzSEJyNHNjaGdqWWlWVHJWUm1DOURFcE9ibXlWOFN5NENURnVRR3FQNDBDSjlQeE0zMmdzU2cyOE1oaXdkR0Y5aFNQVURWZFRONl8wV29RRzIybDU3Ug?oc=5",
   "fecha": "Domingo, 27 dic 2026 · 22:39",
@@ -286,7 +318,40 @@
     "titulo": "La UE pide \"máxima contención\" tras la intervención de EE.UU. en Cuba",
     "enlace": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQZ1dEYXUteXdNQmFVcWFzVnFCUkRXZzZ2RTlPd0t5dF9rWmRNS0NuV3E0Z1dwWHRpci1ONmprLXJXbUgzSGdtNV9YN1UxYUFsQ05oQWt0UlpJV19HTmVBMUxZd2RXOExkZTZtZjkwbVZ6dVJXeFZId0k5aC0ybk8tbnhIRFlPY1lBaF9uZUV6WE1CS2JxY3FFMGppQ3k0ajYzUnZmTXJaaDZ3Y2hkcjh4MWd6TWNtdmM?oc=5"
    }
-  ]
+  ],
+  "ia_intentos": 1,
+  "ia": {
+   "titulo": "Trump acusa a Cuba de fabricar misiles y drones",
+   "descripcion": "El presidente de Estados Unidos asegura que la isla desarrolla armamento estratégico, mientras La Habana rechaza cualquier agresión.",
+   "parrafos": [
+    "La tensión diplomática y militar entre Estados Unidos y Cuba ha alcanzado nuevos niveles luego de que el presidente estadounidense, Donald Trump, acusara al gobierno de La Habana de fabricar y desplegar misiles y drones en todo el territorio cubano.",
+    "Según el reporte de medios internacionales, Trump realizó estas afirmaciones durante una conversación telefónica con el corresponsal de Fox News, Trey Yingst. El mandatario norteamericano sostuvo que la situación no es de su agrado y afirmó que Estados Unidos cuenta con una oportunidad para liberar a Cuba.",
+    "A pesar de sus declaraciones, el jefe de la Casa Blanca evitó ofrecer detalles sobre una eventual operación militar y no presentó públicamente pruebas que respalden sus afirmaciones acerca de la ubicación y el alcance del supuesto arsenal en la nación caribeña, según los reportes.",
+    "## La respuesta del gobierno cubano y el contexto de fricción bilateral",
+    "Previo a las declaraciones de Trump, el presidente de Cuba, Miguel Díaz-Canel, utilizó sus redes sociales para rechazar lo que calificó como una escalada de hostilidades. Según publicó el mandatario insular, una agresión militar carecería de legitimidad y legalidad, y reiteró que la isla no representa ninguna amenaza.",
+    "Díaz-Canel también expresó la disposición invariable de La Habana para sostener una relación bilateral basada en el beneficio y el respeto mutuos, al tiempo que agradeció las muestras de solidaridad internacional y de sectores dentro de los propios Estados Unidos.",
+    "Las declaraciones cruzadas ocurren en un escenario de creciente fricción que incluye restricciones económicas, dificultades energéticas y recientes movimientos militares en la región, tales como el traslado de aeronaves cisterna a Florida y el avistamiento de un buque de guerra frente a las costas cubanas, de acuerdo con los reportes de prensa."
+   ],
+   "fuentes": [
+    {
+     "medio": "sipse.com",
+     "enlace": "https://sipse.com/mundo/donald-trump-acusa-a-cuba-de-fabricar-misiles-y-drones-519538.html"
+    },
+    {
+     "medio": "diariolalibertad.com",
+     "enlace": "https://diariolalibertad.com/2026/12/27/trump-acusa-a-cuba-de-fabricar-misiles-y-drones-en-todo-su-territorio-y-habla-de-una-oportunidad-para-liberarla/"
+    },
+    {
+     "medio": "heraldodemexico.com.mx",
+     "enlace": "https://heraldodemexico.com.mx/mundo/2026/12/27/donald-trump-acusa-a-cuba-de-fabricar-drones-y-misiles-es-una-oportunidad-para-liberar-la-isla-2939473.html"
+    },
+    {
+     "medio": "razon.com.mx",
+     "enlace": "https://www.razon.com.mx/mundo/2026/12/27/estados-unidos-tiene-la-oportunidad-de-liberar-a-cuba-trump-acusa-a-gobierno-de-fabricar-misiles-y-drones/"
+    }
+   ]
+  },
+  "titular_orig": "Trump acusa a Cuba de fabricar misiles y drones y afirma que EEUU tiene la oportunidad de liberarla"
  },
  {
   "slug": "la-prohibicion-del-canamo-en-ee-uu-cierra-negocios-y-deja-a-miles-sin-0c1bb0",
@@ -352,7 +417,7 @@
  {
   "slug": "como-la-gran-apuesta-del-golfo-por-trump-se-convirtio-en-una-jugada-co-beb1cf",
   "categoria": "Finanzas",
-  "titular": "Cómo la gran apuesta del Golfo por Trump se convirtió en una jugada costosa",
+  "titular": "Las consecuencias de la apuesta geopolítica del Golfo por Donald Trump",
   "medio": "CNN en Español",
   "enlace": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNeWNPNjduM2ZIZzlSSmM3LXBGU3VuY2RRNm1oTVFna1VwbTNvU0FZd0pjeTNmZDdiZkhDQmNPYVBYZ1RJcV9lYzQ0QzVFb194alAtclVIN1NfMTZMaVl4bFFpNm45aVYtNm9IQk5uV3hnSzg0ejY5cmxEZWFLaVQtb1F3UVJjaEJ4QVdR?oc=5",
   "fecha": "Domingo, 27 dic 2026 · 03:06",
@@ -380,8 +445,36 @@
     "enlace": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOT2RjV1NjOTRzMDA4NFFrRjlJUDhaQnA4OGN0djY0bll4a1VxdHY1UW41U3E1M29ZOThKbHJTSHlOWjJQaEZ1SmRDRk1TeFVkMEFlaWljNDdBa2JqcW1JdzU2c3p5SkJGZTBQTTJ6bXlrRXdEU0lzUHc1aFZvYUxEVi1ucGRGTzg3aGRTRDdWSUhnTGIyY1E4YWdGZEduOWQtcjBjZXNB0gGmAUFVX3lxTE1JT1lUemhSVTIyN3ZENUZ2QTdKNFo5TVRSRm5SUy10N0swOUIzMHhNTkl1cHg1c0FzQVZfU2lPbVppWHZPUjRfZ19hb1gybDlYelpTWF8zWXZSY3VzUlNoU2FBR0R3UlZrdkhJUk5zTTkyNXNsQlFHZ0ZrVzdsczVtNzdoMXdVLXdRV09LVkp5M1JjS3ZwajJFMFUzVHJXZzNOQXd5SkE?oc=5"
    }
   ],
-  "ia_intentos": 1,
-  "ia": null
+  "ia_intentos": 2,
+  "ia": {
+   "titulo": "Las consecuencias de la apuesta geopolítica del Golfo por Donald Trump",
+   "descripcion": "Un análisis sobre cómo el acercamiento de los países árabes del Golfo al poder de Donald Trump derivó en altos riesgos.",
+   "parrafos": [
+    "Entre las capitales mundiales, pocas igualaron el entusiasmo de los Estados árabes del Golfo ante el regreso de Donald Trump a la presidencia en 2025, según CNN.",
+    "Los líderes del Golfo vieron con buenos ojos el enfoque transaccional del mandatario estadounidense y su énfasis en los intereses comerciales y de seguridad, tras una administración demócrata anterior que percibían como menos sensible a sus necesidades estratégicas, de acuerdo con CNN.",
+    "## Despliegue de recibimiento y promesas financieras",
+    "Meses después del inicio del mandato, los países árabes agasajaron a Trump en palacios decorados con alfombras lavanda, desfiles con caballos árabes, caravanas de Tesla Cybertruck y anuncios de inversión que superaban los tres billones de dólares, detalló CNN, que añadió que Qatar incluso le regaló un avión presidencial.",
+    "Sin embargo, menos de dos años más tarde, la decisión de Trump de entrar en conflicto bélico con Irán generó una crisis regional que pone en peligro la seguridad y la prosperidad económica de estas naciones aliadas de Washington, según informó CNN.",
+    "## El impacto de las tensiones con Irán",
+    "Un funcionario regional indicó a CNN a principios de este año que los ataques iraníes representaron el peor escenario para el Golfo. La situación escaló cuando Trump desestimó las advertencias locales y ordenó la muerte del líder supremo iraní, Ali Jamenei, provocando represalias en forma de cientos de misiles y drones contra ciudades vecinas.",
+    "Además de la inestabilidad de seguridad, los Estados árabes afrontan posibles repercusiones políticas debido a su cercanía con el mandatario, ya que legisladores demócratas recién elegidos han anunciado intenciones de investigar los negocios privados del presidente con dichos aliados, según reportó CNN."
+   ],
+   "fuentes": [
+    {
+     "medio": "cnnespanol.cnn.com",
+     "enlace": "https://cnnespanol.cnn.com/2026/12/27/mundo/apuesta-golfo-trump-jugada-costosa-trax"
+    },
+    {
+     "medio": "laopinion.com",
+     "enlace": "https://laopinion.com/2026/12/14/como-trump-convirtio-a-miami-en-el-centro-de-la-politica-mundial/"
+    },
+    {
+     "medio": "es-us.noticias.yahoo.com",
+     "enlace": "https://es-us.noticias.yahoo.com/trump-convirti%C3%B3-miami-centro-pol%C3%ADtica-141331853.html"
+    }
+   ]
+  },
+  "titular_orig": "Cómo la gran apuesta del Golfo por Trump se convirtió en una jugada costosa"
  },
  {
   "slug": "la-era-del-anonimato-en-internet-ha-terminado-cef2d0",
