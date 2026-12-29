@@ -1,5 +1,140 @@
 [
  {
+  "slug": "google-confirma-el-robo-de-codigos-de-dos-modelos-de-ia-de-gemini-en-u-f76544",
+  "categoria": "Actualidad",
+  "titular": "Google confirma filtración y robo de código de dos modelos de Gemini",
+  "medio": "La Nación",
+  "enlace": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaDAwRTRQcEdFdnp5ZEFRYzIzZUtnRkx2ODc5N0hRMjJ6NnFoOXpwUFg5azRMME5KRHVZUV9Za2h5SDN4SWlDcVdYY1djRktuRE4zdDhWX1FOOXR4U3NiWTI0Wlc4MWl4RTMxQVhuVTlzUTBUbFJ6U204TkdTekhvYndLN0dTUElDU1pCZ2trYVNLd1VfLXpyUXBJQ2VyNzBURUFJN0lzdWdqQTBzb1VSSG5ENEptOGlVOXNteWFlczUwaWIxb1k5c052bkI4Zm00aEhuNktxd1hldw?oc=5",
+  "fecha": "Martes, 29 dic 2026 · 15:16",
+  "fecha_iso": "2026-12-29T19:16:00Z",
+  "imagen": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=900&q=80",
+  "otras": [
+   {
+    "medio": "El Tiempo Latino",
+    "titulo": "Google confirma que un hacker robó código de dos modelos de Gemini",
+    "enlace": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOZ2RJMlNLUjJ3c0prd0NlV0JjakZVUWs1Z19qVHAwd2FmTHJKTmRuSm1tRlNPQk5veTJvSjUtQzlkRGV1MzltcHdhYTlxRWJjem1zNmVNckpCSnFYTlV5eFdwNE1vZF9kOXlraU1ac2I5cUpYSWZnVHFGZk5YcmdkUVk4cmFqSGdNdHp4aERwbHdCcGpyOVZrTU5oT2VpcnVQSGc?oc=5"
+   },
+   {
+    "medio": "El Diario NY",
+    "titulo": "Hacker robaron código de 2 modelos Gemini de Google en Navidad: cómo proteger tus cuentas",
+    "enlace": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNTGxvQVhTRGRubzNwMXBzWWJhQmVrS2xnVWtUTWFrcFlDMmp2d0hCWVFMU1lobmNlN2NYVjNqcFpFcFB1Y0dhMi1ONXd5ZlJOa2JLUkhTc0NCb1dIdm4weVZzSXFDaGFwVnN2emNDMTRzYkVpejRXRVB4LWV1a3hwQ1BRWC16b0huQy1BN21ncHR0M3U3RlI4VDc4QU5lNkxkR0N6bHZlS3dsNmRFNC1sbmlQaW5NUUNCR1k1RTROVDE?oc=5"
+   },
+   {
+    "medio": "El Planeta",
+    "titulo": "Google confirma que un hacker robó código de dos modelos de Gemini",
+    "enlace": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQcjRYbjR5NHhncnZFM1VoLWVPdVNyd3ZsVW1Ec194LUxOSHpsUzRSdXN6OEg1Q2Roc25pQzJORmdLQVVIakhqdG9MSGlycEVlcTBqLTVOeGRqMVd4dXBhUm1hUEVHRXJYQmMyU2duRTdaQ1hOdGEwUTc5VVlVYmJuYlE1TkhDN2xrZ1MzNkdsN3pVcW94cmo0RnNBOEJGRHdxM242ck4zRkM2UDZ4Smc?oc=5"
+   },
+   {
+    "medio": "Howl.Link",
+    "titulo": "Google confirma robo de código de dos modelos de inteligencia artificial - Ahora Noticias",
+    "enlace": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5tbnd0US1XSDYycmVXb3ROMU9nNU1ua2ZCMTVFNHB2UmI1cGhRSjMzSEVnaF92a0JUMzlj?oc=5"
+   }
+  ],
+  "ia_intentos": 1,
+  "ia": {
+   "titulo": "Google confirma filtración y robo de código de dos modelos de Gemini",
+   "descripcion": "Un pirata informático accedió a sistemas en la nube de Google y robó copias de código de dos versiones de los modelos de Gemini durante Navidad.",
+   "parrafos": [
+    "## Un ataque cibernético en plenas festividades",
+    "Según informaron medios como La Nación y el Tiempo Latino, Google confirmó que un pirata informático logró colarse en un entorno de pruebas en la nube durante los días 24 y 25 de diciembre. Durante este incidente, el atacante sustrajo copias del código de dos de sus modelos de inteligencia artificial disponibles: Gemini 4 Hydrogen y Gemini 4 Carbon.",
+    "De acuerdo con las publicaciones de la empresa y los reportes presentados ante la Comisión de Bolsa y Valores de Estados Unidos (SEC), la intrusión fue posible debido a que el responsable aprovechó una vulnerabilidad relacionada con las credenciales de acceso de un empleado de la compañía.",
+    "## Estado de la investigación y sistemas afectados",
+    "Según los datos divulgados, los equipos de seguridad informática de Google lograron bloquear la entrada del intruso de forma posterior. La compañía matriz, Alphabet, señaló que el alcance de la brecha fue limitado y aseguró que no existen indicios de que se hayan visto alterados los modelos, ni de que el atacante haya tenido acceso a datos de clientes, información de usuarios o materiales de entrenamiento.",
+    "Asimismo, según lo reportado por SDP Noticias y Diario de Cuyo, la empresa aclaró que los productos y las operaciones continúan funcionando con total normalidad, descartando también que el atacante haya penetrado en otros sistemas o en modelos de próxima generación que aún no han sido lanzados al mercado.",
+    "## Preocupación en el sector tecnológico",
+    "El episodio representa la primera ocasión en que un desarrollador de gran envergadura reconoce públicamente un robo de código de inteligencia artificial de esta magnitud. De acuerdo con las fuentes, este hecho agrava la preocupación en Washington y entre expertos en ciberseguridad sobre el espionaje dirigido a los principales laboratorios de tecnología en Estados Unidos.",
+    "Adicionalmente, la noticia se dio a conocer pocos días después de que la firma francesa de inteligencia artificial Mistral reportara un incidente de seguridad similar en sus propios entornos de prueba, aunque por el momento las autoridades y las fuentes indican que no se ha podido determinar si ambos sucesos guardan relación.",
+    "Google indicó que se encuentra colaborando de manera directa con las autoridades competentes para llevar a cabo la investigación pertinente, esclarecer los hechos e identificar al responsable de la intrusión en sus sistemas en la nube."
+   ],
+   "fuentes": [
+    {
+     "medio": "lanacion.com.ar",
+     "enlace": "https://www.lanacion.com.ar/el-mundo/google-confirma-el-robo-de-codigos-de-dos-modelos-de-ia-de-gemini-en-una-filtracion-de-datos-nid29122026/"
+    },
+    {
+     "medio": "eltiempolatino.com",
+     "enlace": "https://eltiempolatino.com/2026/12/29/tecnologia/google-hacker-robo-codigo-gemini-4-hydrogen-carbon/"
+    },
+    {
+     "medio": "sdpnoticias.com",
+     "enlace": "https://www.sdpnoticias.com/tecnologia/hacker-roba-codigo-de-dos-modelos-gemini-4-tras-vulnerar-un-entorno-de-google/"
+    },
+    {
+     "medio": "diariodecuyo.com.ar",
+     "enlace": "https://www.diariodecuyo.com.ar/tecnologia/google-confirmo-el-robo-codigos-inteligencia-artificial-una-filtracion-datos-n6592379"
+    }
+   ]
+  },
+  "titular_orig": "Google confirma el robo de códigos de dos modelos de IA de Gemini en una filtración de datos"
+ },
+ {
+  "slug": "el-futuro-de-los-centros-de-datos-de-la-ia-es-diminuto-a8bbb0",
+  "categoria": "Finanzas",
+  "titular": "Incertidumbre en los centros de datos de IA por el rechazo social",
+  "medio": "CNN en Español",
+  "enlace": "https://news.google.com/rss/articles/CBMid0FVX3lxTE43UTdYWmdENTRlSU9PZmNxRU84andIb1FsOGZyUjRTMTlLTjNKOElHTnBiU2F4bnFmZkE2c3NNVkxjak94bUZZNWhTUFRSaFc3THpHeVhNSXN2VjZzWDJVSExSY2tCQWZGbXl6Rm52YWlYYjdzVFFr?oc=5",
+  "fecha": "Martes, 29 dic 2026 · 13:30",
+  "fecha_iso": "2026-12-29T17:30:00Z",
+  "imagen": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80",
+  "otras": [
+   {
+    "medio": "Prensa especializada",
+    "titulo": "El futuro de los centros de datos de la IA es… diminuto - News Channel 3-12",
+    "enlace": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOZHUzUnNCY0JfRjFYdmtSX2t0aFZBb1kyTmtWaHhlNFRCcTQ1bFJzZFQ4a0NWWXZHa0JXaE5fWl9hRktQM1NDcnZnQk1BRjJORTdEeDg0ZmFuaTIwR3VUU2RqM1RrYkhzLTZfM2tUUzVTNUhOVkg2X1VxVUVaTWNFSmhFOUEtaVp2blZOSFR6am1xbWVQLXlqeHBTc3hCM241aFFMVA?oc=5"
+   },
+   {
+    "medio": "Data Center Dynamics",
+    "titulo": "El mapa de la discordia: por qué el futuro de los centros de datos en España choca contra el clima y la red eléctrica",
+    "enlace": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPT29jT3pHbzhMQjJkeTlTZ1hiNmx1eno2MjJWSmJBaTdIZXBUUTF5NHVYVUtrRDdOZzBwa3ZRWjRMbFd4bUtIRnNKQ19zanZQTEh5TTFqX01KbS1wSWNWRkU4MExlNjdiSldITlN4M2llREgzdnAyWnBOZVpIOFhPaHUwVVd4anJGQ2psVWM4Wi1kOVlvZWFxODNwZktVMlVEWW9zUC1DT2Y2QlN1RWNJUXZQeURnNG5NQUNfNVNKUnNPM0VUTm10bmVReGlnekxqTUU3N2lDZ2VzTFdiS2xkdFlqdlJEdzE4and6NDNrX2JYWmdQX3A3TVVya2ZRaE1jdEN2Y1ExRHUwa2M?oc=5"
+   },
+   {
+    "medio": "Independent en Español",
+    "titulo": "El futuro de los centros de datos luce incierto tras elecciones en EEUU",
+    "enlace": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQck5uYVBXYzFJYndZOENpZGVXMU5BcU5rTjFPLUhWYXl4YWRGSk1VRGVGX3lFVkt1ZGNKYnYwbFpGT25WZFkxYWNWaTlXdlEyMDJMMjFOMTl4emt6ZFhseWpwVGkxMmdQUzhrUTUzbTJDNE4zWHY2VUN5M1BhcEVxSzJMMURuUktqMU93ay1DQUJBTXJ2YjhEcFV6Sk1fdXV5T3BMSnZSUWZHSFlIYl9vNVZzZ05CcVBleXBuNjNWUUtHal9LRHRoYTJWRTl6UTQ?oc=5"
+   },
+   {
+    "medio": "Univision",
+    "titulo": "Centros de datos de IA: \"¿Por qué el futuro se paga con agua local?\" Entre política y tecnología",
+    "enlace": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPM0ZldC1JU3lKZVBEWUY2aUhya0NPYUxoRkhsdDBzYktGZVJ0RVIzZTBSdHQ2d3VQY0JsNnpnYjZrQXlaNXhHeXZtUGhFRlMzYS1FOHNyeElLaUN5OUM3TTlSOHRobVRSUUxvVVAwZ3QwcGdrRFhUQm1QUnAwLW8ycnNkNDhyc2ltSUwwQ1dwaHdEWWs3b2lsWjFrVUNzaHVmR3NBUFlFM1RpTTFCd290NXBaY2tZSGNBeHVxWHNTbUwyLXhWSENnTmtKSF8?oc=5"
+   }
+  ],
+  "ia_intentos": 1,
+  "ia": {
+   "titulo": "Incertidumbre en los centros de datos de IA por el rechazo social",
+   "descripcion": "El crecimiento de los centros de datos de inteligencia artificial genera tensión política y social debido a su elevado consumo de recursos.",
+   "parrafos": [
+    "## La expansión digital choca con la oposición local",
+    "La industria de la inteligencia artificial y su infraestructura de soporte atraviesan un momento de gran incertidumbre debido al rechazo que estos proyectos generan entre los votantes, según señala [univision.com].",
+    "Detrás de cada consulta digital se encuentran enormes edificios dedicados al procesamiento de información que requieren grandes cantidades de agua y electricidad para su funcionamiento y refrigeración, detalla [univision.com].",
+    "## El panorama político en Texas tras las elecciones",
+    "El pujante sector de los servidores en Texas enfrenta un futuro incierto tras la victoria de Gina Hinojosa en los comicios a gobernador, según informa [eleconomista.com.mx].",
+    "Hinojosa prometió durante su campaña detener la expansión de estas instalaciones y aplicar una moratoria en todo el estado, exigiendo nuevas leyes para proteger a los ciudadanos, de acuerdo con [eleconomista.com.mx].",
+    "Previo a estos comicios, el entonces gobernador Greg Abbott ya había ordenado una pausa en la concesión de permisos para conectar nuevos centros a la red eléctrica debido a la creciente oposición rural, tal como indica [eleconomista.com.mx].",
+    "## Oportunidades y desarrollo en otras regiones",
+    "Por otro lado, la instalación de estas infraestructuras también representa un motor de crecimiento económico y empleo para ciertas zonas rurales, como ocurre en Aragón con las inversiones de Amazon Web Services, según publica [elpais.com]."
+   ],
+   "fuentes": [
+    {
+     "medio": "kaosenlared.net",
+     "enlace": "https://kaosenlared.net/cuando-la-tecnologia-del-futuro-amenaza-nuestro-futuro-ia-centros-de-datos/"
+    },
+    {
+     "medio": "eleconomista.com.mx",
+     "enlace": "https://www.eleconomista.com.mx/internacionales/centros-datos-texas-enfrentan-futuro-incierto-victoria-gina-hinojosa-elecciones-gobernador-20261104-842159.html"
+    },
+    {
+     "medio": "univision.com",
+     "enlace": "https://www.univision.com/noticias/centros-de-datos-de-ia-por-que-el-futuro-se-paga-con-agua-local-entre-politica-y-tecnologia-video"
+    },
+    {
+     "medio": "elpais.com",
+     "enlace": "https://elpais.com/aniversario/branded/un-futuro-por-escribir/2026-11-12/de-la-espana-vaciada-al-futuro-digital-las-pymes-aragonesas-que-crecen-empujadas-por-los-centros-de-datos.html"
+    }
+   ]
+  },
+  "titular_orig": "El futuro de los centros de datos de la IA es… diminuto"
+ },
+ {
   "slug": "posible-hackeo-una-de-las-principales-billeteras-cripto-de-la-argentin-dcd6c3",
   "categoria": "Actualidad",
   "titular": "Ripio suspende servicios tras acceso no autorizado y suma horas sin retiros",
@@ -87,7 +222,7 @@
     "enlace": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOTWdmazZyd2JJRDcyQmtNbTF4VVBjVmpnY0tDeGxXY3FxbkFnQnVJdmZRbU4tRkgyUG51X05GMTl6QjVwSVZzQjRxemdqU2xVbkY1VW1WbDJXSUtKV2l5OE82Tk1VZ2t3MXVSTzFUaWNyNkxHVEtDNC1KTjkzS21rUUdrc1pLSjAwdmZKYUlOZlMtbUxVekxDS2NzaG5uczhhT29sSXJWazYxN2ZUSEdrbTdvQk84dkZocFNHSThRelBTNkRaRHplNm8xR0RRdW01ODJudlkyZ2YtN0l6M1QtV1FFb044QQ?oc=5"
    }
   ],
-  "ia_intentos": 1,
+  "ia_intentos": 2,
   "ia": null
  },
  {
@@ -179,7 +314,7 @@
     "enlace": "https://news.google.com/rss/articles/CBMixAFBVV95cUxObDRsR21tLTdSdWxZdm9XVE15VFlBNkk3UjU2VlBtOXNuUFRhS3otWHA2ZlRYakNXV0laTzMtams2bG5qSGJQYV95MTk3dFgwZWNUTkg0Vk9oSnQ2NFFEWks5clpuWm1sTVVDcmhJd3Z5bEF3M1RYRmsxWW4zYlRwS0NfU3VNbXg5Mnk4MVd6QXdUeFpIb2l3OWtVV3BsZVVNV2wzclZEN0FvQ19mSkhHcFNaSVk0Um1zZV9PTGdKX0RoTjBz0gHYAUFVX3lxTFBnT0xVQWRVVVV4emtlYnFFS2xfbWFEbkxlODFQejFzNm4zLV85NDRKVFhkQ2dSZUJicXpkMXpqaTY4WHZCalJJc3F2V1NzU1VZREkwUldfTG9SMkRXT0dLYmpOQnNVVTBTdXZaS0RUMGprdGpsNENDY2pJeFJpMVV5UjF4a3lXZFFudDN0SEFjdzZabURfZ190VjZXNE04dnFvRDh0ZnloYThaT2Y5QmQtUEhtSHFVOC1FdXhlNTdjODBvakRWR1BvWUIyVUl2djZISGZfQmtKbA?oc=5"
    }
   ],
-  "ia_intentos": 3,
+  "ia_intentos": 4,
   "ia": null
  },
  {
